@@ -1,0 +1,254 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% load core_tags %}
+{% block content %}
+    <!-- Breadcrumb Section Start -->
+    <div class="breadcrumb-area bg-ash">
+        <div class="breadcrumb-wrap bg-f bg-1 position-relative z-1 round-20">
+            <img src="{% static 'website/img/breadcrumb/br-shape-1.png' %}" alt="Shape"
+                 class="br-shape-one position-absolute z-1 bounce">
+            <img src="{% static 'website/img/breadcrumb/br-shape-2.png' %}" alt="Shape"
+                 class="br-shape-two position-absolute z-1 rotate">
+            <div class="container">
+                <h2 class="section-title fw-bold text-white text-center mb-13">Meet The Top Rated Doctors</h2>
+                <ul class="br-menu text-center list-unstyled mb-0">
+                    <li class="position-relative fs-xx-14 d-inline-block"><a href="{% url 'website:home' %}">Home</a>
+                    </li>
+                    <li class="position-relative fs-xx-14 d-inline-block">Top Doctor</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Top Doctors Sections Start -->
+    <div class="container style-one">
+        <div class="filter-box style-one round-20 mb-4">
+            <form method="get" class="form-wrapper">
+                <div class="row">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="form-group mb-25">
+                            <label for="id_name" class="text-title fw-medium fs-xx-14 d-block mb-13">Name</label>
+                            {{ filter.form.name }}
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="form-group mb-25">
+                            <label for="id_service" class="text-title fs-xx-14 fw-medium d-block mb-13">Services</label>
+                            {{ filter.form.service }}
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="form-group mb-25">
+                            <label for="id_facility"
+                                   class="text-title fs-xx-14 fw-medium d-block mb-13">Facility</label>
+                            {{ filter.form.facility }}
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="form-group mb-25">
+                            <label for="id_location"
+                                   class="text-title  fs-xx-14 fw-medium d-block mb-13">Location</label>
+                            {{ filter.form.location }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row align-items-end mt-3">
+                    <div class="col-lg-9">
+                        <div class="specialist-filter">
+                            <span class="text-title fs-xx-14 fw-medium d-block mb-13">Specialist</span>
+                            <ul class="search-tag list-unstyled mb-0 d-flex flex-wrap">
+                                <li class="position-relative fs-xx-14 me-2 mb-2">
+                                    <input type="radio" id="specialist_all" name="specialist" value=""
+                                           {% if not request.GET.specialist %}checked{% endif %} class="d-none">
+                                    <label for="specialist_all" class="badge bg-ash round-5 px-3 py-2 text-title cursor-pointer {% if not request.GET.specialist %}bg-primary text-white{% endif %}">All</label>
+                                </li>
+                                {% for specialist in filter.form.specialist.field.widget.choices %}
+                                    {% if specialist.0 %}
+                                        <li class="position-relative fs-xx-14 me-2 mb-2">
+                                            <input type="radio" id="specialist_{{ forloop.counter }}" name="specialist"
+                                                   value="{{ specialist.0 }}" class="d-none"
+                                                   {% if request.GET.specialist == specialist.0 %}checked{% endif %}>
+                                            <label for="specialist_{{ forloop.counter }}" class="badge bg-ash round-5 px-3 py-2 text-title cursor-pointer {% if request.GET.specialist == specialist.0 %}bg-primary text-white{% endif %}">{{ specialist.1 }}</label>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 text-lg-end">
+                        <button type="submit"
+                                class="btn style-two d-inline-block font-secondary fw-bold position-relative z-1 round-10 mt-2 bg-primary">
+                            <span>Search Now
+                                <img src="{% static 'website/img/icons/right-arrow-white.svg' %}" alt="Icon"
+                                     class="transition icon-left">
+                            </span>
+                            <img src="{% static 'website/img/icons/right-arrow-white.svg' %}" alt="Icon"
+                                 class="transition icon-right">
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="row justify-content-center mt-4">
+            {% for doctor in page_obj %}
+                <div class="col-xxl-3 col-xl-4 col-md-6 mb-30">
+                    <div class="doctor-card style-five bg-white round-20 h-100 transition position-relative overflow-hidden">
+                        <div class="doctor-img position-relative round-10">
+                            <img src="{{ doctor.user.profile_image|image_or_placeholder }}" alt="Doctor" class="round-10 w-100">
+                            {% if doctor.specialist %}
+                                <span class="doctor-category style-two d-inline-block bg_secondary text-white fw-medium round-5 position-absolute transition p-2">{{ doctor.specialist }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="doctor-info p-3">
+                            <h3 class="fs-24 fw-extrabold mb-8">
+                                <a href="{% url 'website:doctor_detail' doctor.pk %}"
+                                   class="text-title hover-text-primary link-hover-primary transition">
+                                    Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+                                </a>
+                            </h3>
+                            <ul class="doctor-degree list-unstyled mb-15">
+                                {% if doctor.qualification %}
+                                    <li class="d-inline-block me-2">{{ doctor.qualification }}</li>
+                                {% endif %}
+                                {% if doctor.designation %}
+                                    <li class="d-inline-block me-2">{{ doctor.designation }}</li>
+                                {% endif %}
+                                {% for exp in doctor.experiences.all %}
+                                    {% if exp.designation %}
+                                        <li class="d-inline-block me-2">{{ exp.designation }}</li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-10">
+                                {% if doctor.doctor_department %}
+                                    <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">{{ doctor.doctor_department.name }}</span>
+                                {% endif %}
+                                {% if doctor.experience %}
+                                    <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">{{ doctor.experience }} yrs exp</span>
+                                {% endif %}
+                                {% if doctor.appointment_fee %}
+                                    <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">Fee: {{ doctor.appointment_fee }}</span>
+                                {% endif %}
+                            </div>
+                            <p class="doctors-location position-relative ps-4 mb-3">
+                                <img src="{% static 'website/img/icons/pin-black.svg' %}" alt="Icon"
+                                     class="position-absolute start-0 top-1">
+                                {% if doctor.organization and doctor.organization.address %}
+                                    {{ doctor.organization.address }}
+                                {% elif doctor.organization and doctor.organization.city %}
+                                    {{ doctor.organization.city }}
+                                {% endif %}
+                            </p>
+                            <div class="d-flex flex-wrap align-items-center justify-content-between mt-3">
+                                <a href="{% url 'website:doctor_detail' doctor.pk %}"
+                                   class="btn style-three font-secondary fw-semibold position-relative z-1 round-10">
+                                    <span>Availability
+                                        <img src="{% static 'website/img/icons/long-arrow-right-blue.svg' %}" alt="Icon"
+                                             class="transition icon-left">
+                                    </span>
+                                    <img src="{% static 'website/img/icons/long-arrow-right-blue.svg' %}" alt="Icon"
+                                         class="transition icon-right">
+                                </a>
+                                <a href="{% url 'website:appointment_booking' doctor.pk %}"
+                                   class="position-relative booking-link fs-xx-14 fw-semibold text-title link-hover-title ps-3">
+                                    <img src="{% static 'website/img/icons/phone-black.svg' %}" alt="Icon"
+                                         class="position-absolute start-0 top-1">Book Today
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <p class="fs-5 text-muted">No doctors found matching your criteria.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <ul class="page-nav pagination justify-content-center mb-0">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link d-flex flex-column align-items-center justify-content-center rounded-circle"
+                               href="?page={{ page_obj.previous_page_number }}&{{ querystring }}" aria-label="Previous">
+                                <i class="ri-arrow-left-s-line"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active"><a
+                                    class="page-link d-flex flex-column align-items-center justify-content-center rounded-circle"
+                                    href="#">{{ num }}</a></li>
+                        {% else %}
+                            <li class="page-item"><a
+                                    class="page-link d-flex flex-column align-items-center justify-content-center rounded-circle"
+                                    href="?page={{ num }}&{{ querystring }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link d-flex flex-column align-items-center justify-content-center rounded-circle"
+                               href="?page={{ page_obj.next_page_number }}&{{ querystring }}" aria-label="Next">
+                                <i class="ri-arrow-right-s-line"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    <!-- Top Doctors Sections End -->
+
+    <!-- Funfacts Section Start -->
+    <div class="bg-ash pt-120 pb-90">
+        <div class="container style-one">
+            <div class="counter-card-wrap style-two d-flex flex-wrap">
+                <div class="counter-card d-flex flex-wrap align-items-center mb-30">
+                    <div class="counter-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-chard">
+                        <img src="{% static 'website/img/icons/award-black.svg' %}" alt="Icon">
+                    </div>
+                    <div class="counter-text">
+                        <h4 class="text-title fw-black"><span class="counter fw-black">90</span>+</h4>
+                        <p class="fs-xxl-20 mb-0">Total Awards</p>
+                    </div>
+                </div>
+                <div class="counter-card d-flex flex-wrap align-items-center mb-30">
+                    <div class="counter-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-mauve">
+                        <img src="{% static 'website/img/icons/expert-black.svg' %}" alt="Icon">
+                    </div>
+                    <div class="counter-text">
+                        <h4 class="text-title fw-black"><span class="counter fw-black">143</span>+</h4>
+                        <p class="fs-xxl-20 mb-0">Total Experts</p>
+                    </div>
+                </div>
+                <div class="counter-card d-flex flex-wrap align-items-center mb-30">
+                    <div class="counter-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-jordyBlue">
+                        <img src="{% static 'website/img/icons/bookmap-black.svg' %}" alt="Icon">
+                    </div>
+                    <div class="counter-text">
+                        <h4 class="text-title fw-black"><span class="counter fw-black">85</span>+</h4>
+                        <p class="fs-xxl-20 mb-0">Total Countries</p>
+                    </div>
+                </div>
+                <div class="counter-card d-flex flex-wrap align-items-center mb-30">
+                    <div class="counter-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-berylGreen">
+                        <img src="{% static 'website/img/icons/star-black.svg' %}" alt="Icon">
+                    </div>
+                    <div class="counter-text">
+                        <h4 class="text-title fw-black"><span class="counter fw-black">2</span>M+</h4>
+                        <p class="fs-xxl-20 mb-0">Happy Customers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Funfacts Section End -->
+
+{% endblock content %}

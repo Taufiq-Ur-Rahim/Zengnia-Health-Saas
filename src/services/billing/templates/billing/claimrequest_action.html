@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load crispy_forms_filters %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% block subtitle %}Claim Request Action{% endblock %}
+
+{% block content_head_title %}Process Claim Request #{{ claim.id }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">Claim Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h6>Patient Information</h6>
+                    <p><strong>Name:</strong> {{ claim.patient.get_full_name }}</p>
+                    <p><strong>Email:</strong> {{ claim.patient.email }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Insurance Information</h6>
+                    <p><strong>Provider:</strong> {{ claim.insurance.plan.provider.name }}</p>
+                    <p><strong>Plan:</strong> {{ claim.insurance.plan.name }}</p>
+                    <p><strong>Policy #:</strong> {{ claim.insurance.policy_number }}</p>
+                    <p><strong>Status:</strong> <span class="badge bg-{{ claim.status }}">{{ claim.get_status_display }}</span></p>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6>Invoice Information</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Date Issued</th>
+                                    <th>Service Type</th>
+                                    <th>Total Amount</th>
+                                    <th>Balance Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>{{ claim.invoice.invoice_number }}</td>
+                                    <td>{{ claim.invoice.date_issued }}</td>
+                                    <td>{{ claim.invoice.get_service_type_display }}</td>
+                                    <td>${{ claim.invoice.total_amount }}</td>
+                                    <td>${{ claim.invoice.balance_due }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {% if claim.request_notes %}
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h6>Patient Notes</h6>
+                    <div class="alert alert-info">
+                        {{ claim.request_notes }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if messages %}
+            <div class="row mb-4">
+                <div class="col-12">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if claim.status == 'pending' %}
+            <div class="row">
+                <div class="col-12">
+                    <h5 class="mb-3">Process Claim Request</h5>
+                    <form method="post" action="{% url 'billing:claimrequest_action' claim.id %}">
+                        {% csrf_token %}
+
+                        <!-- Reject-specific fields (only show when rejecting via JS toggle) -->
+                        <div id="reject-fields" class="mb-3 p-3 border rounded" style="display: none;">
+                            <h6>Rejection Details</h6>
+                            <div class="mb-2">
+                                <label for="rejection_reason" class="form-label">Reason</label>
+                                <select name="rejection_reason" id="rejection_reason" class="form-control">
+                                    <option value="">Select a reason</option>
+                                    {% for value, label in claim.REJECTION_REASONS %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-2">
+                                <label for="rejection_notes" class="form-label">Notes</label>
+                                <textarea name="rejection_notes" id="rejection_notes" class="form-control" rows="3" placeholder="Provide detailed reason for rejection"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Action buttons -->
+                        <div class="btn-group" role="group">
+                            {% if claim.can_be_approved %}
+                            <button type="submit" name="action" value="approve" class="btn btn-success">
+                                <i class="fas fa-check-circle me-1"></i> Approve
+                            </button>
+                            {% endif %}
+
+                            <button type="button" id="reject-button" class="btn btn-danger">
+                                <i class="fas fa-times-circle me-1"></i> Reject
+                            </button>
+
+                            {% if request.user == claim.patient %}
+                            <button type="submit" name="action" value="cancel" class="btn btn-warning">
+                                <i class="fas fa-ban me-1"></i> Cancel Request
+                            </button>
+                            {% endif %}
+                        </div>
+
+                        <!-- Hidden reject submit button -->
+                        <button type="submit" id="reject-submit" name="action" value="reject" class="btn btn-danger mt-2" style="display: none;">
+                            <i class="fas fa-check me-1"></i> Confirm Rejection
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                This claim request has already been processed.
+                {% if claim.status == 'approved' %}
+                It was approved on {{ claim.approved_date }} by {{ claim.approved_by.get_full_name }}.
+                {% elif claim.status == 'rejected' %}
+                It was rejected because: {{ claim.get_rejection_reason_display }}.
+                {% if claim.rejection_notes %}
+                <div class="mt-2"><strong>Notes:</strong> {{ claim.rejection_notes }}</div>
+                {% endif %}
+                {% elif claim.status == 'cancelled' %}
+                It was cancelled by the patient.
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block js-code %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const rejectButton = document.getElementById('reject-button');
+        const rejectFields = document.getElementById('reject-fields');
+        const rejectSubmit = document.getElementById('reject-submit');
+
+        if (rejectButton) {
+            rejectButton.addEventListener('click', function() {
+                rejectFields.style.display = 'block';
+                rejectSubmit.style.display = 'block';
+                rejectButton.style.display = 'none';
+            });
+        }
+    });
+</script>
+
+<style>
+    .badge.bg-pending { background-color: #6c757d; }
+    .badge.bg-approved { background-color: #198754; }
+    .badge.bg-rejected { background-color: #dc3545; }
+    .badge.bg-cancelled { background-color: #ffc107; color: #000; }
+</style>
+{% endblock %}

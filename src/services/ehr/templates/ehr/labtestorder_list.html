@@ -1,0 +1,11 @@
+{% extends 'include/object_list.html' %}
+{% load core_tags %}
+{% block conditionals %}
+    {% if field_name == 'patient' %}
+        <img src="{{ obj.patient.profile_image|image_or_placeholder }}" class="img-shadow img-2x rounded-5 me-1"
+             alt="Medical Admin Template">
+        {{ obj.patient.get_full_name }}
+    {% else %}
+        {{ obj|get_field_value:field_name }}
+    {% endif %}
+{% endblock %}

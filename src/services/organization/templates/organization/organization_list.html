@@ -1,0 +1,343 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Organization List
+{% endblock %}
+
+{% block content_head_title %}
+    Organization List
+{% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --secondary: #6c757d;
+            --success: #00d97e;
+            --danger: #e63757;
+            --warning: #f6c343;
+            --info: #39afd1;
+            --light: #edf2f9;
+            --dark: #12263f;
+        }
+
+        .org-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .org-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            font-size: 1.25rem;
+        }
+
+        .card-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .org-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .org-info i {
+            width: 20px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .type-badge {
+            background: linear-gradient(to right, #e1f0ff, #cfe6ff);
+            color: #0a58ca;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+
+        .card-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .license-badge {
+            background: linear-gradient(to right, #fff2d8, #ffe9c5);
+            color: #fd7e14;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            color: #dee2e6;
+        }
+
+        .stats-number {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stats-label {
+            font-size: 0.8rem;
+            color: var(--secondary);
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm mt-3">
+                            <h5 class="card-title mb-3">Select Organization</h5>
+                        </div>
+                    </div>
+                    <form method="get" id="search-form">
+                        <div class="input-group mb-3">
+                            {% for field in filter_form %}
+                                {{ field|add_class:"form-control" }}
+                            {% endfor %}
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fa fa-search"></i> Search
+                            </button>
+                            <!-- Clear Button -->
+                            <button type="button" id="clear-btn" class="btn btn-danger">
+                                <i class="fa fa-brush"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        {% for organization in object_list %}
+            <div class="col-md-4 mb-4">
+                <div class="org-card shadow-sm">
+                    <div class="card-body">
+                        <!-- Status badge -->
+
+                        <span class="status-badge float-end">
+                                <a href="{% url 'organization:organization_detail' organization.id %}">View</a>
+                            </span>
+                        <!-- Organization name and tagline -->
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="{{ organization.logo|image_or_placeholder }}" class="rounded me-3"
+                                 alt="{{ organization.name }} logo"
+                                 style="width: 60px; height: 60px; object-fit: cover;">
+                            <div>
+                                <h4 class="card-title mb-0">{{ organization.name }}</h4>
+                                {% if organization.tagline %}
+                                    <h6 class="card-subtitle mt-1">"{{ organization.tagline }}"</h6>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Organization details -->
+                        <div class="org-info">
+                            <i class="ri-map-pin-line"></i>
+                            <span>
+                                    {% if organization.address %}{{ organization.address }}, {% endif %}
+                                    {% if organization.city %}{{ organization.city }}, {% endif %}
+                                    {% if organization.state %}{{ organization.state }}{% endif %}
+                                </span>
+                        </div>
+                        {% if organization.phone %}
+                            <div class="org-info">
+                                <i class="ri-phone-line"></i>
+                                <span>{{ organization.phone }}</span>
+                            </div>
+                        {% endif %}
+                        {% if organization.email %}
+                            <div class="org-info">
+                                <i class="ri-mail-line"></i>
+                                <span>{{ organization.email }}</span>
+                            </div>
+                        {% endif %}
+
+                        <!-- Badges for key information -->
+                        <div class="badge-container">
+                            {% if organization.license_number %}
+                                <span class="license-badge">LIC: {{ organization.license_number }}</span>
+                            {% endif %}
+                            <!-- Organization type badge (you might need to add this field to your model) -->
+                            <span class="type-badge">Healthcare</span>
+                            <!-- Add specialty badge if available -->
+                            {% if organization.doctors.count > 10 %}
+                                <span class="type-badge">Multi-Specialty</span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        {% if organization.description %}
+                            <p class="card-text">{{ organization.description|truncatewords:30 }}</p>
+                        {% endif %}
+
+                        <!-- Stats -->
+                        <div class="d-flex justify-content-between mt-3">
+                            <div class="text-center">
+                                <h5 class="stats-number">{{ organization.doctors.count }}</h5>
+                                <small class="stats-label">Doctor{{ organization.doctors.count|pluralize }}</small>
+                            </div>
+                            <div class="text-center">
+                                <h5 class="stats-number">
+                                    {% with departments=organization.doctors.values_list|dictsort:"doctor_department"|length %}
+                                        {{ departments }}
+                                    {% endwith %}
+                                </h5>
+                                <small class="stats-label">Department{{ departments|pluralize }}</small>
+                            </div>
+                            <div class="text-center">
+                                <h5 class="stats-number">
+                                    {% if organization.is_active %}24/7{% else %}--{% endif %}
+                                </h5>
+                                <small class="stats-label">Emergency</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <tr>
+                <td colspan="13" class="text-center">
+                    <div id="noresult">
+                        <div class="text-center py-4">
+                            <!-- Center container using Flexbox -->
+                            <div class="d-flex justify-content-center align-items-center mb-3">
+                                <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+                                        type="module"></script>
+                                <dotlottie-player
+                                        src="https://lottie.host/6a9149db-9fcb-4334-9f67-be9bc3f393de/6GkRxcuXZm.lottie"
+                                        background="transparent" speed="1"
+                                        style="width: 300px; height: 300px"
+                                        loop autoplay>
+                                </dotlottie-player>
+                            </div>
+                            <h5 class="mt-2">Sorry! No Result Found</h5>
+                            <p class="text-muted mb-0">We've searched the database
+                                completely
+                                but did not find any result for you.</p>
+                        </div>
+                    </div>
+                </td>
+
+            </tr>
+        {% endfor %}
+    </div>
+
+    <div class="row align-items-center px-4 pb-4">
+        <div class="col-sm-12 col-md-6">
+            <div class="dataTables_info" id="model-datatables_info" role="status" aria-live="polite">
+                Showing {{ object_list.start_index }} to {{ object_list.end_index }}
+                of {{ object_list.paginator.count }} entries
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-2 mt-md-0">
+            <div class="dataTables_paginate paging_simple_numbers" id="model-datatables_paginate">
+                <ul class="pagination mb-0">
+
+
+                    {% if object_list.has_previous %}
+                        <li>
+                                    <span>
+                                        <a class="page-link"
+                                           href="{% relative_url object_list.previous_page_number 'page' request.GET.urlencode %}">
+                                            Previous
+                                        </a>
+                                    </span>
+                        </li>
+                    {% endif %}
+                    <li class="page-link disabled">
+                        <span>Page {{ object_list.number }} of {{ object_list.paginator.num_pages }}.</span>
+                    </li>
+                    {% if object_list.has_next %}
+                        <li>
+                                        <span>
+                                            <a class="page-link"
+                                               href="{% relative_url object_list.next_page_number 'page' request.GET.urlencode %}">
+                                                Next
+                                            </a>
+                                        </span>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        // Clear form functionality
+        document.getElementById('clear-btn').addEventListener('click', function () {
+            const form = document.getElementById('search-form');
+            const inputs = form.querySelectorAll('input, select, textarea');
+
+            inputs.forEach(input => {
+                if (input.type !== 'submit' && input.type !== 'button') {
+                    input.value = '';
+                }
+            });
+
+            form.submit();
+        });
+    </script>
+{% endblock %}

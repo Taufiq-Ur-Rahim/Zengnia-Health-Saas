@@ -1,0 +1,295 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <!-- Header Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary bg-opacity-10 p-3  me-3">
+                                <i class="fas fa-prescription text-primary fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0 fw-semibold text-dark">Prescription Request</h4>
+                                <p class="text-muted mb-0">#{{ object.id }} • Created {{ object.created_at|date:"M d, Y" }}</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge  fs-6 px-3 py-2
+                                {% if object.status == 'fulfilled' %}bg-success
+                                {% elif object.status == 'partial' %}bg-warning text-dark
+                                {% elif object.status == 'rejected' %}bg-danger
+                                {% elif object.status == 'pending' %}bg-info
+                                {% else %}bg-secondary{% endif %}">
+                                {{ object.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Card -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <!-- Two Column Layout -->
+                        <div class="row">
+                            <!-- Left Column - Request Details -->
+                            <div class="col-md-6">
+                                <div class="card border-0 bg-light-subtle mb-4">
+                                    <div class="card-header bg-transparent border-0 py-3">
+                                        <h6 class="mb-0 fw-semibold text-dark">
+                                            <i class="fas fa-info-circle text-primary me-2"></i>
+                                            Request Details
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row g-3">
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Status</label>
+                                                <div class="fw-semibold">
+                                                    <span class="badge bg-{% if object.status == 'fulfilled' %}success{% elif object.status == 'partial' %}warning{% elif object.status == 'rejected' %}danger{% elif object.status == 'pending' %}info{% else %}secondary{% endif %} ">
+                                                        {{ object.get_status_display }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Priority</label>
+                                                <div class="fw-semibold">
+                                                    <span class="badge bg-{% if object.priority == 'stat' %}danger{% elif object.priority == 'urgent' %}warning{% else %}primary{% endif %} ">
+                                                        {{ object.get_priority_display }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="text-muted small mb-1">Pharmacy</label>
+                                                <div class="fw-semibold">{{ object.pharmacy.name|default:"Not specified" }}</div>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="text-muted small mb-1">Encounter</label>
+                                                <div class="fw-semibold">{{ object.encounter|default:"Not specified" }}</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Created</label>
+                                                <div class="fw-semibold">{{ object.created_at|date:"M d, Y H:i" }}</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Last Updated</label>
+                                                <div class="fw-semibold">{{ object.updated_at|date:"M d, Y H:i" }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column - Review & Verification -->
+                            <div class="col-md-6">
+                                <div class="card border-0 bg-light-subtle mb-4">
+                                    <div class="card-header bg-transparent border-0 py-3">
+                                        <h6 class="mb-0 fw-semibold text-dark">
+                                            <i class="fas fa-clipboard-check text-primary me-2"></i>
+                                            Review & Verification
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row g-3">
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Reviewed By</label>
+                                                <div class="fw-semibold">{{ object.reviewed_by.get_full_name|default:object.reviewed_by|default:"Not reviewed" }}</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Reviewed At</label>
+                                                <div class="fw-semibold">{{ object.reviewed_at|date:"M d, Y H:i"|default:"-" }}</div>
+                                            </div>
+                                            <div class="col-6">
+                                                <label class="text-muted small mb-1">Doctor Verified</label>
+                                                <div class="fw-semibold">
+                                                    <span class="badge bg-success ">Yes</span>
+                                                </div>
+                                            </div>
+                                            {% if object.signature_verified %}
+                                                <div class="col-6">
+                                                    <label class="text-muted small mb-1">Verification Date</label>
+                                                    <div class="fw-semibold">{{ object.signature_verification_date|date:"M d, Y H:i" }}</div>
+                                                </div>
+                                            {% endif %}
+                                            {% if object.review_notes %}
+                                                <div class="col-12">
+                                                    <label class="text-muted small mb-1">Review Notes</label>
+                                                    <div class="fw-semibold text-dark">{{ object.review_notes }}</div>
+                                                </div>
+                                            {% endif %}
+                                            {% if object.verification_notes %}
+                                                <div class="col-12">
+                                                    <label class="text-muted small mb-1">Verification Notes</label>
+                                                    <div class="fw-semibold text-dark">{{ object.verification_notes }}</div>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prescription Items Section -->
+                        <div class="card border-0 bg-light-subtle mb-4">
+                            <div class="card-header bg-transparent border-0 py-3 d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 fw-semibold text-dark">
+                                    <i class="fas fa-pills text-primary me-2"></i>
+                                    Prescription Items ({{ object.items.count }})
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                {% if object.items.all %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead class="bg-light">
+                                                <tr>
+                                                    <th class="border-0">Medication</th>
+                                                    <th class="border-0">Dosage</th>
+                                                    <th class="border-0">Frequency</th>
+                                                    <th class="border-0 text-center">Status</th>
+                                                    <th class="border-0 text-center">Priority</th>
+                                                    {% if object.status == 'draft' %}
+                                                        <th class="border-0 text-end">Actions</th>
+                                                    {% endif %}
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for item in object.items.all %}
+                                                    <tr class="{% if item.status == 'unavailable' %}bg-danger bg-opacity-10{% endif %}">
+                                                        <td>
+                                                            <div class="d-flex align-items-center">
+                                                                <div class="bg-primary bg-opacity-10 p-2  me-3">
+                                                                    <i class="fas fa-pills text-primary"></i>
+                                                                </div>
+                                                                <div>
+                                                                    <strong class="text-dark">{{ item.prescription.medicine }}</strong>
+                                                                    {% if item.substitution_note %}
+                                                                        <br>
+                                                                        <small class="text-muted">Substitution: {{ item.substitution_note }}</small>
+                                                                    {% endif %}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td class="fw-semibold">{{ item.prescription.dosage }}</td>
+                                                        <td>{{ item.prescription.frequency }}</td>
+                                                        <td class="text-center">
+                                                            <span class="badge bg-{% if item.status == 'available' %}success{% elif item.status == 'unavailable' %}danger{% else %}warning{% endif %}  px-3 py-2">
+                                                                {{ item.get_status_display }}
+                                                            </span>
+                                                        </td>
+                                                        <td class="text-center">
+                                                            <span class="badge bg-{% if item.priority == 'stat' %}danger{% elif item.priority == 'urgent' %}warning{% else %}primary{% endif %}  px-3 py-2">
+                                                                {{ item.get_priority_display }}
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-2 justify-content-start align-items-center flex-wrap">
+                            {% if object.status == 'pending' %}
+                                <a href="{% url 'telepharmacy:prescriptionrequest_process' object.pk %}"
+                                   class="btn btn-primary  px-4">
+                                    <i class="fas fa-play-circle me-2"></i> Start Processing
+                                </a>
+                                <a href="{% url 'telepharmacy:prescriptionrequest_reject' object.pk %}"
+                                   class="btn btn-outline-danger  px-4">
+                                    <i class="fas fa-times-circle me-2"></i> Reject Request
+                                </a>
+                            {% elif object.status == 'processing' %}
+                                <a href="{% url 'telepharmacy:prescriptionrequest_create_order' object.pk %}"
+                                   class="btn btn-success  px-4">
+                                    <i class="fas fa-shopping-cart me-2"></i> Create Order
+                                </a>
+                            {% endif %}
+
+                            <a href="{% url 'telepharmacy:pharmacyprescriptionrequest_list' %}" class="btn btn-outline-secondary  px-4">
+                                <i class="fas fa-arrow-left me-2"></i> Back to List
+                            </a>
+                        </div>
+
+                        <!-- Notes Section -->
+                        {% if object.review_notes or object.verification_notes %}
+                            <div class="card border-0 bg-light-subtle mt-4">
+                                <div class="card-header bg-transparent border-0 py-3">
+                                    <h6 class="mb-0 fw-semibold text-dark">
+                                        <i class="fas fa-sticky-note text-primary me-2"></i>
+                                        Additional Notes
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    {% if object.review_notes %}
+                                        <div class="mb-3">
+                                            <label class="text-muted small mb-2">Review Notes</label>
+                                            <div class="bg-white p-3  border">
+                                                <p class="mb-0 text-dark">{{ object.review_notes }}</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    {% if object.verification_notes %}
+                                        <div>
+                                            <label class="text-muted small mb-2">Verification Notes</label>
+                                            <div class="bg-white p-3  border">
+                                                <p class="mb-0 text-dark">{{ object.verification_notes }}</p>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block js-code %}
+
+<style>
+    .cursor-pointer {
+        cursor: pointer;
+    }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .badge {
+        font-weight: 500;
+    }
+
+    .table th {
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .btn {
+        font-weight: 500;
+    }
+
+    .modal-content {
+        border-radius: 16px;
+    }
+
+    .modal-header {
+        border-radius: 16px 16px 0 0;
+    }
+</style>
+{% endblock %}

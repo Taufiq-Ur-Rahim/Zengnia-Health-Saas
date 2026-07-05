@@ -1,0 +1,117 @@
+{% load static %}
+<style>
+
+
+    /* Add arrow only for parent items that have submenu */
+    .main-menu ul li:has(ul.submenu) > a:after {
+        content: "\25BE"; /* ▼ Unicode down arrow */
+        font-size: 0.6em;
+        margin-left: 6px;
+        display: inline-block;
+    }
+
+    /* Remove arrows inside submenu items */
+    .main-menu ul li ul.submenu li > a:after {
+        content: "";
+    }
+
+
+</style>
+<!-- Header Top -->
+<div class="header-top-3">
+    <div class="container">
+        <p>
+               3 in 1 Platform (Telemedicine , Telepharma  and Billing Software)<a href="{% url 'account_login' %}">Login</a>
+        </p>
+    </div>
+</div>
+
+<!-- Header -->
+<header id="header-sticky" class="header-3">
+    <div class="container">
+        <div class="mega-menu-wrapper">
+            <div class="header-main d-flex align-items-center justify-content-between">
+
+                <!-- Logo -->
+                <div class="logo">
+                    <a href="/" class="header-logo">
+                        <img src="{% static 'website/img/logo.png' %}" height="35" alt="logo-img">
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <div class="mean__menu-wrapper">
+                    <div class="main-menu">
+                        <nav id="mobile-menu">
+                            <ul>
+
+                                <li>
+                                    <a href="{% url 'website:solutions' %}">Solutions</a>
+                                    <ul class="submenu">
+
+                                        <li><a href="{% url 'website:all-in-one-suite' %}">Full Suite</a></li>
+                                        <li><a href="{% url 'website:telemedicine' %}">Telemedicine</a></li>
+                                        <li><a href="{% url 'website:telepharmacy' %}">Telepharmacy</a></li>
+                                        <li><a href="{% url 'website:medical_billing' %}">Medical Billing</a></li>
+                                        <li><a href="{% url 'website:ehr' %}">EHR</a></li>
+                                        <li><a href="{% url 'website:emr' %}">EMR</a></li>
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    <a href="{% url 'website:industries' %}">Industries</a>
+                                    {#<ul class="submenu">#}
+                                    {#<li><a href="#">Hospitals</a></li>#}
+                                    {#<li><a href="#">Clinics</a></li>#}
+                                    {#<li><a href="#">Pharmacies</a></li>#}
+                                    {#<li><a href="#">Specialty Care</a></li>#}
+                                    {#<li><a href="#">Independent Practices</a></li>#}
+                                    {#</ul>#}
+                                </li>
+
+                                <li><a href="{% url 'website:why-zenara' %}">Why Zenara?</a></li>
+                                <li><a href="{% url 'website:pricing' %}">Plans & Pricing</a></li>
+
+                                {#                                <li>#}
+                                {#                                    <a href="">Resources</a>#}
+                                {#                                    <ul class="submenu">#}
+                                {#                                        <li><a href="#">Blogs</a></li>#}
+                                {#                                        <li><a href="#">Guides</a></li>#}
+                                {#                                        <li><a href="#">Case Studies</a></li>#}
+                                {#                                        <li><a href="#">Compliance</a></li>#}
+                                {#                                    </ul>#}
+                                {#                                </li>#}
+
+                                <li>
+                                    <a href="{% url 'website:about' %}">Company</a>
+                                    <ul class="submenu">
+                                        <li><a href="{% url 'website:about' %}">About Us</a></li>
+                                        <li><a href="{% url 'website:career' %}">Careers</a></li>
+                                        <li><a href="{% url 'website:contact' %}">Contact</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="header-right d-flex justify-content-end align-items-center">
+                    <div class="header-button">
+
+                        <a href="{% url 'users:role' %}" class="gt-theme-btn me-3 style-3">Enroll Now</a>
+                        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn gt-theme-btn style-3 bg-theme">get
+                            A demo</a>
+                    </div>
+                    <div class="header__hamburger d-xl-none my-auto">
+                        <div class="sidebar__toggle">
+                            <div class="header-bar">
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

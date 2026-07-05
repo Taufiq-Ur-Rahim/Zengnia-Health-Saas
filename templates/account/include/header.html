@@ -1,0 +1,166 @@
+{% load static %}
+<!-- Navbaar Top Start -->
+<div class="navbar-top style-three bg-title">
+    <div class="container style-one">
+        <div class="row align-items-center">
+            <div class="col-lg-6 pe-lg-0 mb-md-6">
+                <p class="fs-15 text-white text-lg-start text-center mb-0">Caring Today for a Healthier Tomorrow and
+                    Forever</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="navbar-top-options d-flex flex-wrap align-items-center justify-content-lg-end justify-content-center">
+                    <div class="navbar-option-item position-relative">
+
+                        <div class="language-selector position-relative d-inline-block">
+                            <div class="selected-language d-flex align-items-center" id="selected-language">
+                                        <span class="flag-container rounded-circle">
+                                            <img src="{% static 'website/img/dashboard/flag/uk.png' %}" alt="US Flag"
+                                                 class="rounded-circle">
+                                        </span>
+                                <span class="lang-name fs-14 text-title">English</span>
+                            </div>
+                            <div class="dropdown" id="dropdown">
+                                <div class="dropdown-item" data-lang="en"
+                                     data-flag="{% static 'website/img/dashboard/flag/uk.png' %}">
+                                            <span class="flag-container rounded-circle">
+                                                <img src="{% static 'website/img/dashboard/flag/uk.png' %}"
+                                                     alt="US Flag" class="rounded-circle">
+                                            </span>
+                                    <span class="lang-name fs-14 text-title">English</span>
+                                </div>
+                                <div class="dropdown-item" data-lang="fr"
+                                     data-flag="{% static 'website/img/dashboard/flag/france.png' %}">
+                                            <span class="flag-container rounded-circle">
+                                                <img src="{% static 'website/img/dashboard/flag/france.png' %}"
+                                                     alt="US Flag" class="rounded-circle">
+                                            </span>
+                                    <span class="lang-name fs-14 text-title">French</span>
+                                </div>
+                                <div class="dropdown-item" data-lang="ar"
+                                     data-flag="{% static 'website/img/dashboard/flag/uae.png' %}">
+                                            <span class="flag-container rounded-circle">
+                                                <img src="{% static 'website/img/dashboard/flag/uae.png' %}"
+                                                     alt="French Flag" class="rounded-circle">
+                                            </span>
+                                    <span class="lang-name fs-14 text-title">Arabic</span>
+                                </div>
+                                <div class="dropdown-item" data-lang="ch"
+                                     data-flag="{% static 'website/img/dashboard/flag/china.png' %}">
+                                            <span class="flag-container rounded-circle">
+                                                <img src="{% static 'website/img/dashboard/flag/china.png' %}"
+                                                     alt="Spanish Flag" class="rounded-circle">
+                                            </span>
+                                    <span class="lang-name fs-14 text-title">Chinese</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="option-item d-lg-inline-block">
+                    <a href="{% url 'account_login' %}"
+                       class="header-link font-secondary fw-semibold position-relative d-inline-block text-title hover-text-secondary link-hover-secondary transition">
+                        <i class="ri-account-circle-line"></i>
+                        <span class="d-none text-white d-lg-inline-block">Login/Register</span>&nbsp;
+                    </a>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Navbaar Top End -->
+
+<!-- Navbar Area Start -->
+<div class="navbar-area style-two position-relative bg-title z-2" id="navbar">
+    <div class="container style-one">
+        <div class="navbar-wrapper d-flex justify-content-between align-items-center p-0">
+            <a href="/" class="logo">
+                <img src="{% static 'website/img/logo-white.png' %}" alt="Logo">
+            </a>
+            <div class="menu-area me-auto">
+                <div class="overlay"></div>
+                <nav class="menu">
+                    <div class="menu-mobile-header">
+                        <button type="button" class="menu-mobile-arrow bg-transparent border-0"><i
+                                class="ri-arrow-left-s-line"></i></button>
+                        <button type="button" class="menu-mobile-close bg-transparent border-0"><i
+                                class="ri-close-line"></i></button>
+                    </div>
+                    <ul class="menu-section p-0 mb-0">
+                        <li>
+                            <a href="{% url 'website:home' %}" class="active">Home</a>
+                        </li>
+                        <li><a href="{% url 'website:doctor_list' %}">Doctors</a></li>
+                        <li><a href="{% url 'website:telemedicine' %}">Telemedicine</a></li>
+                        <li><a href="{% url 'website:telepharmacy' %}">Telepharmacy</a></li>
+                        <li><a href="{% url 'website:billing' %}">Medical Billing </a></li>
+                        <li><a href="{% url 'website:pricing' %}">Pricing </a></li>
+                        <li><a href="{% url 'website:about' %}">About</a></li>
+
+                        <li><a href="{% url 'website:contact' %}">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="other-options d-flex flex-wrap align-items-center justify-content-end">
+                <div class="option-item d-lg-none">
+                    <div class="contact-card-btn">
+                        <button class="dropdown-toggle d-flex align-items-center position-relative bg-transparent border-0 ms-auto transition"
+                                type="button" data-bs-toggle="dropdown" aria-expanded="true">
+                            <img src="{% static 'website/img/dashboard/icons/dot.svg' %}" alt="Dot Icon"
+                                 class="action-btn">
+                        </button>
+                        <div class="dropdown-menu top-1 border-0 round-5">
+                            <div class="contact-card-wrap style-two d-flex flex-wrap">
+                                <div class="contact-card d-flex flex-wrap align-items-center">
+                                    <div class="contact-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-ash transition">
+                                        <img src="{% static 'website/img/icons/phone-blue.svg' %}" alt="Icon"
+                                             class="transition">
+                                    </div>
+                                </div>
+                                <div class="contact-card d-flex flex-wrap align-items-center">
+                                    <div class="contact-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-ash transition">
+                                        <img src="{% static 'website/img/icons/mail-blue.svg' %}" alt="Icon"
+                                             class="transition">
+                                    </div>
+
+                                </div>
+                                <div class="contact-card d-flex flex-wrap align-items-center">
+                                    <div class="contact-icon d-flex flex-column align-items-center justify-content-center rounded-circle bg-ash transition">
+                                        <img src="{% static 'website/img/icons/pin-blue.svg' %}" alt="Icon"
+                                             class="transition">
+                                    </div>
+                                    <div class="contact-info">
+                                        <span class="d-block fs-15 fs-xx-14">Visit Us On</span>
+                                        <p class="font-secondary fw-semibold text-title fs-xx-14 mb-0">245 14h Street,
+                                            Torento, Canada</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="option-item d-none d-lg-block">
+                    <a href="#"
+                       class="btn style-two font-secondary fw-semibold position-relative z-1 round-10">
+                                <span>Make An Appointment
+                                    <img src="{% static 'website/img/icons/right-arrow-white.svg' %}" alt="Icon"
+                                         class="transition icon-left">
+                                </span>
+                        <img src="{% static 'website/img/icons/right-arrow-white.svg' %}" alt="Icon"
+                             class="transition icon-right">
+                    </a>
+                </div>
+                <div class="option-item d-lg-none me-0">
+                    <button type="button" class="menu-mobile-trigger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Navbar Area End-->

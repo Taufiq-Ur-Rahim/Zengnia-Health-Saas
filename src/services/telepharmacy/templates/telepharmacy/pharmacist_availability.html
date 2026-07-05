@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}
+    Pharmacist Availability - {{ pharmacist.user.get_full_name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="d-flex align-items-center">
+                            <h5 class="card-title mb-0">Check Availability for {{ pharmacist.user.get_full_name }}</h5>
+                            <a href="{% url 'telepharmacy:prescriptionorder_detail' order.id %}"
+                               class="btn btn-secondary btn-sm ms-auto">
+                                <i class="ri-arrow-left-line"></i> Back to Order
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="ri-information-line"></i>
+                            Select a date to view available time slots for consultation with the pharmacist.
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="datePicker">Select Date:</label>
+                                    <input type="date" id="datePicker" class="form-control"
+                                           min="{{ today|date:'Y-m-d' }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="loading" class="text-center my-4" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <p class="mt-2">Checking availability...</p>
+                        </div>
+
+                        <div id="availabilityResults" class="mt-4">
+                            <h6>Available Time Slots</h6>
+                            <div id="timeSlots" class="row"></div>
+                            <div id="noSlots" class="alert alert-info mt-3" style="display: none;">
+                                <i class="ri-information-line"></i> No available time slots for the selected date.
+                            </div>
+                            <div id="errorMessage" class="alert alert-danger mt-3" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Pharmacist Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0">
+                                <div class="avatar-md bg-light rounded">
+                                    <div class="bg-primary d-flex align-items-center justify-content-center h-100">
+                                        <i class="fas fa-user-md text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h6 class="mb-1">{{ pharmacist.user.get_full_name }}</h6>
+                                <p class="text-muted mb-0">License: {{ pharmacist.license_number }}</p>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3">
+                            <h6 class="mb-3">Availability Details</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Appointment Duration:</span>
+                                <strong>{{ pharmacist.appointment_duration }} minutes</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Buffer Time:</span>
+                                <strong>{{ pharmacist.buffer_time }} minutes</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Order Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Order #:</span>
+                            <strong>{{ order.order_number }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Status:</span>
+                            <span class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'cancelled' %}danger{% elif order.status == 'processing' or order.status == 'verified' or order.status == 'packaging' %}info{% elif order.status == 'dispensed' or order.status == 'ready_pickup' %}warning{% else %}secondary{% endif %}">
+                            {{ order.get_status_display }}
+                        </span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Patient:</span>
+                            <strong>{{ order.prescription_request.encounter.patient.get_full_name }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consultation Modal -->
+    <div class="modal fade" id="consultationModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Schedule Consultation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="consultationForm" method="post"
+                      action="{% url 'telepharmacy:create_payment' order.id pharmacist.id %}">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                        <input type="hidden" name="order" value="{{ order.id }}">
+                        <input type="hidden" name="pharmacist_user" value="{{ pharmacist.user.id }}">
+                        <input type="hidden" name="consultation_date" id="selectedDateTime">
+                        <input type="hidden" name="amount" id="consultationAmount" value="50.00">
+
+                        <div class="alert alert-info">
+                            <i class="ri-information-line"></i>
+                            <span id="selectedTimeDisplay"></span>
+                        </div>
+
+                        {{ consultation_form|crispy }}
+
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6 class="card-title">Payment Information</h6>
+                                <div class="d-flex justify-content-between">
+                                    <span>Consultation Fee:</span>
+                                    <strong>$<span id="feeAmount">{{ pharmacist.appointment_fee }}</span></strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" id="proceedToPayment" class="btn btn-primary">Proceed to Payment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js-code %}
+    <script>
+        // Add CSRF token setup for AJAX
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        const csrftoken = getCookie('csrftoken');
+
+        $(document).ready(function () {
+            const pharmacistId = {{ pharmacist.id }};
+            const orderId = {{ order.id }};
+            const today = new Date().toISOString().split('T')[0];
+
+            $('#datePicker').val(today);
+            checkAvailability(today);
+
+            $('#datePicker').change(function () {
+                const selectedDate = $(this).val();
+                checkAvailability(selectedDate);
+            });
+
+            function checkAvailability(date) {
+                $('#loading').show();
+                $('#timeSlots').empty();
+                $('#noSlots').hide();
+                $('#errorMessage').hide();
+
+                $.get(`/api/available-slots/${pharmacistId}/${orderId}/`, {date: date})
+                    .done(function (data) {
+                        if (data.slots && data.slots.length > 0) {
+                            displayTimeSlots(data.slots);
+                        } else {
+                            $('#noSlots').show().html(
+                                `<i class="ri-information-line"></i> ${data.message || 'No available time slots for the selected date.'}`
+                            );
+                        }
+                    })
+                    .fail(function (xhr) {
+                        const error = xhr.responseJSON?.error || 'Error checking availability. Please try again.';
+                        $('#errorMessage').show().html(`<i class="ri-error-warning-line"></i> ${error}`);
+                    })
+                    .always(function () {
+                        $('#loading').hide();
+                    });
+            }
+
+            function displayTimeSlots(slots) {
+                $('#timeSlots').empty();
+
+                slots.forEach(function (slot) {
+                    const slotHtml = `
+                    <div class="col-md-6 mb-2">
+                        <button type="button" class="btn btn-outline-primary w-100 time-slot-btn"
+                                data-start="${slot.start}" data-end="${slot.end}">
+                            <i class="ri-time-line me-1"></i> ${slot.display}
+                        </button>
+                    </div>
+                `;
+                    $('#timeSlots').append(slotHtml);
+                });
+
+                $('.time-slot-btn').click(function () {
+                    const startTime = $(this).data('start');
+                    console.log('Selected time slot start:', startTime); // Debug log
+                    console.log('Selected time slot button:', $(this)); // Debug log
+                    const displayTime = $(this).text().trim();
+
+                    // Set the hidden field value
+                    $('#selectedDateTime').val(startTime);
+                    console.log('Hidden field value after setting:', $('#selectedDateTime').val()); // Debug log
+                    $('#selectedTimeDisplay').text(`Scheduled for: ${displayTime}`);
+                    $('#consultationModal').modal('show');
+                });
+            }
+
+            // Handle payment processing
+            $('#proceedToPayment').click(function () {
+                const selectedDateTime = $('#selectedDateTime').val();
+
+                // Validate that a time slot was selected
+                if (!selectedDateTime) {
+                    alert('Please select a consultation time first.');
+                    return;
+                }
+
+                console.log('Submitting consultation date:', selectedDateTime); // Debug log
+
+                const form = $('#consultationForm');
+                const formData = form.serialize();
+
+                // Show loading state
+                const $button = $(this);
+                $button.prop('disabled', true).html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...');
+
+                // Create a consultation record first
+                $.ajax({
+                    url: form.attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    beforeSend: function (xhr) {
+                        xhr.setRequestHeader('X-CSRFToken', csrftoken);
+                    },
+                    success: function (response) {
+                        if (response.redirect_url) {
+                            // Redirect to Stripe checkout
+                            window.location.href = response.redirect_url;
+                        } else {
+                            alert('Error: No redirect URL received');
+                            $button.prop('disabled', false).html('Proceed to Payment');
+                        }
+                    },
+                    error: function (xhr) {
+                        let error = 'Error creating consultation. Please try again.';
+
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            error = xhr.responseJSON.error;
+                        } else if (xhr.status === 500) {
+                            error = 'Server error. Please contact support.';
+                        }
+
+                        console.error('Error details:', xhr.responseText); // Debug log
+                        alert(error);
+                        $button.prop('disabled', false).html('Proceed to Payment');
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}

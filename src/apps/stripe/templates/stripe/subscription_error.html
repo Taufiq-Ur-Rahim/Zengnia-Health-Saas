@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Dashboard
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 subscription-container">
+                <div class="d-flex flex-column justify-content-between min-vh-100 py-4">
+                    <div class="d-flex flex-column justify-content-center align-items-center mb-4">
+                        <div class="mb-4 text-center">
+                            <i class="bi bi-x-circle-fill error-icon"></i>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header text-center">
+                                <h3 class="mb-0 card-title">Subscription Required</h3>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <p class="text-muted mb-4">You don't have an active subscription to access this feature. Please contact your system administrator to resolve this issue.</p>
+
+                                    <div class="support-contact">
+                                        <p class="mb-1"><strong>Need immediate assistance?</strong></p>
+                                        <p class="mb-1">Email: {{ request.user.get_org_owner.email }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load crispy_forms_filters %}
+{% load core_tags %}
+{% load static %}
+
+{% block content %}
+    <div class="container-fluid py-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-12 col-xl-12">
+                <div class="card shadow-sm">
+                    <!-- Card Header -->
+                    <div class="card-header  pb-0 border-0">
+                        <h4 class="mb-0">Pharmacy Setup</h4>
+                        <p class="text-muted">Complete your pharmacy information and operating hours</p>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body">
+                        <!-- Messages -->
+
+                        <!-- Pharmacy Setup Form -->
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <!-- Pharmacy Information Section -->
+                            <div class="card mb-4 border-0 shadow-sm">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Pharmacy Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        {% for field in form %}
+                                            <div class="col-md-6 mb-3">
+                                                {{ field|as_crispy_field }}
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pharmacy Timings Section -->
+                            <div class="card mb-4 border-0 shadow-sm">
+                                <div class="card-header bg-white py-3">
+                                    <h5 class="mb-0">Pharmacy Timings</h5>
+                                    <p class="text-muted small mb-0">Set your weekly operating hours</p>
+                                </div>
+                                <div class="card-body">
+
+                                    {{ timing_formset.management_form }}
+
+                                    <div class="table-responsive">
+                                        <table class="table table-borderless">
+                                            <thead class="bg-light">
+                                            <tr>
+                                                <th scope="col" class="fw-normal">Day</th>
+                                                <th scope="col" class="fw-normal">Opening Time</th>
+                                                <th scope="col" class="fw-normal">Closing Time</th>
+                                                <th scope="col" class="fw-normal">Closed</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for timing_form in timing_formset %}
+                                                <tr class="align-middle">
+                                                    <!-- render all hidden fields -->
+                                                    {% for hidden in timing_form.hidden_fields %}
+                                                        {{ hidden }}
+                                                    {% endfor %}
+
+                                                    <td>{{ timing_form.day_of_week }}</td>
+                                                    <td>{{ timing_form.open_time|as_crispy_field }}</td>
+                                                    <td>{{ timing_form.close_time|as_crispy_field }}</td>
+                                                    <td>
+                                                        <div class="form-check form-switch mt-3">
+                                                            {{ timing_form.is_closed }}
+                                                            <label class="form-check-label"
+                                                                   for="{{ timing_form.is_closed.id_for_label }}"></label>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <button type="submit" class="btn btn-primary px-4 py-2">
+                                    <i class="fas fa-save me-2"></i>Save Pharmacy Information
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}

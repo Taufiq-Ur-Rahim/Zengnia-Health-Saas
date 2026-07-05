@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block sub_title %}
+Connect Account Center
+{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #4051B5;
+        --primary-light: #E8EBF7;
+        --success: #2E7D32;
+        --success-light: #EDF7ED;
+        --warning: #ED6C02;
+        --warning-light: #FFF4E5;
+        --danger: #D32F2F;
+        --danger-light: #FDEDED;
+        --dark: #263238;
+        --light: #F5F7FA;
+        --gray: #607D8B;
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-radius: 8px;
+    }
+
+    .content-main {
+        padding: 1.5rem;
+        background-color: var(--light);
+        min-height: calc(100vh - 100px);
+    }
+
+    .content-header {
+        padding: 1rem 0;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .status-badge {
+        padding: 0.35rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .status-active {
+        background-color: var(--success-light);
+        color: var(--success);
+    }
+
+    .status-inactive {
+        background-color: var(--danger-light);
+        color: var(--danger);
+    }
+
+    .card-metric {
+        border-radius: var(--card-radius);
+        box-shadow: var(--card-shadow);
+        border: none;
+        transition: all 0.2s ease;
+        height: 100%;
+        background: white;
+        border-top: 4px solid transparent;
+    }
+
+    .card-metric:hover {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .balance-card {
+        border-top-color: var(--success);
+    }
+
+    .pending-card {
+        border-top-color: var(--warning);
+    }
+
+    .card-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .balance-card .card-icon {
+        background-color: var(--success-light);
+        color: var(--success);
+    }
+
+    .pending-card .card-icon {
+        background-color: var(--warning-light);
+        color: var(--warning);
+    }
+
+    .account-card {
+        border-radius: var(--card-radius);
+        box-shadow: var(--card-shadow);
+        border: none;
+        transition: all 0.2s ease;
+        overflow: hidden;
+    }
+
+    .account-card:hover {
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .account-card-header {
+        padding: 1.25rem;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+        background: white;
+    }
+
+    .account-card-body {
+        padding: 1.5rem;
+    }
+
+    .metric-value {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: var(--dark);
+    }
+
+    .metric-label {
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+        color: var(--gray);
+        font-weight: 500;
+    }
+
+    .metric-description {
+        font-size: 0.8rem;
+        color: var(--gray);
+    }
+
+    @media (max-width: 768px) {
+        .content-main {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<section class="content-main">
+    <!-- Header Section -->
+    <div class="content-header">
+        <div class="d-flex align-items-center justify-content-between flex-wrap">
+            <div class="flex-grow-1 me-3">
+                <h3 class="mb-1">Connect Account Center</h3>
+
+                {% if not request.user.is_stripe_connected %}
+                <div class="d-flex align-items-center mt-2">
+                    <span class="status-badge status-inactive me-2">Not Connected</span>
+                    <p class="mb-0 text-muted">Your Stripe Connect account is not set up</p>
+                </div>
+                {% else %}
+                    {% if not request.user.is_stripe_account_active %}
+                    <div class="d-flex align-items-center mt-2">
+                        <span class="status-badge status-inactive me-2">Inactive</span>
+                        <p class="mb-0 text-muted">Your Stripe Connect account is created but inactive</p>
+                    </div>
+                    {% else %}
+                    <div class="d-flex align-items-center mt-2">
+                        <span class="status-badge status-active me-2">Active</span>
+                        <p class="mb-0 text-muted">Your Stripe Connect account is active and ready</p>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+            <div class="mt-3 mt-sm-0">
+                <a href="{% url 'stripe:connect-wallet' %}" class="btn btn-primary d-flex align-items-center">
+                    <i class="ti ti-external-link me-2"></i>
+                    Manage Connect Account
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Balance Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6 col-md-6">
+            <div class="card-metric balance-card p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="metric-label">AVAILABLE BALANCE</p>
+                        <h3 class="metric-value">${{ request.user.get_user_wallet.connect_available_balance }}</h3>
+                        <p class="metric-description mb-0">Funds ready for withdrawal</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="ri ri-wallet-2-line"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+            <div class="card-metric pending-card p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <p class="metric-label">PENDING BALANCE</p>
+                        <h3 class="metric-value">${{ request.user.get_user_wallet.connect_pending_balance }}</h3>
+                        <p class="metric-description mb-0">Processing funds</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="ri ri-clockwise-2-line"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bank/Card Section -->
+    <div class="content-header">
+        <div>
+            <h4 class="mb-1">Your Bank & Card Details</h4>
+            <p class="text-muted mb-0">
+                Ensure your connected bank account or card is verified and operational for withdrawals.
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+        {% if external_accounts %}
+            {% for external_account in external_accounts %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="account-card">
+                    <div class="account-card-header">
+                        <h5 class="mb-0">
+                            {% if external_account.is_card %}
+                            Credit/Debit Card
+                            {% else %}
+                            Bank Account
+                            {% endif %}
+                        </h5>
+                    </div>
+                    <div class="account-card-body">
+                        <div class="text-center mb-3">
+                            <img
+                                alt="{% if external_account.is_card %}card{% else %}bank{% endif %}"
+                                height="120"
+                                src="{% static external_account.is_card|yesno:'dashboard/img/card.png,dashboard/img/bank.png' %}"
+                            >
+                        </div>
+
+                        <div class="text-center">
+                            {% if external_account.is_card %}
+                            <p class="fw-bold mb-1">{{ external_account.card_brand }}</p>
+                            <p class="text-muted mb-2">Ending with •••• {{ external_account.last4 }}</p>
+                            {% else %}
+                            <p class="fw-bold mb-1">{{ external_account.bank_bank_name }}</p>
+                            <p class="text-muted mb-2">Ending with •••• {{ external_account.last4 }}</p>
+                            <p class="text-muted small">{{ external_account.country }}</p>
+                            {% endif %}
+
+                            <div class="mt-3">
+                                {% if external_account.is_active %}
+                                <span class="status-badge status-active">Active</span>
+                                {% else %}
+                                <span class="status-badge status-inactive">Inactive</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="col-12">
+            <div class="account-card">
+                <div class="account-card-body text-center py-5">
+                    <i class="ti ti-credit-card-off text-muted mb-3" style="font-size: 3rem;"></i>
+                    <h5 class="text-muted">No External Account Found</h5>
+                    <p class="text-muted mb-0">Please add a bank account or card to enable withdrawals</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock content %}

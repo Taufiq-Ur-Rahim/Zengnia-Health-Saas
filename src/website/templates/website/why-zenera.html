@@ -1,0 +1,415 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+    <style>
+        .gt-hero-5 {
+            padding: 129px 0 150px;
+        }
+
+        .gt-hero-3::before {
+            height: calc(100% - 9px);
+        }
+    </style>
+    <div class="gt-breadcrumb-wrapper bg-cover"
+         style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+        <div class="container">
+            <div class="gt-page-heading">
+                <div class="gt-breadcrumb-sub-title">
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s"
+                        style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Why Choose
+                        <span>Zenara</span></h1>
+                </div>
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s"
+                    style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                    <li>
+                        <a href="#">
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        Why Choose Zenara
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <section class="gt-about-section fix section-padding pt-0">
+        <div class="container">
+            <div class="gt-about-wrapper-3 section-padding pb-0">
+                <div class="clicp-shape">
+                    <img src="{% static 'website/img/new-add/clip-path.png' %}" alt="img">
+                </div>
+                <div class="row g-4">
+                    <div class="col-xl-6">
+                        <div class="gt-about-content">
+                            <div class="gt-section-title style-3 mb-0">
+                                <h6 class="tt-capitalize wow fadeInUp"
+                                    style="visibility: visible; animation-name: fadeInUp;">Why Zenara</h6>
+                                <h2 class="char-animation">
+                                    Transform healthcare delivery with seamless technology
+                                </h2>
+                            </div>
+                            <p class="gt-text wow fadeInUp" data-wow-delay=".3s"
+                               style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                Zenara unites Telemedicine, Telepharmacy, EHR, EMR, and Medical Billing into one secure cloud platform—empowering providers to deliver better care and streamline operations. Our integrated approach eliminates workflow fragmentation and enhances patient outcomes.
+                            </p>
+                            <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s"
+                                style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                <li>
+                                    <span class="gt-circle-box"></span>
+                                    <div class="gt-content">
+                                        <h4>All-in-One Healthcare Platform</h4>
+                                        <span>
+                                            Automate your clinical, administrative, and billing workflows in one unified system. Eliminate data silos and enable seamless care coordination across your organization.
+                                        </span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="gt-circle-box"></span>
+                                    <div class="gt-content">
+                                        <h4>Secure & Compliant</h4>
+                                        <span>
+                                            Built with HIPAA, GDPR, and EPCS compliance at our core. Enterprise-grade security with full audit trails and data encryption to protect patient information.
+                                        </span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="gt-circle-box"></span>
+                                    <div class="gt-content">
+                                        <h4>Future-Ready Technology</h4>
+                                        <span>
+                                            Cloud-based, interoperable platform with HL7/FHIR APIs that integrates with your existing systems and scales with your practice's growth.
+                                        </span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div class="gt-about-image agn-choose-5-img">
+
+                            <div class="crm-imagewow wow fadeInRight" data-wow-delay=".3s"
+                                 style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInRight;">
+                                <img src="{% static 'website/img/why-zenara.png' %}" alt="Zenara Healthcare Platform">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gt-technology-section fix section-padding pt-0">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+                    <div class="gt-technology-box-items fix bg-cover"
+                         style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+
+                        <div class="content">
+                            <div class="gt-section-title style-2 mb-0">
+                                <h6 class="wow fadeInUp tt-capitalize"
+                                    style="visibility: visible; animation-name: fadeInUp;">Security & Compliance</h6>
+                                <h2 class="text-white char-animation">
+                                    Built for Healthcare Security
+                                </h2>
+                            </div>
+                            <p class="wow fadeInUp" data-wow-delay=".3s"
+                               style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                Zenara is HIPAA and GDPR compliant, EPCS-ready, and built with audit trails and data encryption at every step. With HL7 and FHIR interoperability, your practice stays future-proof and regulation-ready.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gt-technology-box-items fix bg-cover"
+                         style="background-image: url('{% static 'website/img/home-2/technology-bg.jpg' %}');">
+                        <div class="content">
+                            <div class="gt-section-title style-2 mb-0">
+                                <h6 class="wow fadeInUp tt-capitalize"
+                                    style="visibility: visible; animation-name: fadeInUp;">Innovation & Scalability</h6>
+                                <h2 class="text-white char-animation">
+                                    Technology That Grows With You
+                                </h2>
+                            </div>
+                            <p class="wow fadeInUp" data-wow-delay=".3s"
+                               style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                From integrated telemedicine to AI-powered analytics, Zenara helps providers stay ahead of the curve. Our cloud-first platform grows with your practice, whether you're a single provider or a large hospital network.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="testimonial-section-5 mb-5 fix ">
+        <div class="container">
+            <div class="testimonial-wrapper-5">
+                <div class="gt-section-title-area">
+                    <div class="gt-section-title style-5">
+                        <div class="sub-title wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
+                            <h6 class="tt-capitalize">Testimonials</h6>
+                        </div>
+                        <h2 class="char-animation">
+                            What our healthcare partners <br> say about Zenara
+                        </h2>
+                    </div>
+                    <p class="wow fadeInUp" data-wow-delay=".5s"
+                       style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                        Healthcare providers across specialties trust Zenara to streamline their operations <br> and enhance patient care. Here's what our community has to say about their experience <br> with our integrated healthcare platform.
+                    </p>
+                </div>
+                <div class="row">
+                    <div class="col-xl-2 col-lg-4">
+                        <div class="testimonial-left-5 wow fadeInUp" data-wow-delay=".3s"
+                             style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                            <div class="client-img">
+                                <img src="{% static 'website/img/testimonial/10.png' %}" alt="img">
+                                <div class="content">
+                                    <div class="star">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <p>15k+(Healthcare Providers)</p>
+                                </div>
+                            </div>
+                            <div class="array-button style-5 wow fadeInUp" data-wow-delay=".5s"
+                                 style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                <button class="array-prev" tabindex="0" aria-label="Next slide"
+                                        aria-controls="swiper-wrapper-10e04421f极a12c10d9"><i
+                                        class="fa-regular fa-arrow-left-long"></i></button>
+                                <button class="array-next" tabindex="0" aria-label="Previous slide"
+                                        aria-controls="swiper-wrapper-10e04421f4a12c10d9"><i
+                                        class="fa-regular fa-arrow-right-long"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-10 col-lg-8">
+                        <div class="swiper testimonial-slider-5 swiper-initialized swiper-horizontal swiper-pointer-events swiper-backface-hidden">
+                            <div class="swiper-wrapper" id="swiper-wrapper-10e04421f4a12c10d9" aria-live="off"
+                                 style="transform: translate3d(-1771.5px, 0px, 0px); transition-duration: 2000ms;">
+                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev"
+                                     data-swiper-slide-index="0" role="group" aria-label="1 / 2"
+                                     style="width: 560.5px; margin-right: 30px;">
+                                    <div class="testimonial-box-items-5">
+                                        <div class="icon">
+                                            <img src="{% static 'website/img/testimonial/icon.png' %}" alt="img">
+                                        </div>
+                                        <div class="testimonial-img">
+                                            <img src="{% static 'website/img/testimonial/01.png' %}" alt="img">
+                                            <div class="shape-img">
+                                                <img src="{% static 'website/img/testimonial/shape.png' %}" alt="img">
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="client-info">
+                                                <div class="star">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                                <h5>Dr. Sarah Johnson</h5>
+                                                <span>Family Medicine Physician</span>
+                                            </div>
+                                            <p>
+                                                "Zenara transformed our practice completely. The seamless integration between telemedicine, EMR, and billing has cut our administrative workload in half. Our patients love the convenience of virtual visits."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active"
+                                     data-swiper-slide-index="1" role="group" aria-label="2 / 2"
+                                     style="width: 560.5px; margin-right: 30px;">
+                                    <div class="testimonial-box-items-5">
+                                        <div class="icon">
+                                            <img src="{% static 'website/img/testimonial/icon.png' %}" alt="img">
+                                        </div>
+                                        <div class="testimonial-img">
+                                            <img src="{% static 'website/img/testimonial/02.png' %}" alt="img">
+                                            <div class="shape-img">
+                                                <img src="{% static 'website/img/testimonial/shape.png' %}" alt="img">
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="client-info">
+                                                <div class="star">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                                <h5>Michael Roberts</h5>
+                                                <span>Practice Administrator</span>
+                                            </div>
+                                            <p>
+                                                "The billing module alone has been worth the investment. We've reduced claim denials by 35% and accelerated our collections process. The real-time reporting gives us visibility into our revenue cycle."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide swiper-slide-prev swiper-slide-duplicate-next"
+                                     data-swiper-slide-index="0" role="group" aria-label="1 / 2"
+                                     style="width: 560.5px; margin-right: 30px;">
+                                    <div class="testimonial-box-items-5">
+                                        <div class="icon">
+                                            <img src="{% static 'website/img/testimonial/icon.png' %}" alt="img">
+                                        </div>
+                                        <div class="testimonial-img">
+                                            <img src="{% static 'website/img/testimonial/01.png' %}" alt="img">
+                                            <div class="shape-img">
+                                                <img src="{% static 'website/img/testimonial/shape.png' %}" alt="img">
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="client-info">
+                                                <div class="star">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                                <h5>Dr. Sarah Johnson</h5>
+                                                <span>Family Medicine Physician</span>
+                                            </div>
+                                            <p>
+                                                "Zenara transformed our practice completely. The seamless integration between telemedicine, EMR, and billing has cut our administrative workload in half. Our patients love the convenience of virtual visits."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide swiper-slide-active" data-swiper-slide-index="1" role="group"
+                                     aria-label="2 / 2" style="width: 560.5px; margin-right: 30px;">
+                                    <div class="testimonial-box-items-5">
+                                        <div class="icon">
+                                            <img src="{% static 'website/img/testimonial/icon.png' %}" alt="img">
+                                        </div>
+                                        <div class="testimonial-img">
+                                            <img src="{% static 'website/img/testimonial/02.png' %}" alt="img">
+                                            <div class="shape-img">
+                                                <img src="{% static 'website/img/testimonial/shape.png' %}" alt="img">
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="client-info">
+                                                <div class="star">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                                <h5>Michael Roberts</h5>
+                                                <span>Practice Administrator</span>
+                                            </div>
+                                            <p>
+                                                "The billing module alone has been worth the investment. We've reduced claim denials by 35% and accelerated our collections process. The real-time reporting gives us visibility into our revenue cycle."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-next swiper-slide-duplicate-prev"
+                                     data-swiper-slide-index="0" role="group" aria-label="1 / 2"
+                                     style="width: 560.5px; margin-right: 30px;">
+                                    <div class="testimonial-box-items-5">
+                                        <div class="icon">
+                                            <img src="{% static 'website/img/testimonial/icon.png' %}" alt="img">
+                                        </div>
+                                        <div class="testimonial-img">
+                                            <img src="{% static 'website/img/testimonial/01.png' %}" alt="img">
+                                            <div class="shape-img">
+                                                <img src="{% static 'website/img/testimonial/shape.png' %}" alt="img">
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="client-info">
+                                                <div class="star">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                                <h5>Dr. Sarah Johnson</h5>
+                                                <span>Family Medicine Physician</span>
+                                            </div>
+                                            <p>
+                                                "Zenara transformed our practice completely. The seamless integration between telemedicine, EMR, and billing has cut our administrative workload in half. Our patients love the convenience of virtual visits."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active"
+                                     data-swiper-slide-index="1" role="group" aria-label="2 / 2"
+                                     style="width: 560.5px; margin-right: 30px;">
+                                    <div class="testimonial-box-items-5">
+                                        <div class="icon">
+                                            <img src="{% static 'website/img/testimonial/icon.png' %}" alt="img">
+                                        </div>
+                                        <div class="testimonial-img">
+                                            <img src="{% static 'website/img/testimonial/02.png' %}" alt="img">
+                                            <div class="shape-img">
+                                                <img src="{% static 'website/img/testimonial/shape.png' %}" alt="img">
+                                            </div>
+                                        </div>
+                                        <div class="content">
+                                            <div class="client-info">
+                                                <div class="star">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                </div>
+                                                <h5>Michael Roberts</h5>
+                                                <span>Practice Administrator</span>
+                                            </div>
+                                            <p>
+                                                "The billing module alone has been worth the investment. We've reduced claim denials by 35% and accelerated our collections process. The real-time reporting gives us visibility into our revenue cycle."
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+
+{% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+        <h2 class="char-animation">
+ The Choice is Clear.
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+    Zenara delivers security, compliance, and innovation in one easy-to-use platform — designed to transform how you deliver care.
+    </p>
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s"
+         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
+        <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">Contact</a>
+    </div>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            14-day free trial
+        </li>
+    </ul>
+{% endblock %}

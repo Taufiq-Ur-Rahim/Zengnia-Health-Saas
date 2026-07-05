@@ -1,0 +1,167 @@
+<!-- consultations/zoom_config_setup.html -->
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}Zoom Configuration Setup{% endblock %}
+
+{% block content_head_title %}Zoom API Configuration{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">Zoom API Credentials</h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {# Show global / non-field errors (e.g., invalid Zoom credentials) #}
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-12">
+                                {{ form.zoom_client_id|as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                {{ form.zoom_client_secret|as_crispy_field }}
+                                <small class="form-text text-muted">
+                                    Your Zoom Client Secret. We store this securely.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                {{ form.zoom_account_id|as_crispy_field }}
+                                <small class="form-text text-muted">
+                                    Your Zoom Account ID (sometimes called JWT App Key)
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save & Validate Configuration
+                                </button>
+                                <a href="{% url 'analytics:dashboard' %}" class="btn btn-secondary">Cancel</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">Configuration Status</h5>
+                </div>
+                <div class="card-body">
+                    {% if config %}
+                        <div class="mb-3">
+                            <strong>Status:</strong>
+                            <span class="badge bg-{% if config.is_active %}success{% else %}danger{% endif %}">
+                            {% if config.is_active %}Active{% else %}Inactive{% endif %}
+                        </span>
+                        </div>
+
+                        {% if config.is_active %}
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle"></i>
+                                Your Zoom configuration is active and validated.
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                Configuration needs validation. Please save with correct credentials.
+                            </div>
+                        {% endif %}
+
+                        {% if config.token_last_fetched %}
+                            <div class="mb-2">
+                                <strong>Last Validated:</strong><br>
+                                {{ config.token_last_fetched|date:"M d, Y H:i" }}
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-2">
+                            <strong>Created:</strong><br>
+                            {{ config.created_at|date:"M d, Y" }}
+                        </div>
+
+                        <div class="mb-2">
+                            <strong>Last Updated:</strong><br>
+                            {{ config.updated_at|date:"M d, Y H:i" }}
+                        </div>
+
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            No Zoom configuration found. Please set up your credentials.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h5 class="card-title">Help & Instructions</h5>
+                </div>
+                <div class="card-body">
+                    <h6>How to get Zoom credentials:</h6>
+                    <ol class="small">
+                        <li>Go to <a href="https://marketplace.zoom.us/" target="_blank">Zoom App Marketplace</a></li>
+                        <li>Create a JWT App or OAuth App</li>
+                        <li>Copy the Client ID, Client Secret, and Account ID</li>
+                        <li>Paste them in the form and click "Save & Validate"</li>
+                    </ol>
+
+                    <div class="alert alert-info small">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>Note:</strong> Your credentials will be validated with Zoom's API when you save.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js-out %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Toggle password visibility for client secret
+            const secretField = document.getElementById('{{ form.zoom_client_secret.id_for_label }}');
+            const toggleButton = document.createElement('button');
+            toggleButton.type = 'button';
+            toggleButton.className = 'btn btn-sm btn-outline-secondary position-absolute';
+            toggleButton.style.right = '10px';
+            toggleButton.style.top = '50%';
+            toggleButton.style.transform = 'translateY(-50%)';
+            toggleButton.innerHTML = '<i class="fas fa-eye"></i>';
+
+            const secretContainer = secretField.parentElement;
+            secretContainer.style.position = 'relative';
+            secretContainer.appendChild(toggleButton);
+
+            toggleButton.addEventListener('click', function () {
+                if (secretField.type === 'password') {
+                    secretField.type = 'text';
+                    toggleButton.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    secretField.type = 'password';
+                    toggleButton.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+        });
+    </script>
+{% endblock %}

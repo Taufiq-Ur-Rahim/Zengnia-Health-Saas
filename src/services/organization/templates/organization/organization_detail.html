@@ -1,0 +1,631 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    {{ organization.name }} - Doctors
+{% endblock %}
+
+{% block content_head_title %}
+    {{ organization.name }} - Medical Staff
+{% endblock %}
+
+{% block content %}
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --secondary: #6c757d;
+            --success: #00d97e;
+            --danger: #e63757;
+            --warning: #f6c343;
+            --info: #39afd1;
+            --light: #edf2f9;
+            --dark: #12263f;
+        }
+
+        .org-header {
+            background: linear-gradient(to right, #2c7be5, #1a68d1);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .org-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .stat-item h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .doctor-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            font-size: 1.25rem;
+        }
+
+        .card-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .doctor-info i {
+            width: 20px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .specialty-badge {
+            background: linear-gradient(to right, #e1f0ff, #cfe6ff);
+            color: #0a58ca;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .experience-badge {
+            background: linear-gradient(to right, #fff2d8, #ffe9c5);
+            color: #fd7e14;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .fee-badge {
+            background: linear-gradient(to right, #d8f5e4, #c5efd6);
+            color: #198754;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #edf2f9;
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .btn-profile {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-profile:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(44, 123, 229, 0.3);
+        }
+
+        .btn-appointment {
+            background: linear-gradient(to right, var(--primary), #1a68d1);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(44, 123, 229, 0.3);
+        }
+
+        .btn-appointment:hover {
+            background: linear-gradient(to right, #1a68d1, var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(44, 123, 229, 0.4);
+        }
+
+        .btn-appointment:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            box-shadow: none;
+        }
+
+
+        .rating i {
+            color: #ffc107;
+            font-size: 14px;
+            margin-right: 3px;
+        }
+
+        .status-badge {
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .status-available {
+            background: linear-gradient(to right, #28a745, #20c997);
+            color: white;
+        }
+
+        .status-unavailable {
+            background: linear-gradient(to right, #dc3545, #e63757);
+            color: white;
+        }
+
+        .filter-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .page-link {
+            border-radius: 10px;
+            margin: 0 5px;
+            border: none;
+            color: var(--dark);
+        }
+
+        .page-item.active .page-link {
+            background: linear-gradient(to right, var(--primary), #1a68d1);
+            border: none;
+        }
+
+        .results-count {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .doctor-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+
+    <div class="container-fluid">
+        <!-- Organization Header -->
+        <!-- Organization Header -->
+        <div class="org-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ organization.thumbnail_image|image_or_placeholder }}"
+                             class="rounded me-3"
+                             alt="{{ organization.name }} logo"
+                             style="width: 60px; height: 60px; object-fit: cover;">
+                        <div>
+                            <h2 class="mb-0">{{ organization.name }}</h2>
+                            {% if organization.tagline %}
+                                <p class="mb-0">"{{ organization.tagline }}"</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="org-stats">
+                        <div class="stat-item">
+                            <h4>{{ doctors|length }}</h4>
+                            <p>Doctor{{ doctors.count|pluralize }}</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>{{ department_count }}</h4>
+                            <p>Department{{ department_count|pluralize }}</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>{{ organization.established_year|date:"Y" }}</h4>
+                            <p>Established</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 text-md-end">
+                    <p class="mb-1"><i
+                            class="ri-map-pin-line me-2"></i> {{ organization.address }}, {{ organization.city }}, {{ organization.state }}
+                    </p>
+                    <p class="mb-1"><i class="ri-phone-line me-2"></i> {{ organization.phone }}</p>
+                    <p class="mb-1"><i class="ri-mail-line me-2"></i> {{ organization.email }}</p>
+
+                    {% if organization.accreditation %}
+                        <p class="mb-1"><i class="ri-shield-check-line me-2"></i>
+                            Accreditation: {{ organization.accreditation }}</p>
+                    {% endif %}
+
+                    {% if organization.license_number %}
+                        <p class="mb-1"><i class="ri-award-line me-2"></i> License: {{ organization.license_number }}
+                        </p>
+                        {% if organization.license_expiry_date %}
+                            <p class="text-muted small">Expiry: {{ organization.license_expiry_date|date:"M d, Y" }}</p>
+                        {% endif %}
+                    {% endif %}
+
+                    <!-- Verification Badge -->
+                    <span class="badge
+                {% if organization.verification_status == 'approved' %} bg-success
+                {% elif organization.verification_status == 'pending' %} bg-warning
+                {% else %} bg-danger {% endif %}">
+                {{ organization.verification_status|title }}
+            </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Organization Details Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                {% if organization.description %}
+                    <h5>About Us</h5>
+                    <p>{{ organization.description }}</p>
+                {% endif %}
+
+                {% if organization.content %}
+                    <h5>Details</h5>
+                    <div>{{ organization.content|safe }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-md-3">
+                <div class="filter-sidebar">
+                    <div class="filter-header">
+                        <h5 class="mb-0">Filters</h5>
+                    </div>
+
+                    <form method="get" id="doctor-filter-form">
+                        <!-- Department Filter -->
+                        <div class="mb-3">
+                            <label class="form-label">Department</label>
+                            <select class="form-select" name="department">
+                                <option value="">All Departments</option>
+                                {% for dept in departments %}
+                                    <option value="{{ dept.id }}"
+                                            {% if request.GET.department == dept.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ dept.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Specialty Filter -->
+                        <div class="mb-3">
+                            <label class="form-label">Specialty</label>
+                            <select class="form-select" name="specialty">
+                                <option value="">All Specialties</option>
+                                {% for specialty in specialties %}
+                                    <option value="{{ specialty }}"
+                                            {% if request.GET.specialty == specialty %}selected{% endif %}>
+                                        {{ specialty }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Experience Filter -->
+                        <div class="mb-3">
+                            <label class="form-label">Experience</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="experience" value="" id="exp-all"
+                                       {% if not request.GET.experience %}checked{% endif %}>
+                                <label class="form-check-label" for="exp-all">
+                                    Any Experience
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="experience" value="5" id="exp-5"
+                                       {% if request.GET.experience == "5" %}checked{% endif %}>
+                                <label class="form-check-label" for="exp-5">
+                                    5+ Years
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="experience" value="10" id="exp-10"
+                                       {% if request.GET.experience == "10" %}checked{% endif %}>
+                                <label class="form-check-label" for="exp-10">
+                                    10+ Years
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Apply Filters
+                        </button>
+                        <a href="{% url 'organization:organization_detail' organization.id %}"
+                           class="btn btn-outline-secondary w-100 mt-2">
+                            Clear Filters
+                        </a>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Doctors Listing -->
+            <div class="col-md-9">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h5 class="card-title mb-0">Medical Staff</h5>
+                                <p class="results-count mb-0">
+                                    Showing {{ doctors.start_index }}-{{ doctors.end_index }}
+                                    of {{ doctors.paginator.count }} doctor{{ doctors.paginator.count|pluralize }}
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <form method="get" class="d-flex">
+                                    <input type="text" class="form-control me-2" placeholder="Search doctors..."
+                                           name="search" value="{{ request.GET.search }}">
+                                    <button class="btn btn-primary" type="submit">
+                                        <i class="ri-search-line"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    {% for doctor in doctors %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="doctor-card shadow-sm">
+                                <div class="card-body">
+
+                                    {% if doctor.is_active %}
+                                        <span class="status-badge status-available">
+                                        <i class="ri-checkbox-circle-line me-1"></i> Available
+                                    </span>
+                                    {% else %}
+                                        <span class="status-badge status-unavailable">
+                                            <i class="ri-close-circle-line me-1"></i> Not Available
+                                        </span>
+                                    {% endif %}
+
+                                    <div class="doctor-header">
+                                        <img src="{{ doctor.user.profile_picture|image_or_placeholder }}"
+                                             class="doctor-image" alt="Dr. {{ doctor.user.get_full_name }}">
+                                        <div>
+                                            <h4 class="card-title">Dr. {{ doctor.user.get_full_name }}</h4>
+                                            <h6 class="card-subtitle">{{ doctor.designation|default:"Medical Doctor" }}</h6>
+                                        </div>
+                                    </div>
+
+                                    <div class="doctor-info">
+                                        <i class="ri-graduation-cap-line"></i>
+                                        <span>{{ doctor.qualification|default:"Medical Degree" }}</span>
+                                    </div>
+                                    <div class="doctor-info">
+                                        <i class="ri-hospital-line"></i>
+                                        <span>{{ doctor.doctor_department.name }}</span>
+                                    </div>
+                                    {% if doctor.experience %}
+                                        <div class="doctor-info">
+                                            <i class="ri-stethoscope-line"></i>
+                                            <span>{{ doctor.experience }} Year{{ doctor.experience|pluralize }} Experience</span>
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="badge-container">
+                                        {% if doctor.specialist %}
+                                            <span class="specialty-badge">{{ doctor.specialist }}</span>
+                                        {% endif %}
+                                        {% if doctor.experience %}
+                                            <span class="experience-badge">{{ doctor.experience }}+ yrs</span>
+                                        {% endif %}
+                                        {% if doctor.appointment_fee %}
+                                            <span class="fee-badge">${{ doctor.appointment_fee }}</span>
+                                        {% endif %}
+                                    </div>
+
+                                    {% if doctor.description %}
+                                        <p class="card-text">{{ doctor.description|truncatewords:20 }}</p>
+                                    {% endif %}
+
+                                    <div class="action-buttons">
+                                        <a href="{% url 'doctor:doctor_detail' doctor.pk %}" class="btn btn-light">
+                                            <i class="ri-user-3-line me-1"></i> Profile
+                                        </a>
+                                        {% if doctor.is_active %}
+                                            <a href="{% url 'doctor:doctor_booking' doctor.pk %}" class="btn btn-primary">
+                                                <i class="ri-calendar-check-line me-1"></i> Book
+                                            </a>
+                                        {% else %}
+                                            <button class="btn btn-appointment" disabled>
+                                                <i class="ri-calendar-close-line me-1"></i> Unavailable
+                                            </button>
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="col-12">
+                            <div id="noresult">
+                                <div class="text-center py-4">
+                                    <!-- Center container using Flexbox -->
+                                    <div class="d-flex justify-content-center align-items-center mb-3">
+                                        <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+                                                type="module"></script>
+                                        <dotlottie-player
+                                                src="https://lottie.host/6a9149db-9fcb-4334-9f67-be9bc3f393de/6GkRxcuXZm.lottie"
+                                                background="transparent" speed="1"
+                                                style="width: 300px; height: 300px"
+                                                loop autoplay>
+                                        </dotlottie-player>
+                                    </div>
+                                    <h5 class="mt-2">Sorry! No Result Found</h5>
+                                    <p class="text-muted mb-0">We've searched the database
+                                        completely
+                                        but did not find any result for you.</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Pagination -->
+                {% if doctors.has_other_pages %}
+                    <nav aria-label="Doctors pagination" class="pagination-container">
+                        <ul class="pagination">
+                            {% if doctors.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page=
+
+
+
+
+
+                                            {{ doctors.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link"><i class="fas fa-chevron-left"></i></span>
+                                </li>
+                            {% endif %}
+
+                            {% for i in doctors.paginator.page_range %}
+                                {% if doctors.number == i %}
+                                    <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+                                {% else %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?page=
+
+
+
+
+
+                                                {{ i }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ i }}</a>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if doctors.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page=
+
+
+
+
+
+                                            {{ doctors.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled">
+                                    <span class="page-link"><i class="fas fa-chevron-right"></i></span>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        // Filter form functionality
+        document.getElementById('doctor-filter-form').addEventListener('submit', function (e) {
+            // Form will submit normally with GET parameters
+        });
+    </script>
+{% endblock %}

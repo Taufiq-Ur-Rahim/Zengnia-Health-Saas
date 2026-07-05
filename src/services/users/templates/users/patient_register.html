@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% load crispy_forms_filters %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Patient Registration
+{% endblock %}
+
+{% block only-body %}
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #004494;
+            --success: #28a745;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+
+        .register-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 1100px;
+            background: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 28px 18px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .logo-container img {
+            max-width: 110px;
+            height: auto;
+        }
+
+        .register-title {
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .register-desc {
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        /* Steps List Styling */
+        .steps-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 32px;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0 24px 0 0;
+        }
+
+        .step-icon {
+            font-size: 28px;
+            color: var(--primary);
+            background: #e6f0fa;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+        }
+
+        .step-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+        }
+
+        .step-separator {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 2px;
+            background: #d6e4ef;
+            border-radius: 2px;
+        }
+
+        /* Highlight current step */
+        .step-item.active .step-icon {
+            color: #fff;
+            background: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 86, 179, 0.1);
+        }
+
+        .step-item.active .step-label {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .steps-list {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .step-item {
+                padding: 0;
+            }
+
+            .step-separator {
+                display: none;
+            }
+        }
+
+        /* ...rest of your styles... */
+        .progress-container {
+            margin-bottom: 18px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.4s;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #888;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .register-form h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #222;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.14rem rgba(0, 86, 179, 0.12);
+        }
+
+        .d-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 0;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            border: none;
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e6ea;
+        }
+
+        @media (max-width: 576px) {
+            .register-card {
+                padding: 12px 4px;
+            }
+        }
+    </style>
+    <div class="register-wrapper" aria-label="Patient registration form">
+        <div class="register-card" role="main">
+            <div class="logo-container">
+                <img src="{% static 'website/img/logo.png' %}" alt="Zenara Health Logo"/>
+            </div>
+            <div class="register-title">Register as a Patient</div>
+            <div class="register-desc">
+                Join Zenara Health as a patient to access your digital health records and insurance benefits.
+            </div>
+
+            <!-- Steps List -->
+            <div class="steps-list">
+                <div class="step-item {% if wizard.steps.current == '0' %}active{% endif %}">
+                    <span class="step-icon"><i class="ri-profile-line"></i></span>
+                    <span class="step-label">Profile</span>
+                    <span class="step-separator"></span>
+                </div>
+                <div class="step-item {% if wizard.steps.current == '1' %}active{% endif %}">
+                    <span class="step-icon"><i class="ri-user-add-line"></i></span>
+                    <span class="step-label">Account</span>
+                    <span class="step-separator"></span>
+                </div>
+                <div class="step-item {% if wizard.steps.current == '2' %}active{% endif %}">
+                    <span class="step-icon"><i class="ri-map-pin-line"></i></span>
+                    <span class="step-label">Address</span>
+                    <span class="step-separator"></span>
+                </div>
+                <div class="step-item {% if wizard.steps.current == '3' %}active{% endif %}">
+                    <span class="step-icon"><i class="ri-shield-line"></i></span>
+                    <span class="step-label">Insurance</span>
+                </div>
+            </div>
+
+            {% if wizard.steps.count > 1 %}
+                <div class="progress-container" aria-label="Form progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"
+                             style="width: {% widthratio wizard.steps.step1 wizard.steps.count 100 %}%"></div>
+                    </div>
+                    <div class="progress-text">Step {{ wizard.steps.step1 }} of {{ wizard.steps.count }}</div>
+                </div>
+            {% endif %}
+            <div class="register-form">
+                <form method="post" enctype="multipart/form-data" autocomplete="on" aria-label="Register patient form">
+                    {% csrf_token %}
+                    {{ wizard.management_form }}
+                    {% if wizard.form.forms %}
+                        {{ wizard.form.management_form }}
+                        {% for form in wizard.form.forms %}
+                            {% crispy form %}
+                        {% endfor %}
+                    {% else %}
+                        {% crispy wizard.form %}
+                    {% endif %}
+                    <div class="d-grid gap-3 mt-2">
+                        <button type="submit" class="btn btn-primary" aria-label="Continue registration">
+                            Continue <i class="ri-arrow-right-line ms-2"></i>
+                        </button>
+                        <a href="{% url 'account_login' %}" class="btn btn-secondary" aria-label="Go to login page">
+                            <i class="ri-login-box-line me-2"></i>Already have an account? Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

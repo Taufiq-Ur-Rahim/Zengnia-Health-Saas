@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}Pharmacist Details{% endblock %}
+
+{% block content_head_title %}{{ pharmacist.user.get_full_name }}{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Basic Information</h5>
+
+                    <div class="mb-3 text-center">
+                        <img src="{{ pharmacist.user.profile_image|image_or_placeholder }}" alt="Profile Image">
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>Name:</strong> {{ pharmacist.user.get_full_name_or_username }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Email:</strong> {{ pharmacist.user.email }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Phone Number:</strong> {{ pharmacist.user.phone_number|default:"N/A" }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Gender:</strong> {{ pharmacist.user.get_gender_display }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Date of Birth:</strong> {{ pharmacist.user.date_of_birth|date:"M d, Y"|default:"N/A" }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Role:</strong> {{ pharmacist.user.get_role_display }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Joined On:</strong> {{ pharmacist.user.date_joined|date:"M d, Y" }}
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <strong>License Number:</strong> {{ pharmacist.license_number }}
+                    </div>
+                    <div class="mb-3">
+                        <strong>Appointment Duration:</strong> {{ pharmacist.appointment_duration }} minutes
+                    </div>
+                    <div class="mb-3">
+                        <strong>Buffer Time:</strong> {{ pharmacist.buffer_time }} minutes
+                    </div>
+                    <div class="mb-3">
+                        <strong>Status:</strong>
+                        <span class="badge bg-{% if pharmacist.is_active %}success{% else %}danger{% endif %}">
+        {% if pharmacist.is_active %}Active{% else %}Inactive{% endif %}
+    </span>
+                    </div>
+
+                    <a href="{% url 'telepharmacy:pharmacist_update' pharmacist.pk %}" class="btn btn-primary btn-sm">Edit
+                        Information</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Weekly Availability</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Day</th>
+                                <th>Availability</th>
+                                <th>Hours</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for availability in pharmacist.availabilities.all %}
+                                <tr>
+                                    <td>{{ availability.get_day_of_week_display }}</td>
+                                    <td>
+                                    <span class="badge bg-{% if availability.is_available %}success{% else %}danger{% endif %}">
+                                        {% if availability.is_available %}Available{% else %}Unavailable{% endif %}
+                                    </span>
+                                    </td>
+                                    <td>
+                                        {% if availability.is_available %}
+                                            {{ availability.start_time|time:"H:i" }} -
+                                            {{ availability.end_time|time:"H:i" }}
+                                        {% else %}
+                                            -
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center">No availability set</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Regular Breaks</h5>
+                            {% if pharmacist.breaks.all %}
+                                <ul class="list-group list-group-flush">
+                                    {% for break in pharmacist.breaks.all %}
+                                        <li class="list-group-item">
+                                            <strong>{{ break.start_time|time:"H:i" }}
+                                                - {{ break.end_time|time:"H:i" }}</strong>
+                                            {% if break.description %}<br>{{ break.description }}{% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted">No regular breaks scheduled</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Upcoming Holidays</h5>
+                            {% if pharmacist.holidays.all %}
+                                <ul class="list-group list-group-flush">
+                                    {% for holiday in pharmacist.holidays.all %}
+                                        <li class="list-group-item">
+                                            <strong>{{ holiday.start_date|date:"M d" }}
+                                                - {{ holiday.end_date|date:"M d" }}</strong>
+                                            <br>{{ holiday.reason }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted">No upcoming holidays</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            {#        <a href="{% url 'pharmacist_list' %}" class="btn btn-secondary">Back to List</a>#}
+        </div>
+    </div>
+{% endblock %}

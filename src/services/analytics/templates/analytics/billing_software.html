@@ -1,0 +1,522 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Medical Billing Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Medical Billing System
+{% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+    <style>
+        .icon-card-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .icon-card {
+            margin-bottom: 10px;
+        }
+
+        .card-body.p-0 .list-group-item {
+            padding: 0.5rem 1rem;
+        }
+
+        .card-header.py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .card-body.p-2 {
+            padding: 0.5rem;
+        }
+    </style>
+
+    {% include 'analytics/include/navbar.html' %}
+
+    <!-- Welcome Section -->
+    <div class="shadow-sm mb-3">
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>
+                    Welcome {{ request.user.get_full_name|default:"Biller" }} 👋
+                    to your Billing Dashboard.
+                </h2>
+                <p>Manage all aspects of billing operations including invoices, claims, payments, and refunds in one
+                    place.</p>
+            </div>
+            <div class="date-badge">
+                <i class="ri-calendar-line"></i> <span id="current-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="my-4">
+        <div class="row g-4 justify-content-center">
+            <!-- Total Invoices -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background:white;border-left:5px solid #198754;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-success bg-opacity-10 rounded-custom">
+                                <i class="ri-file-text-line fs-3 text-success"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">{{ total_invoices }}</h5>
+                                <small class="text-muted">Total Invoices</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'billing:invoice_list' %}" class="text-success fw-semibold small">View All
+                                →</a>
+                            <span class="badge bg-success">{{ unpaid_invoices }} Unpaid</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Payments -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background:white;border-left:5px solid #8199e1;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-primary bg-opacity-10 rounded-custom">
+                                <i class="ri-bank-card-line fs-3 text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">${{ pending_payments }}</h5>
+                                <small class="text-muted">Pending Payments</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'billing:payment_list' %}" class="text-primary fw-semibold small">Process
+                                →</a>
+                            <span class="badge bg-primary">{{ partially_paid_invoices }} Partial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background:white;border-left:5px solid #b3606f;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-danger bg-opacity-10 rounded-custom">
+                                <i class="ri-wallet-3-line fs-3 text-danger"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">${{ total_revenue|floatformat:2 }}</h5>
+                                <small class="text-muted">Collected Revenue</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'billing:payment_list' %}" class="text-danger fw-semibold small">View
+                                Payments →</a>
+                            <span class="badge bg-danger">${{ today_payments }} Today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insurance Claims -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background:white;border-left:5px solid #ffa33b;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-warning bg-opacity-10 rounded-custom">
+                                <i class="ri-shield-user-line fs-3 text-warning"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">{{ insurance_claims }}</h5>
+                                <small class="text-muted">Insurance Claims</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <a href="{% url 'billing:insuranceclaim_list' %}" class="text-warning fw-semibold small">Manage
+                                →</a>
+                            <span class="badge bg-warning">${{ outstanding_claims }} Outstanding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Icon Dashboard -->
+    <div class="dashboard-wrapper shadow">
+        <div class="icon-dashboard">
+
+            <div class="icon-card-container">
+                <a href="{% url 'users:user_list' %}" class="icon-card navy-card">
+                    <div class="icon-wrapper"><i class="ri-user-5-line"></i></div>
+                </a>
+                <div class="icon-card-title">Users</div>
+            </div>
+            <div class="icon-card-container">
+                <a href="{% url 'billing:invoice_list' %}" class="icon-card blue-card">
+                    <div class="icon-wrapper"><i class="ri-file-text-line"></i></div>
+                </a>
+                <div class="icon-card-title">Invoices</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'billing:claimrequest_list' %}" class="icon-card orange-card">
+                    <div class="icon-wrapper"><i class="ri-git-pull-request-fill"></i></div>
+                </a>
+                <div class="icon-card-title">Claim Requests</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'billing:insuranceclaim_list' %}" class="icon-card purple-card">
+                    <div class="icon-wrapper"><i class="ri-shield-user-line"></i></div>
+                </a>
+                <div class="icon-card-title">Insurance Claims</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'billing:insuranceprovider_list' %}" class="icon-card green-card">
+                    <div class="icon-wrapper"><i class="ri-shield-user-line"></i></div>
+                </a>
+                <div class="icon-card-title">Insurance Providers</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'billing:payment_list' %}" class="icon-card navy-card">
+                    <div class="icon-wrapper"><i class="ri-bank-card-line"></i></div>
+                </a>
+                <div class="icon-card-title">Payments</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'billing:refund_list' %}" class="icon-card dark-card">
+                    <div class="icon-wrapper"><i class="ri-refund-2-line"></i></div>
+                </a>
+                <div class="icon-card-title">Refunds</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row mt-4">
+        <!-- Combined Trends Chart -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white py-2">
+                    <h6 class="mb-0">Claim & Payment Trends (Last 7 Days)</h6>
+                </div>
+                <div class="card-body p-2">
+                    <canvas id="combinedTrendsChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient Demographics Chart -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white py-2">
+                    <h6 class="mb-0">Patient Age Distribution</h6>
+                </div>
+                <div class="card-body p-2">
+                    <canvas id="patientDemographicsChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tables Section -->
+    <div class="row mt-4">
+        <!-- Latest Claim Requests Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Claim Requests</h6>
+                    <a href="{% url 'billing:claimrequest_list' %}">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for request in latest_claim_requests %}
+                                <tr>
+                                    <td>{{ request.patient.get_full_name|default:request.patient.username }}</td>
+                                    <td>
+                                    <span class="badge bg-{% if request.status == 'pending' %}warning{% elif request.status == 'approved' %}success{% else %}danger{% endif %}">
+                                        {{ request.get_status_display }}
+                                    </span>
+                                    </td>
+                                    <td>{{ request.created_at|date:"M d" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No claim requests</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Payments Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Payments</h6>
+                    <a href="{% url 'billing:payment_list' %}">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for payment in latest_payments %}
+                                <tr>
+                                    <td>
+                                        {% if payment.invoice.patient %}
+                                            {{ payment.invoice.patient.get_full_name|default:payment.invoice.patient.username }}
+                                        {% else %}
+                                            N/A
+                                        {% endif %}
+                                    </td>
+                                    <td>${{ payment.amount }}</td>
+                                    <td>{{ payment.payment_date|date:"M d" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No payments</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Insurance Claims Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Insurance Claims</h6>
+                    <a href="{% url 'billing:insuranceclaim_list' %}">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Claim #</th>
+                                <th>Status</th>
+                                <th>Amount</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for claim in latest_insurance_claims %}
+                                <tr>
+                                    <td>{{ claim.claim_number }}</td>
+                                    <td>
+                                    <span class="badge bg-{% if claim.status == 'paid' %}success{% elif claim.status == 'submitted' %}info{% elif claim.status == 'denied' %}danger{% else %}warning{% endif %}">
+                                        {{ claim.get_status_display }}
+                                    </span>
+                                    </td>
+                                    <td>${{ claim.amount_claimed }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No insurance claims</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Combined Trends Chart
+        const combinedTrendsCtx = document.getElementById('combinedTrendsChart').getContext('2d');
+        const combinedTrendsChart = new Chart(combinedTrendsCtx, {
+            type: 'line',
+            data: {
+                labels: [
+                    {% for trend in claim_request_trends %}
+                        '{{ trend.date|slice:"5:" }}'{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                ],
+                datasets: [
+                    {
+                        label: 'Claim Requests',
+                        data: [
+                            {% for trend in claim_request_trends %}
+                                {{ trend.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgb(67,97,238)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Insurance Claims',
+                        data: [
+                            {% for trend in insurance_claim_trends %}
+                                {{ trend.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgb(247,37,133)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Payments ($)',
+                        data: [
+                            {% for trend in payment_trends %}
+                                {{ trend.amount|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgb(25,135,84)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            boxWidth: 12,
+                            font: {
+                                size: 10
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'Count'
+                        },
+                        ticks: {
+                            stepSize: 1,
+                            precision: 0
+                        },
+                        min: 0   // 👈 force start at 0
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: {
+                            display: true,
+                            text: 'Amount ($)'
+                        },
+                        grid: {
+                            drawOnChartArea: false
+                        },
+                        min: 0   // 👈 same for payments axis
+                    }
+                }
+
+            }
+        });
+
+        // Patient Demographics Chart (Pie)
+        const patientDemographicsCtx = document.getElementById('patientDemographicsChart').getContext('2d');
+        const patientDemographicsChart = new Chart(patientDemographicsCtx, {
+            type: 'pie',
+            data: {
+                labels: ['0-18', '19-35', '36-50', '51+'],
+                datasets: [{
+                    label: 'Patients',
+                    data: [
+                        {{ patient_age_groups.age_0_18|default:1 }},
+                        {{ patient_age_groups.age_19_35|default:1 }},
+                        {{ patient_age_groups.age_36_50|default:1 }},
+                        {{ patient_age_groups.age_51_plus|default:1 }}
+                    ],
+                    backgroundColor: [
+                        'rgb(25,135,84)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(255, 99, 132, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(25,135,84)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 15,
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateElement = document.getElementById("current-date");
+            const today = new Date();
+
+            const options = {year: 'numeric', month: 'long', day: 'numeric'};
+            dateElement.textContent = today.toLocaleDateString(undefined, options);
+        });
+    </script>
+{% endblock %}

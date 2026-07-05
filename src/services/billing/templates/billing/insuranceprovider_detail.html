@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Insurance Provider Details
+{% endblock %}
+
+{% block content_head_title %}
+    Insurance Provider - {{ object.name }}
+{% endblock %}
+
+{% block content %}
+    <style>
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-bottom: 1rem;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .badge {
+            font-size: 0.75em;
+        }
+    </style>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <!-- Provider Information Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Provider Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th style="width: 30%">Name</th>
+                                        <td>{{ object.name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Code</th>
+                                        <td>{{ object.code }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Payer ID</th>
+                                        <td>{{ object.payer_id|default:"Not specified" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Electronic Claim Url</th>
+                                        <td>{{ object.electronic_claims_url|default:"Not Added" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Status</th>
+                                        <td>
+                                            {% if object.is_active %}
+                                                <span class="badge bg-success ">Active</span>
+                                            {% else %}
+                                                <span class="badge bg-danger ">Inactive</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th style="width: 30%">Contact Email</th>
+                                        <td><a href="mailto:{{ object.contact_email }}">{{ object.contact_email }}</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Contact Phone</th>
+                                        <td>{{ object.contact_phone }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Address</th>
+                                        <td>{{ object.address|linebreaks }}</td>
+                                    </tr>
+                                    {% if object.claims_address %}
+                                        <tr>
+                                            <th>Claims Address</th>
+                                            <td>{{ object.claims_address|linebreaks }}</td>
+                                        </tr>
+                                    {% endif %}
+                                    {% if object.electronic_claims_url %}
+                                        <tr>
+                                            <th>E-Claims URL</th>
+                                            <td><a href="{{ object.electronic_claims_url }}"
+                                                   target="_blank">{{ object.electronic_claims_url }}</a></td>
+                                        </tr>
+                                    {% endif %}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">Created: {{ object.created_at }} | Last
+                            updated: {{ object.updated_at }}</small>
+                    </div>
+                </div>
+
+                <!-- Insurance Plans Card -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="card-title">Insurance Plans</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if object.plans.all %}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th>Plan Name</th>
+                                        <th>Type</th>
+                                        <th>Co-pay %</th>
+                                        <th>Fixed Co-pay</th>
+                                        <th>Coverage Limit</th>
+                                        <th>Deductible</th>
+                                        <th>Out-of-Pocket Max</th>
+                                        <th>Status</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for plan in object.plans.all %}
+                                        <tr>
+                                            <td>{{ plan.name }}</td>
+                                            <td><span class="badge bg-info">{{ plan.get_plan_type_display }}</span></td>
+                                            <td>{{ plan.co_pay_percentage }}%</td>
+                                            <td>${{ plan.co_pay_fixed }}</td>
+                                            <td>${{ plan.coverage_limit }}</td>
+                                            <td>${{ plan.deductible }}</td>
+                                            <td>${{ plan.out_of_pocket_max }}</td>
+                                            <td>
+                                                {% if plan.is_active %}
+                                                    <span class="badge bg-success ">Active</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger ">Inactive</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="p-4 text-center">
+                                <p class="text-muted">No insurance plans found for this object.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+<style>

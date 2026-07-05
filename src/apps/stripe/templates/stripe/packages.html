@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Dashboard
+{% endblock %}
+
+
+{% block only-body %}
+    <div class="row justify-content-center">
+        <div class="col-xxl-6 col-xl-7 col-md-6">
+            <div class="d-flex flex-column justify-content-between vh-100">
+                <div class="text-center p-4">
+                    <img src="{% static 'core/img/logo.png' %}" alt="img" width="220">
+                </div>
+                <div class="d-flex flex-column justify-content-center align-items-center mb-4">
+                    <div class="card">
+
+
+                        <div class="card-header">
+                            <p class="mb-0 text-center card-title">
+                                <b>Subscriptions Plans</b>
+                            </p>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="text-center">
+
+                                <h4 class="pb-2">Hi <b>{{ request.user }}</b>!</h4>
+                                <div class="fs-13px mb-4 font-monospace">
+                                    Unlock unparalleled efficiency & powerful features for every department –
+                                    Explore our <b
+                                        class="text-theme d-inline-flex border-bottom border-1 border-gray-500">cutting-edge
+                                    Hospital ERP</b>
+                                    and step into a new era of healthcare management – where patient care, data
+                                    accuracy,
+                                    and operational excellence come together seamlessly. A smarter hospital is just a
+                                    click away.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row gx-4 pb-3 justify-content-center">
+                            {% for package in prices %}
+                                <div class="col-xl-3 col-md-6 py-3 py-xl-5 cls-{{ package.recurring_interval }}">
+                                    <div class="card h-100">
+                                        <div class="card-body p-30px d-flex flex-column">
+                                            <div class="d-flex align-items-center">
+
+                                                <div class="flex-1">
+                                                    <div class="h6 font-monospace">{{ package.product.name }}</div>
+                                                    <div class="display-6 fw-bold mb-0">
+                                                        ${{ package.get_real_price }}<small
+                                                            class="h6 text-body text-opacity-50">/{{ package.recurring_interval }}*</small>
+                                                    </div>
+                                                </div>
+
+                                                <div>
+                                                    {% if package.product.image %}
+                                                        <img alt="logo" src="{{ package.product.image }}" height="80">
+                                                    {% else %}
+                                                        <img alt="logo" src="https://placehold.co/80/" height="80">
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <hr class="my-20px">
+                                            <div class="mb-5 text-body text-opacity-75 flex-1">
+                                                {% for feat in package.product.get_features_list %}
+                                                    <div class="d-flex align-items-center mb-1">
+                                                        <i class="fa fa-check fa-lg text-theme"></i>
+                                                        <div class="flex-1 ps-3">
+                                                            {{ feat.name }}
+                                                        </div>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                            <div class="mx-n2">
+                                                <form method="post" action="{% url 'stripe:subscription-create' %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" value="{{ package.id }}" name="key" id="key">
+                                                    <input class="form-control" name="coupon" id="coupon"
+                                                           placeholder="Discount/Coupon Code"><br>
+                                                    <button type="submit"
+                                                            class="btn btn-outline-default btn-lg w-100 font-monospace">
+                                                        Get Started <i class="fa fa-arrow-right"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+                <div class="text-center p-4">
+                    <p>Copyright © 2025 - Zengnia</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

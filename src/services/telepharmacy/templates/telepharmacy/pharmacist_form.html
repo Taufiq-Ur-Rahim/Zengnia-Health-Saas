@@ -1,0 +1,331 @@
+<!-- telepharmacy/pharmacist_form.html -->
+{% extends 'base.html' %}
+{% load crispy_forms_filters %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}{% if object %}Edit{% else %}Add{% endif %} Pharmacist{% endblock %}
+
+{% block content_head_title %}{% if object %}Edit{% else %}Add New{% endif %} Pharmacist{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="post" novalidate enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h4 class="card-title">User Information</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ user_form.first_name|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ user_form.last_name|as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ user_form.username|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ user_form.email|as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            {{ user_form.phone_number|as_crispy_field }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ user_form.gender|as_crispy_field }}
+                        </div>
+                        <div class="col-md-4">
+                            {{ user_form.date_of_birth|as_crispy_field }}
+                        </div>
+                    </div>
+                    {{ user_form.profile_image|as_crispy_field }}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        Login credentials will be automatically generated and sent to the provided email address.
+                    </div>
+                </div>
+            </div>
+            <hr>
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h4 class="card-title">Professional Information</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.license_number|as_crispy_field }}
+                        </div>
+                        <div class="col-md-3">
+                            {{ form.appointment_duration|as_crispy_field }}
+                        </div>
+                        <div class="col-md-3">
+                            {{ form.buffer_time|as_crispy_field }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Weekly Availability -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h4 class="card-title">Weekly Availability</h4>
+                    {{ availability_formset.management_form }}
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Available</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for form in availability_formset %}
+                                <tr>
+                                    <td>
+                                        {{ form.day_of_week }}
+                                        {{ form.id }}
+                                    </td>
+                                    <td>{{ form.start_time|as_crispy_field }}</td>
+                                    <td>{{ form.end_time|as_crispy_field }}</td>
+                                    <td class="text-center align-middle">
+                                        {{ form.is_available }}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Regular Breaks -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h4 class="card-title">Regular Breaks</h4>
+                    {{ break_formset.management_form }}
+
+                    <div id="breaks-container">
+                        {% for form in break_formset %}
+                        <div class="break-form row mb-3 border-bottom pb-3" data-form-index="{{ forloop.counter0 }}">
+                            <div class="col-md-3">
+                                {{ form.start_time|as_crispy_field }}
+                            </div>
+                            <div class="col-md-3">
+                                {{ form.end_time|as_crispy_field }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.description|as_crispy_field }}
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                {% if break_formset.can_delete %}
+                                    <div class="form-check">
+                                        {{ form.DELETE }}
+                                        <label class="form-check-label" for="{{ form.DELETE.id_for_label }}">
+                                            Delete
+                                        </label>
+                                    </div>
+                                {% endif %}
+                                {{ form.id }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="add-break">
+                        <i class="fas fa-plus"></i> Add Another Break
+                    </button>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Holidays & Time Off -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h4 class="card-title">Holidays & Time Off</h4>
+                    {{ holiday_formset.management_form }}
+
+                    <div id="holidays-container">
+                        {% for form in holiday_formset %}
+                        <div class="holiday-form row mb-3 border-bottom pb-3" data-form-index="{{ forloop.counter0 }}">
+                            <div class="col-md-3">
+                                {{ form.start_date|as_crispy_field }}
+                            </div>
+                            <div class="col-md-3">
+                                {{ form.end_date|as_crispy_field }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form.reason|as_crispy_field }}
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                {% if holiday_formset.can_delete %}
+                                    <div class="form-check">
+                                        {{ form.DELETE }}
+                                        <label class="form-check-label" for="{{ form.DELETE.id_for_label }}">
+                                            Delete
+                                        </label>
+                                    </div>
+                                {% endif %}
+                                {{ form.id }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary mt-2" id="add-holiday">
+                        <i class="fas fa-plus"></i> Add Another Holiday
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">Save Pharmacist Information</button>
+                    <a href="{% url 'telepharmacy:pharmacist_list' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block js-code %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('add-break')?.addEventListener('click', function() {
+        const totalFormsInput = document.getElementById('id_breaks-TOTAL_FORMS');
+        const formCount = parseInt(totalFormsInput.value);
+        const container = document.getElementById('breaks-container');
+
+        // Get the template from the first form (or last if empty)
+        const template = container.querySelector('.break-form') || container.lastElementChild;
+        const newForm = template.cloneNode(true);
+
+        // Update all field names and IDs
+        const inputs = newForm.querySelectorAll('input, select, textarea, label');
+        inputs.forEach(function(input) {
+            // Update name attributes
+            if (input.name) {
+                input.name = input.name.replace(/-\d+-/, '-' + formCount + '-');
+            }
+            // Update ID attributes
+            if (input.id) {
+                input.id = input.id.replace(/-\d+-/, '-' + formCount + '-');
+            }
+            // Update for attributes on labels
+            if (input.htmlFor) {
+                input.htmlFor = input.htmlFor.replace(/-\d+-/, '-' + formCount + '-');
+            }
+
+            // Clear values except for hidden fields
+            if (input.type !== 'hidden' && input.tagName !== 'LABEL') {
+                input.value = '';
+            }
+            if (input.type === 'checkbox') {
+                input.checked = false;
+            }
+        });
+
+        // Clear validation errors
+        const errorElements = newForm.querySelectorAll('.invalid-feedback, .is-invalid');
+        errorElements.forEach(function(el) {
+            el.remove();
+        });
+
+        // Update data-form-index attribute
+        newForm.setAttribute('data-form-index', formCount);
+
+        // Add to container
+        container.appendChild(newForm);
+
+        // Update form count
+        totalFormsInput.value = formCount + 1;
+    });
+
+    // Add new holiday row
+    document.getElementById('add-holiday')?.addEventListener('click', function() {
+        const totalFormsInput = document.getElementById('id_holidays-TOTAL_FORMS');
+        const formCount = parseInt(totalFormsInput.value);
+        const container = document.getElementById('holidays-container');
+
+        // Get the template from the first form (or last if empty)
+        const template = container.querySelector('.holiday-form') || container.lastElementChild;
+        const newForm = template.cloneNode(true);
+
+        // Update all field names and IDs
+        const inputs = newForm.querySelectorAll('input, select, textarea, label');
+        inputs.forEach(function(input) {
+            // Update name attributes
+            if (input.name) {
+                input.name = input.name.replace(/-\d+-/, '-' + formCount + '-');
+            }
+            // Update ID attributes
+            if (input.id) {
+                input.id = input.id.replace(/-\d+-/, '-' + formCount + '-');
+            }
+            // Update for attributes on labels
+            if (input.htmlFor) {
+                input.htmlFor = input.htmlFor.replace(/-\d+-/, '-' + formCount + '-');
+            }
+
+            // Clear values except for hidden fields
+            if (input.type !== 'hidden' && input.tagName !== 'LABEL') {
+                input.value = '';
+            }
+            if (input.type === 'checkbox') {
+                input.checked = false;
+            }
+        });
+
+        // Clear validation errors
+        const errorElements = newForm.querySelectorAll('.invalid-feedback, .is-invalid');
+        errorElements.forEach(function(el) {
+            el.remove();
+        });
+
+        // Update data-form-index attribute
+        newForm.setAttribute('data-form-index', formCount);
+
+        // Add to container
+        container.appendChild(newForm);
+
+        // Update form count
+        totalFormsInput.value = formCount + 1;
+    });
+
+    // Handle delete checkboxes - hide the form when checked
+    document.addEventListener('change', function(e) {
+        if (e.target.name && e.target.name.includes('DELETE')) {
+            const form = e.target.closest('.break-form, .holiday-form');
+            if (form) {
+                if (e.target.checked) {
+                    form.style.opacity = '0.5';
+                    form.style.backgroundColor = '#f8f9fa';
+                } else {
+                    form.style.opacity = '1';
+                    form.style.backgroundColor = '';
+                }
+            }
+        }
+    });
+});
+</script>
+
+<style>
+.break-form, .holiday-form {
+    transition: all 0.3s ease;
+}
+.form-check {
+    margin-bottom: 0;
+}
+</style>
+{% endblock %}

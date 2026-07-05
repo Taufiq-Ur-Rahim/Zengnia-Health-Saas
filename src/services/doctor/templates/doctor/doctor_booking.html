@@ -1,0 +1,599 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block subtitle %}    Doctor Availability - Dr. {{ doctor.user.get_full_name }}{% endblock %}
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Form Section -->
+            <div class="col-lg-12">
+                <!-- New Unified Booking Form -->
+                <form id="bookingDetailsForm" class="mb-4">
+                    {% csrf_token %}
+                    <!-- ensure specialty optional (blank) -->
+                    <input type="hidden" name="selected_specialty" value="">
+                    <input type="hidden" name="selected_services" id="selected_services_json">
+                    <input type="hidden" name="selected_date" id="selected_date">
+                    <input type="hidden" name="selected_time" id="selected_time">
+                    <input type="hidden" name="selected_slot_datetime" id="selected_slot_datetime">
+                    <input type="hidden" name="payment_method" value="card">
+
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">1. Services</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold">Available Services</label>
+                                <div class="row" id="services_container">
+                                    {% for svc in doctor.doctor_services.all %}
+                                        {% if svc.is_active %}
+                                            <div class="col-md-6 col-lg-4 p-3">
+                                                <div class="form-check border rounded p-2 mb-2">
+                                                    <input class="form-check-input service-checkbox"
+                                                           type="checkbox"
+                                                           id="svc_{{ svc.id }}"
+                                                           value="{{ svc.id }}"
+                                                           data-name="{{ svc.service_name }}"
+                                                           data-price="{{ svc.price|default:0 }}">
+                                                    <label class="form-check-label d-block" for="svc_{{ svc.id }}">
+                                                        {{ svc.service_name }}
+                                                        {% if svc.price %}
+                                                            <span class="text-muted small">(${{ svc.price }})</span>
+                                                        {% endif %}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    {% empty %}
+                                        <div class="col-12">
+                                            <div class="alert alert-info mb-0">No services configured.</div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <span class="fw-semibold">Selected Services Summary:</span>
+                                <div id="servicesSummary" class="small text-muted">None selected.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Date & Time -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">2. Date & Time</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-4">
+                                    <label for="datePicker" class="form-label fw-semibold">Select Date</label>
+                                    <input type="date" id="datePicker" class="form-control"
+                                           min="{{ today|date:'Y-m-d' }}">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="small text-muted">Pick a date to load available time slots below.</div>
+                                </div>
+                            </div>
+
+                            <div id="loading" class="text-center my-4" style="display: none;">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <p class="mt-2 mb-0">Checking availability...</p>
+                            </div>
+
+                            <div id="availabilityResults" class="mt-4">
+                                <h6 class="fw-semibold">Available Time Slots</h6>
+                                <div id="timeSlots" class="row"></div>
+                                <div id="noSlots" class="alert alert-info mt-3 d-none">
+                                    <i class="ri-information-line"></i> No available time slots for the selected date.
+                                </div>
+                                <div id="errorMessage" class="alert alert-danger mt-3 d-none"></div>
+                            </div>
+
+                            <input type="hidden" name="selected_slot_start" id="selected_slot_start">
+                            <div id="selectedTimePreview" class="alert alert-success px-3 py-2 mt-3 d-none small mb-0">
+                                <i class="ri-time-line me-1"></i>
+                                <span id="selectedTimeDisplayInline"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Type -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">3. Consultation Type</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap gap-3">
+                                {% for bt in booking_types %}
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio"
+                                               name="selected_appointment_type" id="bt_{{ bt }}"
+                                               value="{{ bt }}" {% if forloop.first %}checked{% endif %}>
+                                        <label class="form-check-label text-capitalize"
+                                               for="bt_{{ bt }}">{{ bt }}</label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient / User Details -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">4. Patient Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    <input name="first_name" type="text" class="form-control" placeholder="First name"
+                                           value="{{ request.user.first_name }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input name="last_name" type="text" class="form-control" placeholder="Last name"
+                                           value="{{ request.user.last_name }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <input name="phone_number" type="tel" class="form-control"
+                                           placeholder="+1 555 000 1234" value="{{ request.user.phone_number }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input name="email" type="email" class="form-control"
+                                           placeholder="email@example.com" value="{{ request.user.email }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address</label>
+                                    <input name="address" type="text" class="form-control"
+                                           placeholder="Street, City, State" value="{{ request.user.address_line1 }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Symptoms (optional)</label>
+                                    <input name="symptoms" type="text" class="form-control"
+                                           placeholder="E.g. headache, nausea">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Reason for Visit</label>
+                                    <input name="reason_for_visit" type="text" class="form-control"
+                                           placeholder="Consultation reason">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Additional Notes</label>
+                                    <textarea name="notes" class="form-control" rows="3"
+                                              placeholder="Any other info..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submission -->
+                    <div class="text-end mb-4">
+                        <button type="button" id="submitBooking" class="btn btn-primary" disabled>
+                            <i class="ri-calendar-check-line me-1"></i> Proceed to Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {#        <!-- Doctor Information Section -->#}
+            {#        <div class="col-lg-4">#}
+            {#            <div class="card">#}
+            {#                <div class="card-header">#}
+            {#                    <h5 class="card-title mb-0">Doctor Information</h5>#}
+            {#                </div>#}
+            {#                <div class="card-body">#}
+            {#                    <div class="d-flex align-items-center mb-3">#}
+            {#                        <div class="flex-shrink-0">#}
+            {#                            <div class="avatar-md bg-light rounded">#}
+            {#                                <div class="bg-primary d-flex align-items-center justify-content-center h-100">#}
+            {#                                    <i class="fas fa-user-md text-white"></i>#}
+            {#                                </div>#}
+            {#                            </div>#}
+            {#                        </div>#}
+            {#                        <div class="flex-grow-1 ms-3">#}
+            {#                            <h6 class="mb-1">Dr. {{ doctor.user.get_full_name }}</h6>#}
+            {#                            {% if doctor.specialist %}#}
+            {#                                <p class="text-muted mb-0">{{ doctor.specialist }}</p>#}
+            {#                            {% endif %}#}
+            {#                        </div>#}
+            {#                    </div>#}
+            {#                    <div class="border-top pt-3">#}
+            {#                        <h6 class="mb-3">Profile</h6>#}
+            {#                        {% if doctor.appointment_fee %}#}
+            {#                        <div class="d-flex justify-content-between mb-2">#}
+            {#                            <span class="text-muted">Base Fee:</span>#}
+            {#                            <strong>${{ doctor.appointment_fee }}</strong>#}
+            {#                        </div>#}
+            {#                        {% endif %}#}
+            {#                        {% if doctor.experience %}#}
+            {#                        <div class="d-flex justify-content-between mb-2">#}
+            {#                            <span class="text-muted">Experience:</span>#}
+            {#                            <strong>{{ doctor.experience }} yrs</strong>#}
+            {#                        </div>#}
+            {#                        {% endif %}#}
+            {#                        {% if doctor.qualification %}#}
+            {#                        <div class="d-flex justify-content-between">#}
+            {#                            <span class="text-muted">Qualification:</span>#}
+            {#                            <strong>{{ doctor.qualification }}</strong>#}
+            {#                        </div>#}
+            {#                        {% endif %}#}
+            {#                    </div>#}
+            {#                </div>#}
+            {#            </div>#}
+            {##}
+            {#            <!-- Order Information card only if order in context -->#}
+            {#            {% if order %}#}
+            {#            <div class="card mt-3">#}
+            {#                <div class="card-header">#}
+            {#                    <h5 class="card-title mb-0">Order Information</h5>#}
+            {#                </div>#}
+            {#                <div class="card-body">#}
+            {#                    <div class="d-flex justify-content-between mb-2">#}
+            {#                        <span class="text-muted">Order #:</span>#}
+            {#                        <strong>{{ order.order_number }}</strong>#}
+            {#                    </div>#}
+            {#                    <div class="d-flex justify-content-between mb-2">#}
+            {#                        <span class="text-muted">Status:</span>#}
+            {#                        <span class="badge bg-{% if order.status == 'delivered' %}success{% elif order.status == 'cancelled' %}danger{% elif order.status in 'processing verified packaging' %}info{% elif order.status in 'dispensed ready_pickup' %}warning{% else %}secondary{% endif %}">#}
+            {#                            {{ order.get_status_display }}#}
+            {#                        </span>#}
+            {#                    </div>#}
+            {#                    <div class="d-flex justify-content-between">#}
+            {#                        <span class="text-muted">Patient:</span>#}
+            {#                        <strong>{{ order.prescription_request.encounter.patient.get_full_name }}</strong>#}
+            {#                    </div>#}
+            {#                </div>#}
+            {#            </div>#}
+            {#            {% endif %}#}
+            {#        </div>#}
+        </div>
+
+        <!-- Payment Modal (repurposed) -->
+        <div class="modal fade" id="consultationModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="consultationForm" method="post" action="">
+                        {% csrf_token %}
+                        <div class="modal-header">
+                            <h5 class="modal-title">Confirm & Pay</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" name="order" value="{{ order.id }}">
+                            <input type="hidden" name="doctor_user" value="{{ doctor.user.id }}">
+                            <input type="hidden" name="consultation_date" id="selectedDateTime">
+                            <input type="hidden" name="amount" id="consultationAmount" value="50.00">
+
+                            <!-- Hidden mirrored fields -->
+                            <input type="hidden" name="selected_specialty_confirm" id="selected_specialty_confirm">
+                            <input type="hidden" name="selected_services_confirm" id="selected_services_confirm">
+                            <input type="hidden" name="booking_type_confirm" id="booking_type_confirm">
+                            <input type="hidden" name="patient_first_name_confirm" id="patient_first_name_confirm">
+                            <input type="hidden" name="patient_last_name_confirm" id="patient_last_name_confirm">
+                            <input type="hidden" name="patient_phone_confirm" id="patient_phone_confirm">
+                            <input type="hidden" name="patient_email_confirm" id="patient_email_confirm">
+                            <input type="hidden" name="patient_address_confirm" id="patient_address_confirm">
+                            <input type="hidden" name="symptoms_confirm" id="symptoms_confirm">
+                            <input type="hidden" name="reason_confirm" id="reason_confirm">
+
+                            <div class="alert alert-info mb-3">
+                                <i class="ri-information-line"></i>
+                                <span id="selectedTimeDisplay"></span>
+                            </div>
+
+                            <div class="card bg-light mb-3">
+                                <div class="card-body small">
+                                    <div><strong>Services:</strong> <span id="confirmServices">-</span></div>
+                                    <div><strong>Type:</strong> <span id="confirmType">-</span></div>
+                                    <div><strong>Patient:</strong> <span id="confirmPatient">-</span></div>
+                                </div>
+                            </div>
+
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h6 class="card-title mb-2">Payment Summary</h6>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Base Consultation Fee:</span>
+                                        <strong>$<span
+                                                id="baseFee">{{ doctor.appointment_fee|default:"0.00" }}</span></strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Selected Services:</span>
+                                        <strong>$<span id="servicesTotal">0.00</span></strong>
+                                    </div>
+                                    <hr class="my-2">
+                                    <div class="d-flex justify-content-between">
+                                        <span>Total:</span>
+                                        <strong>$<span
+                                                id="grandTotal">{{ doctor.appointment_fee|default:"0.00" }}</span></strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back
+                            </button>
+                            <button type="button" id="proceedToPayment" class="btn btn-primary">
+                                <span class="label">Pay Now</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js-code %}
+    <script>
+        (function () {
+            const $ = (s, p = document) => p.querySelector(s);
+            const $$ = (s, p = document) => Array.from(p.querySelectorAll(s));
+            const servicesWrap = $('#services_container');
+            const servicesSummary = $('#servicesSummary');
+            const hiddenServices = $('#selected_services_json');
+            const datePicker = $('#datePicker');
+            const slotsRow = $('#timeSlots');
+            const loading = $('#loading');
+            const noSlots = $('#noSlots');
+            const errorBox = $('#errorMessage');
+            const hiddenDate = $('#selected_date');
+            const hiddenTime = $('#selected_time');
+            const hiddenSlotDT = $('#selected_slot_datetime');
+            const slotHidden = $('#selected_slot_start');
+            const preview = $('#selectedTimePreview');
+            const previewText = $('#selectedTimeDisplayInline');
+            const btnSubmit = $('#submitBooking');
+            const payBtn = $('#proceedToPayment');
+            const payModal = $('#consultationModal');
+            const doctorId = {{ doctor.id }};
+            const baseFee = parseFloat($('#baseFee')?.textContent || '0') || 0;
+
+            // Service selection / totals
+            function getSelectedServices() {
+                return $$('.service-checkbox:checked').map(cb => ({
+                    id: cb.value,
+                    name: cb.dataset.name,
+                    price: parseFloat(cb.dataset.price || '0') || 0
+                }));
+            }
+
+            function updateServicesSummary() {
+                const svc = getSelectedServices();
+                servicesSummary.textContent = svc.length
+                    ? svc.map(s => `${s.name}${s.price ? ` ($${s.price.toFixed(2)})` : ''}`).join(', ')
+                    : 'None selected.';
+                hiddenServices.value = JSON.stringify(svc);
+            }
+
+            function calcTotals() {
+                const sum = getSelectedServices().reduce((a, s) => a + s.price, 0);
+                const servicesTotalEl = $('#servicesTotal');
+                const grandEl = $('#grandTotal');
+                if (servicesTotalEl) servicesTotalEl.textContent = sum.toFixed(2);
+                if (grandEl) grandEl.textContent = (baseFee + sum).toFixed(2);
+            }
+
+            servicesWrap.addEventListener('change', e => {
+                if (e.target.classList.contains('service-checkbox')) {
+                    updateServicesSummary();
+                    calcTotals();
+                    validate();
+                }
+            });
+
+            // Slots
+            function loadSlots() {
+                if (!datePicker.value) return;
+                loading.style.display = 'block';
+                slotsRow.innerHTML = '';
+                noSlots.classList.add('d-none');
+                errorBox.classList.add('d-none');
+                fetch(`/get-doctor-available-slots/?doctor_id=${doctorId}&date=${datePicker.value}`)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (!(data.success && data.available && data.slots.length)) {
+                            noSlots.textContent = data.reason || 'No available time slots.';
+                            noSlots.classList.remove('d-none');
+                            return;
+                        }
+                        slotsRow.innerHTML = data.slots.map(s => `
+                  <div class="col-md-6 mb-2">
+                    <button type="button" class="btn btn-outline-primary w-100 time-slot-btn"
+                      data-time="${s.time}" data-dt="${s.datetime}" data-display="${s.display_time}">
+                      <i class="ri-time-line me-1"></i> ${s.display_time}
+                    </button>
+                  </div>`).join('');
+                    })
+                    .catch(() => {
+                        errorBox.textContent = 'Error loading slots.';
+                        errorBox.classList.remove('d-none');
+                    })
+                    .finally(() => {
+                        loading.style.display = 'none';
+                        validate();
+                    });
+            }
+
+            datePicker?.addEventListener('change', () => {
+                hiddenDate.value = datePicker.value || '';
+                hiddenTime.value = '';
+                hiddenSlotDT.value = '';
+                slotHidden.value = '';
+                preview.classList.add('d-none');
+                loadSlots();
+            });
+            slotsRow.addEventListener('click', e => {
+                const btn = e.target.closest('.time-slot-btn');
+                if (!btn) return;
+                $$('.time-slot-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                slotHidden.value = btn.dataset.dt;
+                hiddenTime.value = btn.dataset.time;
+                hiddenSlotDT.value = btn.dataset.dt;
+                previewText.textContent = `Selected: ${btn.dataset.display} (${hiddenDate.value})`;
+                preview.classList.remove('d-none');
+                validate();
+            });
+            // Init date
+            if (datePicker) {
+                if (!datePicker.value) {
+                    const today = new Date().toISOString().split('T')[0];
+                    datePicker.value = today;
+                    hiddenDate.value = today;
+                } else {
+                    hiddenDate.value = datePicker.value;
+                }
+                loadSlots();
+            }
+
+            // ADDED helper that was missing (its absence caused ReferenceError -> validation never ran)
+            function getTypeRadio() {
+                return document.querySelector('input[name="selected_appointment_type"]:checked')
+                    || document.querySelector('input[name="booking_type"]:checked');
+            }
+
+            // REPLACED validate with guarded version
+            function validate() {
+                try {
+                    const errs = [];
+                    if (getSelectedServices().length === 0) errs.push('services');
+                    if (!hiddenDate.value) errs.push('date');
+                    if (!hiddenTime.value) errs.push('time');
+                    if (!getTypeRadio()) errs.push('appointment-type');
+                    ['first_name', 'last_name', 'phone_number', 'email'].forEach(n => {
+                        const el = document.querySelector(`[name="${n}"]`);
+                        if (!el || !el.value.trim()) errs.push(n);
+                    });
+                    const emailEl = document.querySelector('[name="email"]');
+                    if (emailEl && emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) errs.push('email-format');
+                    btnSubmit.disabled = errs.length > 0;
+                    return errs;
+                } catch (e) {
+                    console.error('Validation error', e);
+                    btnSubmit.disabled = true;
+                    return ['internal'];
+                }
+            }
+
+            // Ensure listeners are attached AFTER helper exists
+            document.querySelectorAll('#bookingDetailsForm input, #bookingDetailsForm textarea').forEach(i => {
+                i.addEventListener('input', validate);
+            });
+            document.querySelectorAll('input[name="selected_appointment_type"],input[name="booking_type"]').forEach(r => {
+                r.addEventListener('change', validate);
+            });
+
+            // UPDATE modal population (removed specialty)
+            function populateModal() {
+                const svc = getSelectedServices();
+                document.getElementById('confirmServices').textContent = svc.length ? svc.map(s => s.name).join(', ') : '-';
+                const typeEl = getTypeRadio();
+                document.getElementById('confirmType').textContent = typeEl ? typeEl.value : '-';
+                document.getElementById('confirmPatient').textContent =
+                    `${(document.querySelector('[name="first_name"]').value || '')} ${(document.querySelector('[name="last_name"]').value || '')}`.trim();
+                document.getElementById('selectedDateTime').value = hiddenSlotDT.value;
+                document.getElementById('selectedTimeDisplay').textContent = `Scheduled for: ${hiddenDate.value} ${hiddenTime.value}`;
+                calcTotals();
+                // Mirrors (no specialty mirror anymore)
+                document.getElementById('selected_services_confirm').value = hiddenServices.value;
+                document.getElementById('booking_type_confirm').value = typeEl ? typeEl.value : '';
+                document.getElementById('patient_first_name_confirm').value = document.querySelector('[name="first_name"]').value || '';
+                document.getElementById('patient_last_name_confirm').value = document.querySelector('[name="last_name"]').value || '';
+                document.getElementById('patient_phone_confirm').value = document.querySelector('[name="phone_number"]').value || '';
+                document.getElementById('patient_email_confirm').value = document.querySelector('[name="email"]').value || '';
+                document.getElementById('patient_address_confirm').value = (document.querySelector('[name="address"]') || {}).value || '';
+                document.getElementById('symptoms_confirm').value = (document.querySelector('[name="symptoms"]') || {}).value || '';
+                document.getElementById('reason_confirm').value = (document.querySelector('[name="reason_for_visit"]') || {}).value || '';
+            }
+
+            btnSubmit.addEventListener('click', () => {
+                if (validate().length) {
+                    alert('Please complete all required fields.');
+                    return;
+                }
+                populateModal();
+                new bootstrap.Modal(payModal).show();
+            });
+
+            // ADDED: CSRF helper
+            function getCSRFToken() {
+                // Prefer hidden input rendered by {% csrf_token %}
+                const input = document.querySelector('#bookingDetailsForm input[name="csrfmiddlewaretoken"]');
+                if (input && input.value) return input.value;
+                // Fallback: cookie
+                const name = 'csrftoken';
+                const cookies = document.cookie ? document.cookie.split(';') : [];
+                for (let c of cookies) {
+                    c = c.trim();
+                    if (c.startsWith(name + '=')) return decodeURIComponent(c.substring(name.length + 1));
+                }
+                return '';
+            }
+
+            const csrfToken = getCSRFToken();
+
+            payBtn.addEventListener('click', () => {
+                const fd = new FormData();
+                fd.append('selected_specialty', ''); // still optional blank
+                fd.append('selected_services', hiddenServices.value);
+                const typeEl = getTypeRadio();
+                fd.append('selected_appointment_type', typeEl ? typeEl.value : 'clinic');
+                fd.append('selected_date', hiddenDate.value);
+                fd.append('selected_time', hiddenTime.value);
+                fd.append('selected_slot_datetime', hiddenSlotDT.value);
+                fd.append('payment_method', 'card');
+                ['first_name', 'last_name', 'phone_number', 'email', 'reason_for_visit', 'symptoms', 'address', 'notes']
+                    .forEach(n => {
+                        const el = document.querySelector(`[name="${n}"]`);
+                        if (el) fd.append(n, el.value);
+                    });
+
+                payBtn.disabled = true;
+                payBtn.querySelector('.label').textContent = 'Processing...';
+                fetch(window.location.href, {
+                    method: 'POST',
+                    body: fd,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRFToken': csrfToken
+                    }
+                })
+                    .then(r => {
+                        if (r.status === 403) {
+                            payBtn.disabled = false;
+                            payBtn.querySelector('.label').textContent = 'Pay Now';
+                            alert('CSRF validation failed (403). Try reloading the page.');
+                            return Promise.reject();
+                        }
+                        return r.json();
+                    })
+                    .then(data => {
+                        if (data && data.success && data.session_url) {
+                            window.location.href = data.session_url;
+                        } else if (data) {
+                            alert((data.errors && data.errors.join('\n')) || data.error || 'Booking failed.');
+                            payBtn.disabled = false;
+                            payBtn.querySelector('.label').textContent = 'Pay Now';
+                        }
+                    })
+                    .catch(err => {
+                        if (err) console.error(err);
+                        if (!payBtn.disabled) {
+                            // already reset
+                        } else {
+                            payBtn.disabled = false;
+                            payBtn.querySelector('.label').textContent = 'Pay Now';
+                        }
+                    });
+            });
+
+            updateServicesSummary();
+            calcTotals();
+            validate();
+        })();
+    </script>
+{% endblock %}

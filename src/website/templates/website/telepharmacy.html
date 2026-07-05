@@ -1,0 +1,462 @@
+{% extends 'website/base.html' %} {% load static %} {% load core_tags %} {% block content %}
+<style>
+    .gt-app-benefit-wrapper-4 .gt-app-content ul li .icon {
+        background: #124aff;
+    }
+
+    .feature-box-items-2 .icon {
+        background: linear-gradient(145deg, rgb(255 255 255) 15.71%, #a7bcff 89.9%);
+    }
+
+    .feature-box-items-2 {
+        background: linear-gradient(134deg, #dadeeb 0.75%, #124aff33 100%);
+    }
+
+    h2 {
+        color: black
+    }
+
+    .gt-feature-box-items h3 {
+        color: black
+    }
+
+    .gt-feature-wrapper-4 {
+        box-shadow: 0px 4px 100px 0px rgb(255 255 255 / 10%);
+    }
+
+    .feature-box-items-2 {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        min-height: 250px;
+        /* Keeps all cards same height */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-box-items-2:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-box-items-2 h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-box-items-2 p {
+        font-size: 0.95rem;
+        color: #555;
+    }
+        .gt-app-downloand-wrapper .gt-dashboard-image-items .gt-dashboard-image {
+    margin-right: -46%;
+    margin-left: 160px;
+    box-shadow: 0 4px 100px 0 rgba(18, 74, 255, 0);
+}
+</style>
+<section class="gt-app-downloand-section fix " style="padding:30px;">
+    <span class="dot-circle-1 float-bob-y"></span>
+    <span class="dot-circle-2 float-bob-x"></span>
+    <span class="dot-circle-3 float-bob-x"></span>
+    <span class="dot-circle-4 float-bob-x"></span>
+    <span class="dot-circle-5 float-bob-y"></span>
+    <span class="dot-circle-6 float-bob-y"></span>
+    <span class="dot-circle-7 float-bob-y"></span>
+    <span class="dot-circle-8 float-bob-y"></span>
+    <span class="dot-circle-9 float-bob-x"></span>
+    <div class="container">
+        <div class="gt-app-downloand-wrapper">
+            <div class="row g-4">
+                <div class="col-lg-6 mt-5">
+                    <div class="gt-app-downloand-content mt-5">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h2 class="char-animation">
+                                Smarter Prescriptions. Seamless Pharmacy Care.
+                            </h2>
+                        </div>
+                        <p class="gt-downloand-text wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                            Zenara Telepharmacy bridges the gap between providers, pharmacists, and patients. From secure e-prescribing to refill automation, every prescription is tracked, verified, and integrated into the patient's record. Safer, faster, and easier — for everyone
+                            involved.
+                        </p>
+                        <div class="gt-counter-box-items">
+                            <div class="gt-counter-items wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                <h2>
+                                    <span class="gt-count">60</span>%
+                                </h2>
+                                <h6>Faster Prescription Processing</h6>
+                            </div>
+                            <div class="gt-counter-items wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                <h2>
+                                    <span class="gt-count">45</span>%
+                                </h2>
+                                <h6>Reduced Medication Errors</h6>
+                            </div>
+                        </div>
+                        <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3 wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">Request a
+                                Demo</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gt-dashboard-image-items">
+                        <div class="gt-dashboard-image item_right_1">
+                            <img src="{% static 'website/img/plaptop.png' %}" style="width:1024px; height:572px"  alt="Zenara Telepharmacy Dashboard">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section section-padding fix bg-light" style="margin-top: 2rem !important;">
+    <div class="container">
+        <div class="gt-section-title-area border-bottom-add">
+            <div class="gt-section-title">
+                <h6 class="wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">How It Works</h6>
+                <h2 class="wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Streamlined e-Prescribing Workflow – <span>In Three Simple Steps</span></h2>
+                <p class="title-text mt-2 font-weight-500 wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                    Zenara Telepharmacy makes prescription management effortless for providers, pharmacists, and patients.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+
+            <!-- Box 1 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="gt-feature-box-items">
+                    <div>
+                        <!-- Image replaces number -->
+                        <div class="icon-bg">
+                            <img src="/static/website/img/wasif/telepharmacy/Streamlined%20e-Prescribing%20Workflow%20–%20In%20Three%20Simple%20Steps%20(1).png" alt="Smart Charting" style="width:70px;">
+                        </div>
+                    </div>
+                    <h3>Provider e-Prescribing</h3>
+                    <p>Physicians send prescriptions electronically with real-time formulary checks and allergy alerts.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="gt-feature-box-items style-height-1">
+                    <div>
+                        <!-- Image replaces number -->
+                        <div class="icon-bg">
+                            <img src="/static/website/img/wasif/telepharmacy/Streamlined%20e-Prescribing%20Workflow%20–%20In%20Three%20Simple%20Steps%20(2).png" alt="Real-Time Updates" style="width:80px;">
+                        </div>
+                    </div>
+                    <h3>Pharmacy Verification</h3>
+                    <p>Pharmacists receive, review, and verify prescriptions with interaction alerts and formulary information.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Box 3 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="gt-feature-box-items style-height-2">
+                    <div>
+                        <!-- Image replaces number -->
+                        <div class="icon-bg">
+                            <img src="/static/website/img/wasif/telepharmacy/Streamlined%20e-Prescribing%20Workflow%20–%20In%20Three%20Simple%20Steps%20(3).png" alt="Patient Engagement" style="width:70px;">
+                        </div>
+                    </div>
+                    <h3>Patient Access & Refills</h3>
+                    <p>Patients receive notifications, request refills through the portal, and get medication counseling.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="gt-why-choose-boostly-section section-padding fix">
+    <div class="container">
+        <div class="gt-why-choose-boostly-wrapper bg-cover" style="background-image: url('{% static 'website/img/home-4/choose-boostly-bg.jpg' %}');">
+            <div class="gt-section-title-area">
+                <div class="gt-section-title style-4">
+                    <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">
+                        Why Choose Zenara Telepharmacy</h6>
+                    <h2 class="text-white char-animation">
+                        Secure e-Prescribing with Real-Time Safety Checks
+                    </h2>
+                </div>
+                <ul class="nav" role="tablist">
+                    <li class="nav-item wow fadeInUp" data-wow-delay=".2s" role="presentation" style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInUp;">
+                        <a href="#get" data-bs-toggle="tab" class="nav-link active" aria-selected="true" role="tab">
+                                Request a Demo
+                            </a>
+                    </li>
+                    <li class="nav-item wow fadeInUp" data-wow-delay=".4s" role="presentation" style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInUp;">
+                        <a href="#view" data-bs-toggle="tab" class="nav-link" aria-selected="false" tabindex="-1" role="tab">
+                                View Features
+                            </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="tab-content">
+                <div id="get" class="tab-pane fade show active" role="tabpanel">
+                    <div class="boostly-choose-image appear_left">
+                        <img src="{% static 'website/img/telepharmacy/prescription_review.png' %}" alt="Zenara Telepharmacy Interface">
+                    </div>
+                </div>
+                <div id="view" class="tab-pane fade" role="tabpanel">
+                    <div class="boostly-choose-image appear_left">
+                        <img src="{% static 'website/img/home-4/boostly-choose-image.jpg' %}" alt="Zenara Telepharmacy Features">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-2 fix mt-5 bg-cover section  mt-5 bg-light" style="padding:100px 0px 100px 0px">
+    <div class="ellipse-1">
+        <img alt="Ellipse 1">
+    </div>
+    <div class="ellipse-2">
+        <img src="/static/website/img/home-2/ellipse-2.png" alt="Ellipse 2"></img>
+    </div>
+    <div class="container">
+        <div class="gt-section-title style-2 mb-0 text-center">
+            <h6 class="wow fadeInUp tt-capitalize" style="color: rgb(18, 74, 255); visibility: visible; animation-name: fadeInUp;">Core Features</h6>
+            <h2 class="char-animation">
+                Core Features of Zenara Telepharmacy
+            </h2>
+        </div>
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(1).png" alt="Electronic Prescribing" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Electronic Prescribing</h3>
+                        <p>EPCS-ready for controlled substances with secure digital signatures.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(2).png" alt="Real-Time Checks" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Real-Time Safety Checks</h3>
+                        <p>Drug interaction and allergy alerts before prescription submission.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(3).png" alt="Formulary Checks" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Formulary & Benefit Checks</h3>
+                        <p>Real-time coverage information from pharmacy benefit managers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(4).png" alt="Medication History" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Medication History</h3>
+                        <p>Access to complete patient medication history across providers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(5).png" alt="Refill Management" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Automated Refill Management</h3>
+                        <p>Streamlined approval process for prescription renewals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(6).png" alt="Patient Portal" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Patient Refill Portal</h3>
+                        <p>Secure patient requests and medication tracking through portal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/telepharmacy/secure_messaging.png" alt="Secure Messaging" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Secure Messaging</h3>
+                        <p>HIPAA-compliant communication between providers and pharmacists.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2 text-center p-3">
+                    <div class="icon mb-3">
+                        <img src="/static/website/img/telepharmacy/audit_trial.webp" alt="Audit Trails" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3>Comprehensive Audit Trails</h3>
+                        <p>Full prescription history with timestamps and verification records.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+</section>
+
+<section class="gt-feature-section-4">
+    <div class="container">
+        <div class="gt-feature-wrapper-4 fix bg-cover" style="">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="gt-feature-content">
+                        <div class="gt-section-title style-4 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">Special features</h6>
+                            <h2 class="char-animation">
+                                Why Zenara Telepharmacy Stands Out
+                            </h2>
+                        </div>
+                        <p class="gt-feature-text wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                            Zenara Telepharmacy offers a comprehensive solution that integrates seamlessly with your existing workflows while enhancing safety and efficiency for all stakeholders.
+                        </p>
+                        <div class="gt-fuature-list top_view_2 item-hover">
+                            <ul class="gt-list-1">
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Integrated eRx with EHR/EMR Systems
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Real-Time Drug Interaction Alerts
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> EPCS Ready for Controlled Substances
+                                </li>
+                            </ul>
+                            <ul class="gt-list-1 style-2">
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Patient-Friendly Refill Requests
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> Nationwide Pharmacy Network Connectivity
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i> HIPAA-Compliant Secure Messaging
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="wow bounceInRight" data-wow-delay="300ms" data-wow-duration="1000ms" style="visibility: visible; animation-duration: 1000ms; animation-delay: 300ms; animation-name: bounceInRight;">
+                        <img src="{% static 'website/img/spharma.svg' %}" class="img-fluid" alt="Zenara Telepharmacy Mobile App">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="service-section fix section-padding bg-light">
+    <div class="left-shape float-bob-y">
+        <img src="{% static 'website/img/service/left-shape.png' %}" alt="Shape">
+    </div>
+    <div class="container">
+        <div class="gt-section-title style-5 text-center">
+            <h6 class="wow fadeInUp tt-capitalize" style="color: #124aff;">Who It's For</h6>
+            <h2 class="char-animation">Designed for Every Healthcare Stakeholder</h2>
+        </div>
+        <div class="row">
+            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                <div class="service-box-items-5">
+                    <div class="icon">
+                        <img src="{% static 'website/img/wasif/telepharmacy/Designed for Every Healthcare Stakeholder (1).png' %}" alt="Providers" style="width: 60px;">
+                    </div>
+                    <div class="content">
+                        <h4><a href="{% url 'website:about' %}">Providers</a></h4>
+                        <p>Doctors and clinicians sending prescriptions digitally with safety checks.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                <div class="service-box-items-5">
+                    <div class="icon">
+                        <img src="{% static 'website/img/wasif/telepharmacy/Designed for Every Healthcare Stakeholder (2).png' %}" alt="Pharmacists" style="width: 60px;">
+                    </div>
+                    <div class="content">
+                        <h4><a href="{% url 'website:about' }">Pharmacists</a></h4>
+                        <p>Manage workflows, verify interactions, and counsel patients efficiently.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".7s">
+                <div class="service-box-items-5">
+                    <div class="icon">
+                        <img src="{% static 'website/img/wasif/telepharmacy/Designed for Every Healthcare Stakeholder (3).png' %}" alt="Patients" style="width: 60px;">
+                    </div>
+                    <div class="content">
+                        <h4><a href="{% url 'website:about' }">Patients</a></h4>
+                        <p>Faster, more reliable prescription access with convenient refill requests.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".9s">
+                <div class="service-box-items-5">
+                    <div class="icon">
+                        <img src="{% static 'website/img/wasif/telepharmacy/Designed for Every Healthcare Stakeholder (4).png' %}" alt="Clinics & Hospitals" style="width: 60px;">
+                    </div>
+                    <div class="content">
+                        <h4><a href="{% url 'website:about' }">Clinics & Hospitals</a></h4>
+                        <p>Coordinate care across departments with integrated medication management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock content %} {% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+    <h2 class="char-animation">
+        The Future of Prescribing is Here.
+    </h2>
+</div>
+
+<p class="wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Zenara Telepharmacy gives providers, pharmacists, and patients a faster, safer way to manage medications — all from one platform.</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+    <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
+    <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">Contact Us</a>
+</div>
+<ul class="wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+    <li>
+        <i class="fa-regular fa-circle-check"></i> 14-day free trial
+    </li>
+</ul>
+{% endblock %}

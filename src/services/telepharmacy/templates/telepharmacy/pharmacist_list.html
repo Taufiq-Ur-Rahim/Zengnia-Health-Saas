@@ -1,0 +1,17 @@
+{% extends 'include/object_list.html' %}
+{% load core_tags %}
+{% block buttons %}
+    <a href="{% url 'telepharmacy:pharmacist_create' %}" class="btn btn-primary"
+    > <i class="ri-add-line"></i> Create {{ model_verbose_name }}
+    </a>
+{% endblock buttons %}
+{% block conditionals %}
+    {% if field_name == 'email' %}
+        {{ obj.user.email }}
+    {% elif field_name == 'profile_image' %}
+        <img src="{{ obj.user.profile_image|image_or_placeholder }}" class="img-thumbnail"
+             style="height: 30px;width: 30px;">
+    {% else %}
+        {{ obj|get_field_value:field_name }}
+    {% endif %}
+{% endblock %}

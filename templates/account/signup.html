@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}
+    Patient Signup
+{% endblock %}
+
+{% block only-body %}
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-dark: #004494;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 22px rgba(0, 0, 0, 0.09);
+        }
+
+        .signup-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 1300px;
+            background: linear-gradient(135deg, #e3f0fa 60%, #f6fbff 100%);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .signup-left, .signup-right {
+            flex: 1 1 50%;
+            min-width: 300px;
+        }
+
+        .signup-left {
+            position: relative;
+            height: auto;
+            min-height: 600px;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            padding: 0;
+            background: #e3f0fa;
+        }
+
+        .signup-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .signup-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 52px 40px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo-container {
+            margin-bottom: 16px;
+        }
+
+        .logo-container img {
+            max-width: 90px;
+        }
+
+        .signup-title {
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .signup-desc {
+            font-size: 16px;
+            color: #444;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .form-box {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 14px rgba(0, 86, 179, 0.07);
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .form-box h4 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .form-box .btn-primary {
+            background: var(--primary);
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 14px;
+            width: 100%;
+        }
+
+        @media (max-width: 992px) {
+            .signup-card {
+                flex-direction: column-reverse;
+            }
+
+            .signup-left {
+                min-height: 220px;
+            }
+
+            .signup-right {
+                padding: 28px 12px;
+            }
+
+            .form-box {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .signup-title {
+                font-size: 22px;
+            }
+
+            .signup-desc {
+                font-size: 14px;
+            }
+
+            .form-box h4 {
+                font-size: 18px;
+            }
+        }
+    </style>
+
+    <div class="signup-wrapper register-wrapper">
+        <div class="signup-card">
+            <div class="signup-left">
+                <img src="{% static 'website/img/' %}" alt="Patient Registration"/>
+            </div>
+            <div class="signup-right">
+                <div class="logo-container">
+                    <img src="{% static 'website/img/logo.png' %}" alt="Zenara Health Logo"/>
+                </div>
+                <div class="signup-title">Create Your Patient Account</div>
+                <div class="signup-desc">
+                    Join <strong>Zenara Health</strong> and manage your health journey online.<br>
+                    Book appointments, get lab results, and keep your medical records secure.
+                </div>
+                <div class="">
+                    <form action="{% url 'account_signup' %}" method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-primary">
+                            Signup
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

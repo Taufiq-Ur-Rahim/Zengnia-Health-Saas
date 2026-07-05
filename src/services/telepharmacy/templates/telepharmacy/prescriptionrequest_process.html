@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>Process Prescription Request #{{ object.id }}</h3>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            You are about to start processing this prescription request. This will:
+            <ul class="mb-0">
+                <li>Verify digital signatures</li>
+                <li>Change status to "Processing"</li>
+                <li>Assign you as the reviewing pharmacist</li>
+            </ul>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check-circle"></i> Confirm & Start Processing
+                </button>
+                <a href="{% url 'telepharmacy:pharmacyprescriptionrequest_detail' object.pk %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

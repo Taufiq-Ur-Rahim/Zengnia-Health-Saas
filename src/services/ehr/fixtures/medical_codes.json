@@ -1,0 +1,520 @@
+[
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications",
+      "code_type": "icd10",
+      "category": "diagnosis",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "G89.4",
+      "description": "Chronic pain syndrome",
+      "code_type": "icd10",
+      "category": "procedure",
+      "effective_date": "2020-05-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "R79.1",
+      "description": "Abnormal level of blood mineral",
+      "code_type": "icd10",
+      "category": "lab",
+      "effective_date": "2021-03-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "Z79.899",
+      "description": "Other long term (current) drug therapy",
+      "code_type": "icd10",
+      "category": "pharmacy",
+      "effective_date": "2022-02-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "Z99.89",
+      "description": "Dependence on other enabling machines and devices",
+      "code_type": "icd10",
+      "category": "equipment",
+      "effective_date": "2019-04-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "0JH60DZ",
+      "description": "Insertion of pacemaker into chest subcutaneous tissue and fascia, open approach",
+      "code_type": "icd10pcs",
+      "category": "procedure",
+      "effective_date": "2021-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "24323-8",
+      "description": "Surgical procedure performed",
+      "code_type": "loinc",
+      "category": "procedure",
+      "effective_date": "2022-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "99213",
+      "description": "Office or other outpatient visit for the evaluation and management of an established patient",
+      "code_type": "cpt",
+      "category": "procedure",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "99201",
+      "description": "Office visit for new patient",
+      "code_type": "cpt",
+      "category": "diagnosis",
+      "effective_date": "2022-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "80053",
+      "description": "Comprehensive metabolic panel",
+      "code_type": "cpt",
+      "category": "lab",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "J3490",
+      "description": "Unclassified drugs",
+      "code_type": "cpt",
+      "category": "pharmacy",
+      "effective_date": "2019-07-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "E0118",
+      "description": "Crutch, adjustable or fixed, with or without tip",
+      "code_type": "cpt",
+      "category": "equipment",
+      "effective_date": "2021-08-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "A9279",
+      "description": "Monitoring feature/device, any type",
+      "code_type": "hcpcs",
+      "category": "equipment",
+      "effective_date": "2022-05-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "G0101",
+      "description": "Cervical or vaginal cancer screening",
+      "code_type": "hcpcs",
+      "category": "diagnosis",
+      "effective_date": "2021-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "G0297",
+      "description": "Low dose CT scan for lung cancer screening",
+      "code_type": "hcpcs",
+      "category": "procedure",
+      "effective_date": "2022-03-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "P9045",
+      "description": "Infusion, albumin (human), 5%, 250 mL",
+      "code_type": "hcpcs",
+      "category": "pharmacy",
+      "effective_date": "2018-06-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "A4253",
+      "description": "Blood glucose test or reagent strips for home use",
+      "code_type": "hcpcs",
+      "category": "lab",
+      "effective_date": "2022-09-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "718-7",
+      "description": "Hemoglobin [Mass/volume] in Blood",
+      "code_type": "loinc",
+      "category": "lab",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "2951-2",
+      "description": "Sodium [Moles/volume] in Serum or Plasma",
+      "code_type": "loinc",
+      "category": "diagnosis",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "56446-4",
+      "description": "Medication administered",
+      "code_type": "loinc",
+      "category": "pharmacy",
+      "effective_date": "2019-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "33762-6",
+      "description": "Medical equipment used during encounter",
+      "code_type": "loinc",
+      "category": "equipment",
+      "effective_date": "2021-12-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "1049630",
+      "description": "Metformin 500 MG Oral Tablet",
+      "code_type": "rxnorm",
+      "category": "pharmacy",
+      "effective_date": "2019-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "197361",
+      "description": "Insulin Glargine 100 unit/mL Injectable Solution",
+      "code_type": "rxnorm",
+      "category": "pharmacy",
+      "effective_date": "2019-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "313782",
+      "description": "Blood glucose test strip",
+      "code_type": "rxnorm",
+      "category": "lab",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "860975",
+      "description": "Wheelchair",
+      "code_type": "rxnorm",
+      "category": "equipment",
+      "effective_date": "2021-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "311040",
+      "description": "Procedure for administration of medication",
+      "code_type": "rxnorm",
+      "category": "procedure",
+      "effective_date": "2022-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "311041",
+      "description": "Diagnosis of drug reaction",
+      "code_type": "rxnorm",
+      "category": "diagnosis",
+      "effective_date": "2023-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "0006-0275-68",
+      "description": "Lipitor 10mg tablet (atorvastatin calcium)",
+      "code_type": "ndc",
+      "category": "pharmacy",
+      "effective_date": "2018-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "0002-8215-01",
+      "description": "Humalog insulin injection",
+      "code_type": "ndc",
+      "category": "pharmacy",
+      "effective_date": "2018-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "58118-4030-1",
+      "description": "Blood glucose monitoring system",
+      "code_type": "ndc",
+      "category": "equipment",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "0054-0014-25",
+      "description": "Diagnostic test for influenza",
+      "code_type": "ndc",
+      "category": "lab",
+      "effective_date": "2022-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "0113-0800-85",
+      "description": "Injection procedure for medication",
+      "code_type": "ndc",
+      "category": "procedure",
+      "effective_date": "2024-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "44054006",
+      "description": "Diabetes mellitus type 2 (disorder)",
+      "code_type": "snomed",
+      "category": "diagnosis",
+      "effective_date": "2017-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "386053000",
+      "description": "Procedure for blood collection",
+      "code_type": "snomed",
+      "category": "procedure",
+      "effective_date": "2017-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "365980008",
+      "description": "Laboratory test result",
+      "code_type": "snomed",
+      "category": "lab",
+      "effective_date": "2020-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "373873005",
+      "description": "Medication administered",
+      "code_type": "snomed",
+      "category": "pharmacy",
+      "effective_date": "2018-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.medicalcode",
+    "fields": {
+      "code": "707496004",
+      "description": "Use of medical device",
+      "code_type": "snomed",
+      "category": "equipment",
+      "effective_date": "2021-01-01",
+      "termination_date": null,
+      "is_active": true,
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}
+    Reject Prescription Request
+{% endblock %}
+
+{% block content_head_title %}
+    Reject Prescription Request #{{ object.id }}
+{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-times-circle text-danger me-2"></i>
+                        Reject Prescription Request
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <!-- Request Information -->
+                    <div class="alert alert-info">
+                        <h5 class="alert-heading">Request Details</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Request ID:</strong> #{{ object.id }}</p>
+                                <p><strong>Patient:</strong> {{ object.encounter.patient.get_full_name }}</p>
+                                <p><strong>Doctor:</strong> Dr. {{ object.encounter.doctor.user.get_full_name }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Priority:</strong>
+                                    <span class="badge bg-{% if object.priority == 'stat' %}danger{% elif object.priority == 'urgent' %}warning{% else %}primary{% endif %}">
+                                    {{ object.get_priority_display }}
+                                </span>
+                                </p>
+                                <p><strong>Items:</strong> {{ object.items.count }} prescriptions</p>
+                                <p><strong>Created:</strong> {{ object.created_at|date:"M d, Y H:i" }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rejection Form -->
+                    <div class="mt-4">
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Warning:</strong> Rejecting this prescription request will notify the doctor and
+                            patient. Please provide a reason for rejection.
+                        </div>
+
+                        <form method="post" id="rejectionForm">
+                            {% csrf_token %}
+
+                            <div class="mb-4">
+                                <label for="rejectionReason" class="form-label fw-bold">
+                                    <i class="fas fa-pen me-2"></i>Reason for Rejection *
+                                </label>
+                                <textarea class="form-control" id="rejectionReason" name="review_notes" rows="5"
+                                          placeholder="Please provide detailed reasons for rejecting this prescription request..."
+                                          required></textarea>
+                                <div class="form-text">
+                                    This reason will be shared with the prescribing doctor and patient.
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="{% url 'telepharmacy:pharmacyprescriptionrequest_detail' object.pk %}"
+                                   class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Back to Request
+                                </a>
+
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-times-circle me-2"></i>
+                                    Confirm Rejection
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js-out %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add event listener for form submission
+            document.getElementById('rejectionForm').addEventListener('submit', function (e) {
+                var reasonTextarea = document.getElementById('rejectionReason');
+                var reason = reasonTextarea.value.trim();
+
+                if (!reason) {
+                    alert('Please provide a reason for rejecting this prescription request.');
+                    reasonTextarea.focus();
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (!confirm('Are you sure you want to reject this prescription request? This action cannot be undone.')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        });
+    </script>
+
+    <style>
+        .card-header {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .alert-info {
+            border-left: 4px solid #17a2b8;
+        }
+
+        .alert-warning {
+            border-left: 4px solid #ffc107;
+        }
+
+        .form-control:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+    </style>
+{% endblock %}

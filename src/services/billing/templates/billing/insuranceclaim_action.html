@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+{% load crispy_forms_filters %}
+{% load crispy_forms_tags %}
+
+{% block subtitle %}Process Claim #{{ claim.claim_number }}{% endblock %}
+
+{% block content_head_title %}Process Insurance Claim #{{ claim.claim_number }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-title">Claim Details</h5>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p><strong>Patient:</strong> {{ claim.invoice.patient.get_full_name }}</p>
+                    <p><strong>Insurance:</strong> {{ claim.patient_insurance.plan.provider.name }}</p>
+                    <p><strong>Invoice #:</strong> {{ claim.invoice.invoice_number }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Amount Claimed:</strong> ${{ claim.amount_claimed }}</p>
+                    <p><strong>Current Status:</strong>
+                        <span class="badge bg-{{ claim.status|get_claim_status_badge }}">
+                            {{ claim.get_status_display }}
+                        </span>
+                    </p>
+                    <p><strong>Submitted Date:</strong> {{ claim.submitted_date|default:"Not submitted" }}</p>
+                </div>
+            </div>
+
+            {% if messages %}
+                <div class="row mb-4">
+                    <div class="col-12">
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'billing:insuranceclaim_detail' claim.id %}">
+                {% csrf_token %}
+
+                <!-- Status-based action forms -->
+                {% if claim.status == 'draft' %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Submit Claim</h5>
+                            <p>This claim is currently in draft status. Submit it to the insurance provider.</p>
+                            <button type="submit" name="action" value="submit" class="btn btn-success">
+                                <i class="fas fa-paper-plane me-1"></i> Submit Claim
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if claim.status == 'submitted' %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Mark as Received</h5>
+                            <p>The insurance provider has acknowledged receipt of this claim.</p>
+                            <button type="submit" name="action" value="receive" class="btn btn-info">
+                                <i class="fas fa-check-circle me-1"></i> Mark as Received
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if claim.status in 'received,processing,additional_info' %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Process Claim Response</h5>
+                            <p>Enter the insurance provider's response to this claim.</p>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="amount_paid" class="form-label">Amount Paid by Insurance</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">$</span>
+                                            <input type="number" step="0.01" class="form-control" id="amount_paid"
+                                                   name="amount_paid" value="{{ claim.amount_claimed }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="patient_responsibility" class="form-label">Patient
+                                            Responsibility</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">$</span>
+                                            <input type="number" step="0.01" class="form-control"
+                                                   id="patient_responsibility"
+                                                   name="patient_responsibility" value="0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Final Status</label>
+                                <select class="form-control" id="status" name="status">
+                                    <option value="paid">Paid</option>
+                                    <option value="denied">Denied</option>
+                                    <option value="additional_info">Additional Info Required</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">Notes</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" name="action" value="process" class="btn btn-primary">
+                                <i class="fas fa-cog me-1"></i> Process Claim
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if claim.status == 'denied' %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Appeal Claim</h5>
+                            <p>This claim was denied by the insurance provider. You can appeal this decision.</p>
+
+                            <div class="mb-3">
+                                <label for="appeal_notes" class="form-label">Appeal Notes</label>
+                                <textarea class="form-control" id="appeal_notes" name="appeal_notes"
+                                          rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" name="action" value="appeal" class="btn btn-warning">
+                                <i class="fas fa-gavel me-1"></i> Appeal Decision
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if claim.status == 'paid' %}
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5>Close Claim</h5>
+                            <p>This claim has been paid. You can close it to complete the process.</p>
+                            <button type="submit" name="action" value="close" class="btn btn-success">
+                                <i class="fas fa-check-circle me-1"></i> Close Claim
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+            </form>
+
+            <!-- Claim History Preview -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h5>Recent Activity</h5>
+                    {% if claim.history|slice:":3" %}
+                        <div class="list-group">
+                            {% for entry in claim.history|slice:":3" %}
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">{{ entry.description }}</h6>
+                                        <small class="text-muted">{{ entry.timestamp|date:"M d, Y H:i" }}</small>
+                                    </div>
+                                    {% if entry.details %}
+                                        <small class="text-muted">
+                                            {% for key, value in entry.details.items %}
+                                                {{ key|title }}: {{ value }}{% if not forloop.last %}, {% endif %}
+                                            {% endfor %}
+                                        </small>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No recent activity.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js-code %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Auto-calculate patient responsibility based on amount paid
+            const amountPaidInput = document.getElementById('amount_paid');
+            const patientResponsibilityInput = document.getElementById('patient_responsibility');
+            const claimedAmount = {{ claim.amount_claimed }};
+
+            if (amountPaidInput && patientResponsibilityInput) {
+                amountPaidInput.addEventListener('input', function () {
+                    const amountPaid = parseFloat(this.value) || 0;
+                    const patientResponsibility = claimedAmount - amountPaid;
+                    patientResponsibilityInput.value = patientResponsibility > 0 ? patientResponsibility.toFixed(2) : 0;
+                });
+            }
+
+            // Show/hide fields based on status selection
+            const statusSelect = document.getElementById('status');
+            if (statusSelect) {
+                statusSelect.addEventListener('change', function () {
+                    const amountPaidGroup = amountPaidInput ? amountPaidInput.closest('.mb-3') : null;
+                    if (this.value === 'denied' && amountPaidGroup) {
+                        amountPaidGroup.style.display = 'none';
+                        patientResponsibilityInput.value = claimedAmount;
+                    } else if (amountPaidGroup) {
+                        amountPaidGroup.style.display = 'block';
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

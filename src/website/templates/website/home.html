@@ -1,0 +1,735 @@
+{% extends 'website/base.html' %} {% load static %} {% load core_tags %} {% block content %}
+<style>
+    .feature-box-items-2 .icon {
+        background: linear-gradient(145deg, rgb(0 62 237 / 55%) 15.71%, #F7F8F6 89.9%);
+    }
+</style>
+<section class="gt-hero-section gt-hero-3">
+    <div class="hero-circle-shape">
+        <img src="{% static 'website/img/home-3/hero-circle.png' %}" alt="img">
+    </div>
+    <div class="container">
+        <div class="gt-hero-content">
+            <h1 class="char-animation">
+                Smarter Healthcare. Seamlessly Connected.
+            </h1>
+            <p class="wow fadeInUp" data-wow-delay=".3s">Zenara unites Telemedicine, Telepharmacy, EHR, EMR, and Medical Billing into one secure cloud platform—empowering providers to deliver better care and streamline operations.</p>
+            <div class="wow fadeInUp mt-3" data-wow-delay=".5s">
+                <a href="#" class="gt-theme-btn style-3 me-3">
+                        Request a Demo
+                    </a>
+                <a href="#" class="gt-theme-btn style-3">
+                        Start Free Trial
+                    </a>
+            </div>
+            <ul class="wow fadeInUp" data-wow-delay=".7s">
+                <li>
+                    <i class="fa-regular fa-circle-check"></i> Comprehensive Care Tools
+                </li>
+                <li>
+                    <i class="fa-regular fa-circle-check"></i> Secure & Compliant
+                </li>
+                <li>
+                    <i class="fa-regular fa-circle-check"></i> Easy for Everyone
+                </li>
+            </ul>
+        </div>
+        <div class="gt-hero-image">
+            <img src="{% static 'website/img/banner1.svg' %}" alt="Zenara Healthcare Platform">
+            <div class="gt-hero-left">
+                <img src="{% static 'website/img/1.svg' %}" alt="img">
+            </div>
+            <div class="gt-hero-right">
+                <img src="{% static 'website/img/2.svg' %}" alt="img">
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-about-section fix section-padding pt-0">
+    <div class="container">
+        <div class="gt-about-wrapper-3 section-padding pb-0">
+            <div class="clicp-shape">
+                <img src="{% static 'website/img/new-add/clip-path.png' %}" alt="img">
+            </div>
+            <div class="row g-4">
+                <div class="col-xl-6">
+                    <div class="gt-about-content">
+                        <div class="gt-section-title style-3 mb-0">
+                            <h6 class="tt-capitalize wow fadeInUp">Why Zenara</h6>
+                            <h2 class="char-animation">
+                                Transform healthcare delivery with unified technology
+                            </h2>
+                        </div>
+                        <p class="gt-text wow fadeInUp" data-wow-delay=".3s">
+                            Zenara brings together all the essential tools healthcare providers need in one integrated platform, eliminating fragmentation and streamlining operations for better patient care.
+                        </p>
+                        <ul class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>All-in-One Platform</h4>
+                                    <span>
+                                            Integrate telemedicine, pharmacy, records, and billing in one secure system. Eliminate data silos and improve care coordination.
+                                        </span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>HIPAA Compliant</h4>
+                                    <span>
+                                            Built with security first. Our platform meets all healthcare compliance requirements to protect patient data.
+                                        </span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="gt-circle-box"></span>
+                                <div class="gt-content">
+                                    <h4>Intuitive Design</h4>
+                                    <span>
+                                            Designed for healthcare professionals and patients alike. Reduce training time and improve adoption rates.
+                                        </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="gt-about-image agn-choose-5-img">
+                        <div class="crm-imagewow wow fadeInRight" data-wow-delay=".3s">
+                            <img src="{% static 'website/img/why-zenara.png' %}" alt="Zenara Platform Interface">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-feature-section-3 fix section-padding pt-0">
+    <div class="gt-feature-focus-wrapper section-padding" style="background-color: rgb(9 34 93)">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="gt-feature-image">
+                        <img src="{% static 'website/img/streamline2.svg' %}" style="margin-top: -74px" height="600" alt="img" class="appear_left">
+                        <div class="bg-shape">
+                            <img src="{% static 'website/img/home-3/focus-bg.png' %}" alt="img">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gt-feature-content">
+                        <div class="gt-section-title style-3 mb-0">
+                            <h6 class="text-white tt-capitalize wow fadeInUp">Streamlined Operations</h6>
+                            <h2 class="text-white char-animation">
+                                Automate administrative tasks, focus on patient care
+                            </h2>
+                        </div>
+                        <div class="gt-counter-items">
+                            <div class="gt-counter wow fadeInUp" data-wow-delay=".3s">
+                                <h2>
+                                    <span class="gt-count">40</span> %
+                                </h2>
+                                <p>Reduction in Administrative Time</p>
+                            </div>
+                            <div class="gt-counter wow fadeInUp" data-wow-delay=".5s">
+                                <h2>
+                                    <span class="gt-count">95</span> %
+                                </h2>
+                                <p>Faster Claim Processing</p>
+                            </div>
+                        </div>
+                        <p class="text text-white wow fadeInUp" data-wow-delay=".7s">
+                            Zenara's automated workflows handle scheduling, documentation, and billing processes, freeing your team to focus on what matters most—delivering exceptional patient care.
+                        </p>
+                        <div class="gt-btn-all wow fadeInUp" data-wow-delay=".9s">
+                            <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">Get Started</a>
+                            <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 style-border">View Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-feature-benefit-section section-padding pt-0">
+    <div class="container">
+        <div class="gt-section-title style-3 text-center">
+            <h6 class="wow fadeInUp tt-capitalize">Our Solutions</h6>
+            <h2 class="char-animation">
+                One Platform. Five Powerful Solutions.
+            </h2>
+        </div>
+        <div class="gt-feature-benefit-wrapper">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="gt-feature-benefit-items">
+                        <div class="bg-shape">
+                            <img src="{% static 'website/img/new-add/bg-share.png' %}" alt="">
+                        </div>
+                        <ul>
+                            <li class="sticky-fixed-panel2">
+                                <div class="gt-benefit-content">
+                                    <h3>Telemedicine</h3>
+                                    <p>
+                                        Deliver care anywhere, anytime with secure video consultations. Connect with patients remotely while maintaining the personal touch of in-person visits.
+                                    </p>
+                                    <span class="gt-number">
+                                            01
+                                        </span>
+                                </div>
+                            </li>
+                            <li class="sticky-fixed-panel2">
+                                <div class="gt-benefit-content">
+                                    <h3>Telepharmacy</h3>
+                                    <p>
+                                        Connect patients and pharmacists for safe, digital medication access. Manage prescriptions, consultations, and medication therapy management remotely.
+                                    </p>
+                                    <span class="gt-number">
+                                            02
+                                        </span>
+                                </div>
+                            </li>
+                            <li class="sticky-fixed-panel2">
+                                <div class="gt-benefit-content">
+                                    <h3>EHR (Electronic Health Records)</h3>
+                                    <p>
+                                        Complete, interoperable patient histories and insights. Access comprehensive patient data across the care continuum for informed decision-making.
+                                    </p>
+                                    <span class="gt-number">
+                                            03
+                                        </span>
+                                </div>
+                            </li>
+                            <li class="sticky-fixed-panel2">
+                                <div class="gt-benefit-content">
+                                    <h3>EMR (Electronic Medical Records)</h3>
+                                    <p>
+                                        Streamlined patient charts for daily care encounters. Document patient visits efficiently with customizable templates and workflows.
+                                    </p>
+                                    <span class="gt-number">
+                                            04
+                                        </span>
+                                </div>
+                            </li>
+                            <li class="sticky-fixed-panel2">
+                                <div class="gt-benefit-content">
+                                    <h3>Medical Billing</h3>
+                                    <p>
+                                        Simplify claims, payments, and revenue cycle management. Reduce denials, accelerate reimbursements, and improve financial performance.
+                                    </p>
+                                    <span class="gt-number">
+                                            05
+                                        </span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gt-feature-box-image sticky-style">
+                        <div class="bg-shape">
+                            <img src="{% static 'website/img/home-3/benefit-bg.png' %}" alt="img">
+                        </div>
+                        <div class="image-1 top_view_2 itop_view_2 item-hover">
+                            <img src="{% static 'website/img/home-3/benefit-img-1.png' %}" alt="Telemedicine Interface">
+                        </div>
+                        <div class="image-2 wow fadeInUp top_view_2 item-hover">
+                            <img src="{% static 'website/img/home-3/benefit-img-2.png' %}" alt="EHR System">
+                        </div>
+                        <div class="image-3 top_view_2 top_view_2 item-hover">
+                            <img src="{% static 'website/img/home-3/benefit-img-3.png' %}" alt="Medical Billing Dashboard">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-feature-section-2 fix section-padding bg-cover">
+
+
+    <div class="container">
+        <div class="gt-section-title style-2 mb-0 text-center">
+            <h6 class="wow fadeInUp tt-capitalize">Best Features</h6>
+            <h2 class="char-animation">
+                Zenara Features to <br> Empower Healthcare
+            </h2>
+        </div>
+
+        <div class="row">
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2">
+                    <div class="icon">
+                        <img src="{% static 'website/img/new-icon/icon1.svg' %}" alt="icon">
+                    </div>
+                    <div class="content">
+                        <h3>Smart Scheduling</h3>
+                        <p>Automated appointment booking with reminders to reduce no-shows.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2">
+                    <div class="icon">
+                        <img src="{% static 'website/img/new-icon/icon2.svg' %}" alt="icon">
+                    </div>
+                    <div class="content">
+                        <h3>Digital Charting</h3>
+                        <p>Maintain patient records and medical history securely in the cloud.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2">
+                    <div class="icon">
+                        <img src="{% static 'website/img/new-icon/icon3.svg' %}" alt="icon">
+                    </div>
+                    <div class="content">
+                        <h3>e-Prescribing</h3>
+                        <p>Send prescriptions digitally with EPCS-ready compliance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2">
+                    <div class="icon">
+                        <img src="{% static 'website/img/new-icon/icon4.svg' %}" alt="icon">
+                    </div>
+                    <div class="content">
+                        <h3>Patient Portal</h3>
+                        <p>Offer online bill pay, appointment requests, and health records access.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2">
+                    <div class="icon">
+                        <img src="{% static 'website/img/new-icon/icon5.svg' %}" alt="icon">
+                    </div>
+                    <div class="content">
+                        <h3>Mobile Access</h3>
+                        <p>Access data securely anytime, anywhere with mobile optimization.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 col-md-6 top_view">
+                <div class="feature-box-image-items-2 bg-cover" style="background-image: url({% static 'website/img/bg2.svg' %});">
+                    <div class="bg-shape">
+                        <img src="{% static 'website/img/bg.svg' %}" alt="shape">
+                    </div>
+                    <div class="arrow-shape">
+                        <img src="{% static 'website/img/new-add/arrow-shape.png' %}" alt="arrow">
+                    </div>
+                    <div class="thumb">
+                        <img src="{% static 'website/img/doctor.svg' %}" alt="doctor">
+                    </div>
+                    <div class="content">
+                        <h3>
+                            Get started with a demo to see how Zenara can streamline your healthcare practice.
+                        </h3>
+                        <a href="" class="gt-theme-btn style-2" style="background-color: white">Get a Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                <div class="feature-box-items-2">
+                    <div class="icon">
+                        <img src="{% static 'website/img/new-icon/icon6.svg' %}" alt="icon">
+                    </div>
+                    <div class="content">
+                        <h3>Powerfull Security</h3>
+                        <p>Protect sensitive patient data with fraud detection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-contact-management-section pb-0 fix section-padding bg-cover" style="background-image: url('{% static 'website/img/home-3/contact-managenment-bg.jpg' %}');">
+    <div class="container">
+        <div class="gt-section-title style-3 text-center">
+            <h6 class="wow fadeInUp tt-capitalize">Modern Features</h6>
+            <h2 class="char-animation">
+                Designed for Providers & Patients
+            </h2>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <div class="gt-contact-managenment-image text-center mt-30 top_view_2 item-hover">
+                    <div class="shape-3">
+                        <img src="{% static 'website/img/new-add/shape3.png' %}" alt="">
+                    </div>
+                    <img src="{% static 'website/img/provider.svg' %}" alt="Zenara Features Overview" class="w-100">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-product-tour-section fix section-padding">
+    <div class="container">
+        <div class="gt-section-title style-3 text-center">
+            <h6 class="wow fadeInUp tt-capitalize">Zenara screenshots</h6>
+            <h2 class="char-animation">
+                Take a product tour
+            </h2>
+        </div>
+        <div class="gt-product-tour-wrapper">
+            <div class="swiper gt-product-tour-slider">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="gt-product-tour-image">
+                            <img src="{% static 'website/img/telemedicine.png' %}" alt="img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gt-product-tour-image">
+                            <img src="{% static 'website/img/telepharma.png' %}" alt="img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gt-product-tour-image">
+                            <img src="{% static 'website/img/billing.png' %}" alt="img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gt-product-tour-image">
+                            <img src="{% static 'website/img/wallet.png' %}" alt="img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gt-product-tour-image">
+                            <img src="{% static 'website/img/subscription.png' %}" alt="img">
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="gt-product-tour-image">
+                            <img src="{% static 'website/img/owner_dashboard.png' %}" alt="img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="gt-product-dot">
+            <span class="dot-content">
+                        <span>Dashboard</span>
+            </span>
+            <span class="dot-content">
+                       <span>Telemedicine</span>
+            </span>
+            <span class="dot-content">
+                      <span>TelePharmacy</span>
+            </span>
+            <span class="dot-content">
+                      <span>Medical Billing</span>
+            </span>
+            <span class="dot-content">
+                <span>Wallet</span>
+            </span>
+            <span class="dot-content">
+                <span>Subscription</span>
+            </span>
+        </div>
+    </div>
+</section>
+<section class="gt-why-choose-us-section-3">
+    <div class="gt-why-choose-us-wrapper-3 section-padding" style="background-color: rgb(9 34 93)">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="gt-choose-us-image appear_left">
+                        <img src="{% static 'website/img/integration2.png' %}" height="700" style="border-radius:200px;" alt="Connected Healthcare Ecosystem">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gt-choose-us-content">
+                        <div class="gt-section-title style-3 mb-0">
+                            <h6 class="text-white tt-capitalize wow fadeInUp">Integrations</h6>
+                            <h2 class="text-white char-animation">
+                                Connected Healthcare Ecosystem
+                            </h2>
+                        </div>
+                        <p class="text-white mt-4 wow fadeInUp" data-wow-delay=".3s">
+                            Zenara integrates with leading pharmacies, labs, clearinghouses, and payment systems—so you can work seamlessly without switching tools.
+                        </p>
+                        <div class="faq-items mt-0 ms-0">
+                            <div class="accordion" id="accordionExample">
+                                <div class="accordion-item wow fadeInUp" data-wow-delay=".3s">
+                                    <h2 class="accordion-header" id="headingfour">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsefour" aria-expanded="true" aria-controls="collapsefour">
+                                                Prescription Services
+                                            </button>
+                                    </h2>
+                                    <div id="collapsefour" class="accordion-collapse collapse show" aria-labelledby="headingfour" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            <p>
+                                                Surescripts, DrFirst and other leading e-prescribing networks for seamless medication management.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item wow fadeInUp" data-wow-delay=".5s">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                                Lab Integrations
+                                            </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            <p>
+                                                Quest Diagnostics, Labcorp and other major laboratory networks for electronic lab ordering and results delivery.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item mb-0 wow fadeInUp" data-wow-delay=".7s">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                Billing & Insurance
+                                            </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            <p>
+                                                Change Healthcare, Availity, Trizetto and other clearinghouses for efficient claims processing and revenue cycle management.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="gt-theme-btn style-3 wow fadeInUp" data-wow-delay=".9s">See All
+                                Integrations</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="team-section fix section-padding">
+    <div class="container">
+        <div class="team-wrapper">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="team-image rotatedscal">
+                        <img src="{% static 'website/img/industries.svg' %}" alt="Healthcare Industries">
+                        <div class="shape-image">
+                            <img src="{% static 'website/img/team/shape-img.png' %}" alt="shape">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="team-content">
+                        <div class="gt-section-title style-5">
+                            <div class="sub-title wow fadeInUp">
+                                <h6 class="tt-capitalize">Industries We Serve</h6>
+                            </div>
+                            <h2 class="char-animation">
+                                Healthcare Solutions for Every Practice
+                            </h2>
+                        </div>
+                        <p class="mt-3 mt-md-0 wow fadeInUp" data-wow-delay=".5s">
+                            Whether you run a large hospital or a small practice, Zenara adapts to your workflow and scales with your growth. Our platform is designed to meet the unique needs of various healthcare settings.
+                        </p>
+                        <div class="list-items wow fadeInUp" data-wow-delay=".3s">
+                            <ul>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg> Hospitals
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg> Clinics
+                                </li>
+                            </ul>
+
+                            <ul>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg> Pharmacies
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg> Specialty Care
+                                </li>
+                            </ul>
+                            <ul>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg> Independent Practices
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="gt-testimonial-section-3 mb-5 fix pb-0 bg-cover section-padding"
+             style="background-image: url('{% static "website/img/home-3/testimonial/testimonial-bg.jpg" %}');">
+        <div class="container">
+            <div class="gt-section-title text-center style-3">
+                <h6 class="text-white wow fadeInUp tt-capitalize"
+                    style="visibility: visible; animation-name: fadeInUp;">our testimonials</h6>
+                <h2 class="text-white char-animation">
+                    Peoples say about us
+                </h2>
+            </div>
+            <div class="row">
+                <div class="col-xl-5">
+                    <div class="gt-flag-box left_view wow fadeInLeft"
+                         style="visibility: visible; animation-name: fadeInLeft;">
+                        <div class="info-content">
+                            <img src="{% static 'website/img/home-3/flag/client-info.png' %}" alt="img">
+                            <p>
+                                669k+&nbsp;Active <br> users world-wide
+                            </p>
+                        </div>
+                        <a href="{% url 'website:about' %}" class="arrow-box">
+                            <i class="fa-regular fa-arrow-right-long"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-xl-7">
+                    <div class="gt-flag-items right_view">
+                        <div class="row">
+                            <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4 col-6 wow fadeInLeft" data-wow-delay=".1s"
+                                 style="visibility: visible; animation-delay: 0.1s; animation-name: fadeInLeft;">
+                                <div class="gt-flag-thumb">
+                                    <img src="{% static 'website/img/home-3/flag/01.png' %}" alt="img">
+                                    <div class="country-name">
+                                        <h4>bangladesh</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4 col-6 wow fadeInLeft" data-wow-delay=".2s"
+                                 style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInLeft;">
+                                <div class="gt-flag-thumb">
+                                    <img src="{% static 'website/img/home-3/flag/02.png' %}" alt="img">
+                                    <div class="country-name">
+                                        <h4>usa</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4 col-6 wow fadeInLeft" data-wow-delay=".3s"
+                                 style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInLeft;">
+                                <div class="gt-flag-thumb">
+                                    <img src="{% static 'website/img/home-3/flag/03.png' %}" alt="img">
+                                    <div class="country-name">
+                                        <h4>canada</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4 col-6 wow fadeInLeft" data-wow-delay=".4s"
+                                 style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInLeft;">
+                                <div class="gt-flag-thumb">
+                                    <img src="{% static 'website/img/home-3/flag/04.png' %}" alt="img">
+                                    <div class="country-name">
+                                        <h4>india</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4 col-6 wow fadeInLeft" data-wow-delay=".5s"
+                                 style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInLeft;">
+                                <div class="gt-flag-thumb">
+                                    <img src="{% static 'website/img/home-3/flag/05.png' %}" alt="img">
+                                    <div class="country-name">
+                                        <h4>australia</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-2 col-md-4 col-sm-4 col-6 wow fadeInLeft" data-wow-delay=".6s"
+                                 style="visibility: visible; animation-delay: 0.6s; animation-name: fadeInLeft;">
+                                <div class="gt-flag-thumb">
+                                    <img src="{% static 'website/img/home-3/flag/06.png' %}" alt="img">
+                                    <div class="country-name">
+                                        <h4>Rwanda</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="gt-testimonial-wrapper-3 section-padding pb-0">
+                <div class="shape4">
+                    <img src="{% static 'website/img/new-add/shape-4.png' %}" alt="img">
+                </div>
+                <div class="row g-4">
+                    <div class="col-xl-6 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".3s"
+                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                        <div class="gt-testimonial-box-items-3">
+                            <h6>
+                                Herman Jensen <span>manager, National Bank Inc.</span>
+                            </h6>
+                            <p>
+                                We used to wait days for international payments. Now it’s just hours. Their system
+                                really changed the game for us. Spend anywhere in the world at the real exchange rate,
+                                with low conversion fees. And never pay for subscription.
+                            </p>
+                            <div class="gt-client-info">
+                                <div class="quote-icon">
+                                    <img src="{% static 'website/img/home-3/testimonial/quote.svg' %}" alt="img">
+                                </div>
+                                <img src="{% static 'website/img/home-3/testimonial/client-info.png' %}" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay=".5s"
+                         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                        <div class="gt-testimonial-box-items-3">
+                            <h6>
+                                Herman Jensen <span>manager, National Bank Inc.</span>
+                            </h6>
+                            <p>
+                                We used to wait days for international payments. Now it’s just hours. Their system
+                                really changed the game for us. Spend anywhere in the world at the real exchange rate,
+                                with low conversion fees. And never pay for subscription.
+                            </p>
+                            <div class="gt-client-info">
+                                <div class="quote-icon">
+                                    <img src="{% static 'website/img/home-3/testimonial/quote.svg' %}" alt="img">
+                                </div>
+                                <img src="{% static 'website/img/home-3/testimonial/client-info.png' %}" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %} {% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+    <h2 class="char-animation">
+        Your Practice. Your Patients. One Platform.
+    </h2>
+</div>
+<p class="wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Unify your healthcare operations with Zenara and deliver better care every day.</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+    <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3 bg-header">Get Started Today</a>
+    <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3">Talk to Our Team</a>
+</div>
+<ul class="wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+    <li>
+        <i class="fa-regular fa-circle-check"></i> 14-day free trial
+    </li>
+</ul>
+{% endblock %}

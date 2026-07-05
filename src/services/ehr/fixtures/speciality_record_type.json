@@ -1,0 +1,139 @@
+[
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Cardiology",
+      "description": "Specializes in diseases and disorders of the heart and blood vessels.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Neurology",
+      "description": "Deals with disorders of the nervous system, including the brain, spinal cord, and nerves.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Oncology",
+      "description": "Focused on the diagnosis and treatment of cancer.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Pediatrics",
+      "description": "Specializes in the medical care of infants, children, and adolescents.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Orthopedics",
+      "description": "Deals with conditions involving the musculoskeletal system.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Dermatology",
+      "description": "Specializes in skin, hair, and nail disorders.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Psychiatry",
+      "description": "Focuses on the diagnosis, treatment, and prevention of mental, emotional, and behavioral disorders.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.specialty",
+    "fields": {
+      "name": "Radiology",
+      "description": "Uses imaging techniques to diagnose and treat diseases.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Diagnosis",
+      "description": "Details the identification of the nature of an illness or other problem.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Medication",
+      "description": "Records of drugs or other medicines prescribed to a patient.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Laboratory",
+      "description": "Results and details of laboratory tests performed.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Imaging",
+      "description": "Records and reports of imaging procedures such as X-rays, MRIs, CT scans.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Procedure",
+      "description": "Details of medical or surgical procedures performed on a patient.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Visit",
+      "description": "Information about a patient's visit or encounter to a healthcare provider.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  },
+  {
+    "model": "ehr.recordtype",
+    "fields": {
+      "name": "Allergy",
+      "description": "Notes and records about allergies and adverse drug reactions.",
+      "created_at": "2025-09-22T20:00:00Z",
+      "updated_at": "2025-09-22T20:00:00Z"
+    }
+  }
+]
+.

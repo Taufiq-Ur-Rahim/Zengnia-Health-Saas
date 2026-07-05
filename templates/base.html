@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+
+        {% block title %}
+            Zegnia Health |
+
+            {# BASE HALF TITLE #}
+            {% block subtitle %}
+
+            {% endblock %}
+            {# --------------- #}
+        {% endblock %}
+
+
+    </title>
+    <!-- Meta -->
+    <meta name="description" content="Marketplace for Bootstrap Admin Dashboards">
+    <meta property="og:title" content="Admin Templates - Dashboard Templates">
+    <meta property="og:description" content="Marketplace for Bootstrap Admin Dashboards">
+    <meta property="og:type" content="dashboard">
+    <link rel="shortcut icon" href="{% static 'dashboard/images/favicon.svg' %}">
+
+    <!-- *************
+		************ CSS Files *************
+	************* -->
+    <link rel="stylesheet" href="{% static 'dashboard/fonts/remix/remixicon.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/main.min.css' %}">
+
+    <!-- *************
+		************ Vendor Css Files *************
+	************ -->
+
+    <!-- Scrollbar CSS -->
+    <link rel="stylesheet" href="{% static 'dashboard/vendor/overlay-scroll/OverlayScrollbars.min.css' %}">
+    {% block css %}
+    {% endblock css %}
+</head>
+
+{% block only-body %}
+    <body style="background-color: #f7f7f7">
+
+
+    <!-- Page wrapper starts -->
+    <div class="page-wrapper pinned">
+    {% include 'include/header.html' %}
+    <div class="main-container">
+        {% if request.user.role == "owner" %}
+            {% include 'include/sidebar.html' %}
+        {% elif request.user.role == "doctor" %}
+            {% include 'include/doctor_sidebar.html' %}
+        {% elif request.user.role == "pharmacist" %}
+            {% include 'include/pharmacist_sidebar.html' %}
+        {% elif request.user.role == "biller" %}
+            {% include 'include/biller_sidebar.html' %}
+        {% elif request.user.role == "patient" %}
+            {% include 'include/patient_sidebar.html' %}
+        {% endif %}
+        <div class="app-container">
+            <div class="app-body">
+                {% block content %}
+
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+</div>
+<!-- Page wrapper ends -->
+
+
+<!-- *************
+        ************ JavaScript Files *************
+    ************* -->
+<!-- Required jQuery first, then Bootstrap Bundle JS -->
+<script src="{% static 'dashboard/js/jquery.min.js' %}"></script>
+<script src="{% static 'dashboard/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'dashboard/js/moment.min.js' %}"></script>
+
+<!-- *************
+        ************ Vendor Js Files *************
+    ************* -->
+
+<!-- Overlay Scroll JS -->
+<script src="{% static 'dashboard/vendor/overlay-scroll/jquery.overlayScrollbars.min.js' %}"></script>
+<script src="{% static 'dashboard/vendor/overlay-scroll/custom-scrollbar.js' %}"></script>
+
+<!-- Apex Charts -->
+<script src="{% static 'dashboard/vendor/apex/apexcharts.min.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/patients.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/appointments.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/surgeries.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/income.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/earnings.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/gender-age.js' %}"></script>
+<script src="{% static 'dashboard/vendor/apex/custom/dentist/claims.js' %}"></script>
+
+<!-- Custom JS files -->
+<script src="{% static 'dashboard/js/custom.js' %}"></script>
+
+{% block js %}
+{% endblock js %}
+{% include 'messages.html' %}
+{% include 'include/chatbot.html' %}
+
+
+</body>
+{% block js-code %}
+{% endblock js-code %}
+
+</html>

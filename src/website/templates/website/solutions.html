@@ -1,0 +1,317 @@
+{% extends 'website/base.html' %} {% load static %} {% load core_tags %} {% block content %}
+<style>
+    .gt-hero-3::before {
+        height: calc(100% - 9px);
+    }
+</style>
+<section class="gt-hero-section gt-hero-3" style="padding: 100px 0; background: rgba(248,249,250,0);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="gt-hero-content">
+                    <h1 class="char-animation">
+                        One Platform. Every Tool You Need.
+                    </h1>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        Zenara delivers a complete suite of healthcare software designed to work seamlessly together—or as standalone modules tailored to your needs. Whether you're managing patient care, prescriptions, records, or revenue, Zenara gives you the tools to do it
+                        all in one secure cloud-based platform.
+                    </p>
+                    <div class="wow fadeInUp" data-wow-delay=".5s">
+                        <a href="#" class="gt-theme-btn me-3">
+                                Request a Demo
+                            </a>
+                        <a href="#" class="gt-theme-btn style-3">
+                                Start Free Trial
+                            </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="gt-hero-image">
+                    <img src="{% static 'website/img/laptop.png' %}" alt="Zenara Platform Dashboard">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-section-2 fix section-padding pb-0">
+    <div class="container p-5">
+        <div class="row justify-content-center mb-60">
+            <div class="col-lg-8 text-center">
+                <div class="gt-section-title style-3">
+                    <h6 class="wow fadeInUp tt-capitalize" style="color: #124aff;">Complete Healthcare Suite</h6>
+                    <h2 class="char-animation">
+                        Zenara Full Suite: The All-in-One Experience
+                    </h2>
+                    <p class="wow fadeInUp" data-wow-delay=".3s">
+                        Run your entire practice with a single, connected system. Zenara's full suite includes Telemedicine, Telepharmacy, EHR, EMR, and Medical Billing—integrated for a smooth, end-to-end workflow.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <style>
+            .service-single-card {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 30px 25px;
+                border-radius: 16px;
+                background: #fff;
+                text-align: left;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+                border: 1px solid rgba(18, 74, 255, 0.1);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .service-single-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #124aff, #5e87ff);
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+            
+            .service-single-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            }
+            
+            .service-single-card:hover::before {
+                transform: scaleX(1);
+            }
+            
+            .service-single-card .content {
+                flex-grow: 1;
+                margin-bottom: 20px;
+            }
+            
+            .service-single-card h3 {
+                font-size: 22px;
+                font-weight: 700;
+                margin-bottom: 15px;
+                color: #1a365d;
+            }
+            
+            .service-single-card h3 a {
+                color: #1a365d;
+                text-decoration: none;
+                transition: color 0.3s ease;
+            }
+            
+            .service-single-card:hover h3 a {
+                color: #124aff;
+            }
+            
+            .service-single-card p {
+                color: #64748b;
+                line-height: 1.6;
+                margin-bottom: 20px;
+                font-size: 15px;
+            }
+            
+            .arrow-btn {
+                display: inline-flex;
+                align-items: center;
+                color: #124aff;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 14px;
+                transition: all 0.3s ease;
+            }
+            
+            .arrow-btn i {
+                margin-left: 8px;
+                transition: transform 0.3s ease;
+            }
+            
+            .service-single-card:hover .arrow-btn {
+                color: #124aff;
+            }
+            
+            .service-single-card:hover .arrow-btn i {
+                transform: translateX(4px);
+            }
+            /* Different accent colors for each card */
+            
+            .service-single-card:nth-child(1)::before {
+                background: linear-gradient(90deg, #124aff, #5e87ff);
+            }
+            
+            .service-single-card:nth-child(2)::before {
+                background: linear-gradient(90deg, #00b894, #00d8a4);
+            }
+            
+            .service-single-card:nth-child(3)::before {
+                background: linear-gradient(90deg, #fd7e14, #ff9b42);
+            }
+            
+            .service-single-card:nth-child(4)::before {
+                background: linear-gradient(90deg, #6f42c1, #8c68cd);
+            }
+            
+            .service-single-card:nth-child(5)::before {
+                background: linear-gradient(90deg, #e83e8c, #ed6ba6);
+            }
+            
+            .service-single-card:nth-child(6)::before {
+                background: linear-gradient(90deg, #20c997, #3dd5ac);
+            }
+        </style>
+        <div class="row g-4 p-4">
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="icon-bg">
+                        <img src="{% static 'website/img/wasif/TeleMedicine/vcmsdb.png' %}" alt="Patient Engagement" style="width:80px; margin-left: 120px;">
+                    </div>
+                    <div class="content">
+                        <h3><a href="{% url 'website:telemedicine' %}">Telemedicine</a></h3>
+                        <p>Deliver secure virtual visits, manage patient queues, and extend care beyond the office with high-definition video consultations and integrated scheduling.</p>
+                    </div>
+                    <a href="{% url 'website:telemedicine' %}" class="arrow-btn">Explore Module <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="icon mb-3">
+                        <img src="{% static 'website/img/wasif/telepharmacy/Core%20Features%20of%20Zenara%20Telepharmacy%20(1).png' %}" alt="Electronic Prescribing" style="width:80px; display:block; margin:0 auto;">
+                    </div>
+                    <div class="content">
+                        <h3><a href="{% url 'website:telepharmacy' %}">Telepharmacy</a></h3>
+                        <p>Connect providers, pharmacists, and patients with real-time prescription management, medication tracking, and automated refill workflows.</p>
+                    </div>
+                    <a href="{% url 'website:telepharmacy' %}" class="arrow-btn">Explore Module <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="icon-bg">
+                        <img src="{% static 'website/img/ehr/patient_verification.png' %}" alt="Patient Engagement" style="width:80px; margin-left:120px;">
+                    </div>
+                    <div class="content">
+                        <h3><a href="{% url 'website:ehr' %}">Electronic Health Records</a></h3>
+                        <p>Maintain comprehensive, interoperable health records with advanced charting tools, lab integrations, and complete patient history management.</p>
+                    </div>
+                    <a href="{% url 'website:ehr' %}" class="arrow-btn">Explore Module <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="icon-bg">
+                        <img src="{% static 'website/img/icons/engagment.png' %}" alt="Patient Engagement" style="width:90px; margin-left:120px;">
+                    </div>
+                    <div class="content">
+                        <h3><a href="{% url 'website:emr' %}">Electronic Medical Records</a></h3>
+                        <p>Streamline daily encounters with intuitive charting, customizable templates, and seamless documentation that integrates with all practice workflows.</p>
+                    </div>
+                    <a href="{% url 'website:emr' %}" class="arrow-btn">Explore Module <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="icon-bg">
+                        <img src="{% static 'website/img/wasif/Medical-Billing/Efficient Patient Encounters – Simplified Documentation (2).png' %}" alt="Real-Time Updates" style="width:70px; margin-left:120px;">
+                    </div>
+                    <div class="content">
+                        <h3><a href="{% url 'website:medical_billing' %}">Medical Billing</a></h3>
+                        <p>Automate claims submission, track payments, reduce denials, and optimize revenue cycle management with intelligent billing tools.</p>
+                    </div>
+                    <a href="{% url 'website:medical_billing' %}" class="arrow-btn">Explore Module <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="service-single-card wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="icon-bg ">
+                        <img src="{% static 'website/img/wasif/Full-Suite/shmud.png' %}" alt="Smart Charting " style="width:80px; margin-left:120px;">
+                    </div>
+                    <div class="content">
+                        <h3><a href="{% url 'website:all-in-one-suite' %}">Complete Platform</a></h3>
+                        <p>Experience the power of all modules working together seamlessly for comprehensive practice management and superior patient care delivery.</p>
+                    </div>
+                    <a href="{% url 'website:all-in-one-suite' %}" class="arrow-btn">Explore Platform <i
+                                class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-feature-section-3 fix section-padding" style="background: rgb(22 71 225 / 81%);">
+    <div class="container">
+        <div class="gt-software-integration-wrapper">
+            <div class="row align-items-center">
+                <div class="col-xxl-6 col-xl-6 col-lg-5">
+                    <img src="{% static 'website/img/streamline1.svg' %}" style="width:650px;">
+                </div>
+                <div class="col-xxl-6 col-xl-6 col-lg-7">
+                    <div class="gt-software-integration-content">
+                        <div class="gt-section-title style-4 mb-0">
+                            <h6 class="wow fadeInUp tt-capitalize" style="color: rgb(255, 255, 255); visibility: visible; animation-name: fadeInUp;">
+                                Why Choose the Zenara Suite
+                            </h6>
+                            <h2 class="text-white">
+                                The Zenara Advantage
+                            </h2>
+                        </div>
+                        <p class="software-text wow text-white fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                            Discover how Zenara transforms healthcare operations with end-to-end integration, lower costs, and better outcomes for both providers and patients.
+                        </p>
+                        <div class="gt-list-items text-white wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                            <ul>
+                                <li class="text-white">
+                                    <i class="fa-solid fa-circle-check"></i> End-to-End Integration → From first appointment to final payment
+                                </li>
+                                <li class="text-white">
+                                    <i class="fa-solid fa-circle-check"></i> Cost Savings → No need to manage multiple vendors or licenses
+                                </li>
+                                <li class="text-white">
+                                    <i class="fa-solid fa-circle-check"></i> Better Outcomes → Providers see complete patient information
+                                </li>
+                            </ul>
+                            <ul>
+                                <li class="text-white">
+                                    <i class="fa-solid fa-circle-check"></i> Patient Satisfaction → Fewer delays, more transparency
+                                </li>
+                                <li class="text-white">
+                                    <i class="fa-solid fa-circle-check"></i> Future-Ready → Cloud-based, secure, scalable
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="{% url 'website:why-zenara' %}" class="gt-theme-btn style-4 wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+                                Learn More
+                            </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %} {% block newsletter %}
+<div class="gt-section-title style-3 mb-0">
+    <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+    <h2 class="char-animation">
+        One Platform. Endless Possibilities.
+    </h2>
+</div>
+<p class="wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Whether you choose a single module or the full suite, Zenara makes it simple to deliver care, manage operations, and grow your practice.</p>
+<div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+    <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
+    <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3">Start Free Trial</a>
+</div>
+<ul class="wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+    <li>
+        <i class="fa-regular fa-circle-check"></i> 14-day free trial
+    </li>
+</ul>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "account/base.html" %}
+{% load crispy_forms_filters %}
+{% load static account socialaccount %}
+{% block content %}
+<div class="login-section">
+    <div class="login-box">
+        <div class="login-info">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/login-3305943-2757111.png"
+                 alt="Login Illustration">
+            <h3>Welcome Back</h3>
+            <p>Sign in to your account and continue managing consultations, prescriptions, billing, and healthcare services all in one place.</p>
+        </div>
+        <div class="login-form-section">
+            <h4>Login to Your Account</h4>
+            <form action="{% url 'account_login' %}" method="post" class="form-wrapper">
+                {% csrf_token %}
+                {{ form|crispy }}
+                <button type="submit" class="btn btn-login">Login</button>
+            </form>
+            <a class="forgot-link" href="{% url 'account_reset_password' %}">Forgot password?</a>
+            <div class="login-social">
+                {% providers_media_js %}
+                {% if SOCIALACCOUNT_PROVIDERS %}
+                    {% for provider in SOCIALACCOUNT_PROVIDERS %}
+                        <a href="{% provider_login_url provider %}" class="social-btn">
+                            <i class="fab fa-{{ provider }}"></i> Sign in with {{ provider|title }}
+                        </a>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div class="create-account-text">
+                Don't have an account? <a href="{% url 'users:role' %}">Create one</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+        <h2 class="char-animation">
+           Join the Zenara Community
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Become part of our mission to transform healthcare through innovative technology and compassionate service.</p>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            14-day free trial
+        </li>
+    </ul>
+{% endblock %}

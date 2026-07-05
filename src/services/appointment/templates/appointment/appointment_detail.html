@@ -1,0 +1,425 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load core_tags %}
+
+{% block subtitle %}
+    Appointment with Dr. {{ object.doctor.user.get_full_name }}
+{% endblock %}
+
+{% block content %}
+    <div class="appointment-detail-container">
+        <!-- Header with navigation -->
+        <div class="row mb-4">
+            <div class="col-sm-12">
+                <a href="{% url 'appointment:appointment_list' %}" class="btn btn-light btn-sm">
+                    <i class="fa fa-arrow-left me-2"></i>Back to Appointments
+                </a>
+            </div>
+        </div>
+
+        <!-- Main appointment card -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card appointment-card">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="card-title mb-0">Appointment Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Doctor profile section -->
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="flex-shrink-0">
+                                <img class="rounded-circle doctor-image"
+                                     src="{{ object.doctor.user.profile_image|image_or_placeholder }}"
+                                     alt="Dr. {{ object.doctor.user.get_full_name }}">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h4 class="mb-0">Dr. {{ object.doctor.user.get_full_name }}</h4>
+                                <p class="text-muted mb-0">@{{ object.doctor.user.username }}</p>
+                                <div class="mt-2">
+                                <span class="badge bg-light text-dark">
+                                    <i class="mdi mdi-hospital-building me-1"></i>
+                                    {{ object.get_appointment_type_display }}
+                                </span>
+                                    <span class="badge status-badge bg-{{ object.status }} ms-2">
+                                    {{ object.get_status_display }}
+                                </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Appointment information grid -->
+                        <div class="row appointment-info-grid">
+                            <div class="col-md-6 mb-3">
+                                <div class="info-item">
+                                    <div class="info-icon text-primary">
+                                        <i class="mdi mdi-account"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <h6>Patient</h6>
+                                        <p>{{ object.patient.get_full_name }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-item">
+                                    <div class="info-icon text-primary">
+                                        <i class="mdi mdi-calendar"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <h6>Date</h6>
+                                        <p>{{ object.appointment_date|date:"F j, Y" }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-item">
+                                    <div class="info-icon text-primary">
+                                        <i class="mdi mdi-clock-outline"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <h6>Time</h6>
+                                        <p>{{ object.start_time }} - {{ object.end_time }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="info-item">
+                                    <div class="info-icon text-primary">
+                                        <i class="mdi mdi-comment-text-outline"></i>
+                                    </div>
+                                    <div class="info-content">
+                                        <h6>Purpose</h6>
+                                        <p>{{ object.description }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional details -->
+                        <div class="additional-details mt-4 pt-3 border-top">
+                            <h6 class="mb-3">Additional Information</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Created:</strong> {{ object.created_at|date:"F j, Y, g:i a" }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Last Updated:</strong> {{ object.updated_at|date:"F j, Y, g:i a" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with actions and status -->
+            <div class="col-lg-4">
+                <!-- Status card -->
+                <div class="card status-card mb-4">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0">Appointment Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="status-indicator">
+                            <div class="status-badge-lg bg-{{ object.status }} mb-3">
+                                {{ object.get_status_display }}
+                            </div>
+                            <br>
+                            <p class="text-muted small">Current appointment status</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick info card -->
+                <div class="card quick-info-card">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0">Quick Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Duration</span>
+                                <span class="text-muted">
+                                {% with start_time=object.start_time end_time=object.end_time %}
+                                    {{ start_time }} - {{ end_time }}
+                                    ({{ start_time|time:'H:i' }} to {{ end_time|time:'H:i' }})
+                                {% endwith %}
+                            </span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Type</span>
+                                <span class="text-muted">{{ object.get_appointment_type_display }}</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span>Active</span>
+                                <span class="badge bg-{{ object.is_active|yesno:'success,danger' }}">
+                                {{ object.is_active|yesno:"Yes,No" }}
+                            </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction Information -->
+        {% if object.transactions.exists %}
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h5 class="card-title mb-0">Payment Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for transaction in object.transactions.all %}
+                                        <tr>
+                                            <td>{{ transaction.transaction_id }}</td>
+                                            <td>${{ transaction.amount }}</td>
+                                            <td>{{ transaction.get_payment_method_display }}</td>
+                                            <td>
+                                        <span class="badge bg-{{ transaction.status }}">
+                                            {{ transaction.get_status_display }}
+                                        </span>
+                                            </td>
+                                            <td>{{ transaction.payment_date|date:"M j, Y" }}</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal"
+                                                        data-bs-target="#transactionModal{{ transaction.id }}">
+                                                    Details
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Consent Forms -->
+        {% if object.consent_forms.exists %}
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">Consent Forms</h5>
+                            <button class="btn btn-sm btn-outline-primary">View All</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                {% for consent in object.consent_forms.all %}
+                                    <div class="col-md-6 col-lg-4 mb-3">
+                                        <div class="consent-card card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">{{ consent.get_consent_type_display }}</h6>
+                                                <div class="d-flex align-items-center mb-2">
+                                        <span class="badge bg-{{ consent.is_consented|yesno:'success,danger' }} me-2">
+                                            {{ consent.is_consented|yesno:"Consented,Not Consented" }}
+                                        </span>
+                                                    {% if consent.expiry_date %}
+                                                        <span class="badge bg-{{ consent.expiry_date }}">
+                                            {{ consent.expiry_date|date:"M j, Y" }}
+                                        </span>
+                                                    {% endif %}
+                                                </div>
+                                                <p class="card-text text-muted small">{{ consent.details|truncatewords:15 }}</p>
+                                            </div>
+                                            <div class="card-footer bg-white">
+                                                <small class="text-muted">
+                                                    Signed: {% if consent.consent_date %}
+                                                    {{ consent.consent_date|date:"M j, Y" }}{% else %}Not
+                                                    signed{% endif %}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Transaction Modals -->
+    {% if object.transactions.exists %}
+        {% for transaction in object.transactions.all %}
+            <div class="modal fade" id="transactionModal{{ transaction.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Transaction Details</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <p><strong>Transaction ID:</strong></p>
+                                    <p><strong>Amount:</strong></p>
+                                    <p><strong>Payment Method:</strong></p>
+                                    <p><strong>Status:</strong></p>
+                                    <p><strong>Date:</strong></p>
+                                    {% if transaction.notes %}
+                                        <p><strong>Notes:</strong></p>
+                                    {% endif %}
+                                </div>
+                                <div class="col-sm-6">
+                                    <p>{{ transaction.transaction_id }}</p>
+                                    <p>${{ transaction.amount }}</p>
+                                    <p>{{ transaction.get_payment_method_display }}</p>
+                                    <p>
+                            <span class="badge bg-{{ transaction.status }}">
+                                {{ transaction.get_status_display }}
+                            </span>
+                                    </p>
+                                    <p>{{ transaction.payment_date|date:"F j, Y, g:i a" }}</p>
+                                    {% if transaction.notes %}
+                                        <p style="overflow: auto">{{ transaction.notes }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <style>
+        .appointment-detail-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .doctor-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .appointment-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .status-card, .quick-info-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            padding-top: 3px;
+        }
+
+        .info-content h6 {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-content p {
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .status-badge-lg {
+            display: inline-block;
+            padding: 0.5em 1em;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .bg-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .bg-accepted {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .bg-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .bg-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .consent-card {
+            transition: transform 0.2s;
+        }
+
+        .consent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .doctor-image {
+                width: 80px;
+                height: 80px;
+            }
+
+            .info-item {
+                margin-bottom: 1rem;
+            }
+
+            .action-buttons .btn {
+                min-width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+
+{% endblock %}

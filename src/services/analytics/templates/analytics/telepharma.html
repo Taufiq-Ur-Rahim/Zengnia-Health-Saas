@@ -1,0 +1,555 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Telepharmacy Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Telepharmacy Management System
+{% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+    <style>
+        .icon-card-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .icon-card {
+            margin-bottom: 10px;
+        }
+
+        .card-body.p-0 .list-group-item {
+            padding: 0.5rem 1rem;
+        }
+
+        .card-header.py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .card-body.p-2 {
+            padding: 0.5rem;
+        }
+    </style>
+
+    {% include 'analytics/include/navbar.html' %}
+
+    <div class="shadow-sm mb-3">
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>
+                    Welcome {{ request.user.get_full_name|default:"Pharmacist" }} 👋
+                    to your Telepharmacy Dashboard.
+                </h2>
+                <p>
+                    Manage your pharmacy operations, prescriptions, and inventory with our comprehensive
+                    telepharmacy platform.
+                </p>
+            </div>
+            <div class="date-badge">
+                <i class="ri-calendar-line"></i> <span id="current-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-4">
+        <div class="row g-4 justify-content-center">
+            <!-- Card 1: Total Prescriptions -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #198754;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-success bg-opacity-10 rounded-custom">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-success" viewBox="0 0 24 24">
+                                    <path d="M7 3h7l4 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                                    <path d="M14 3v5h5"></path>
+                                    <path d="M9 11h6"></path>
+                                    <path d="M9 14h6"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">{{ total_prescription_requests }}</h5>
+                                <small class="text-muted">Total Prescriptions</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="{% url 'telepharmacy:prescriptionrequest_list' %}"
+                               class="text-success fw-semibold small">View All →</a>
+                            <div>
+                                <span class="badge bg-success">{{ pending_prescriptions }} pending</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Active Pharmacists -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #8199e1;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-primary bg-opacity-10 rounded-custom">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-primary" viewBox="0 0 24 24">
+                                    <circle cx="9" cy="8" r="2.4"></circle>
+                                    <path d="M6 20v-1a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v1"></path>
+                                    <rect x="15.5" y="5.5" width="4" height="4" rx="0.8"></rect>
+                                    <path d="M17.5 7.5v2M16.5 8.5h2"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">{{ active_pharmacists }}</h5>
+                                <small class="text-muted">Active Pharmacists</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="{% url 'telepharmacy:pharmacist_list' %}" class="text-primary fw-semibold small">View
+                                All →</a>
+                            <div>
+                                <span class="badge bg-primary">+{{ new_pharmacists }}</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Low Stock Items -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #b3606f;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-danger bg-opacity-10 rounded-custom">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-danger" viewBox="0 0 24 24">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">{{ low_stock_items }}</h5>
+                                <small class="text-muted">Low Stock Items</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="{% url 'telepharmacy:druginventory_list' %}" class="text-danger fw-semibold small">View
+                                All →</a>
+                            <div>
+                                <span class="badge bg-danger">Attention</span>
+                                <small class="text-muted ms-1">Needs Restock</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Pharmacy Revenue -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #ffa33b;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-warning bg-opacity-10 rounded-custom">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-warning" viewBox="0 0 24 24">
+                                    <path d="M12 2c1 1 4 1 4 3v1H8V5c0-2 3-2 4-3z"></path>
+                                    <path d="M7 8h10l-1 10a3 3 0 0 1-3 2H11a3 3 0 0 1-3-2L7 8z"></path>
+                                    <path d="M11 13.5c.4.3 1 .5 1 .5s.7.1 1-.2c.3-.3.3-.9-.1-1.3-.4-.4-1.2-.6-1.9-.4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">${{ total_revenue }}</h5>
+                                <small class="text-muted">Pharmacy Revenue</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="#" class="text-warning fw-semibold small">View Reports →</a>
+                            <div>
+                                <span class="badge bg-warning">{{ active_orders }} active</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper shadow">
+        <div class="icon-dashboard">
+            <!-- Pharmacist Management -->
+            {% if perms.telepharmacy.view_pharmacist %}
+                <div class="icon-card-container">
+                    <a href="{% url 'telepharmacy:pharmacist_list' %}" class="icon-card orange-card">
+                        <div class="icon-wrapper"><i class="ri-user-3-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Pharmacists</div>
+                </div>
+            {% endif %}
+
+            <!-- Drug Categories -->
+            {% if perms.telepharmacy.view_drugcategory %}
+                <div class="icon-card-container">
+                    <a href="{% url 'telepharmacy:drugcategory_list' %}" class="icon-card blue-card">
+                        <div class="icon-wrapper"><i class="ri-folder-3-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Drug Categories</div>
+                </div>
+            {% endif %}
+
+            <!-- Drug Inventory -->
+            {% if perms.telepharmacy.view_druginventory %}
+                <div class="icon-card-container">
+                    <a href="{% url 'telepharmacy:druginventory_list' %}" class="icon-card navy-card">
+                        <div class="icon-wrapper"><i class="ri-price-tag-3-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Drug Inventory</div>
+                </div>
+            {% endif %}
+
+            <!-- Prescription Requests -->
+            <div class="icon-card-container">
+                <a href="{% url 'telepharmacy:prescriptionrequest_list' %}" class="icon-card green-card">
+                    <div class="icon-wrapper"><i class="ri-clipboard-line"></i></div>
+                </a>
+                <div class="icon-card-title">Prescription Requests</div>
+            </div>
+
+            <!-- Prescription Orders -->
+            {% if perms.telepharmacy.view_prescriptionorder %}
+                <div class="icon-card-container">
+                    <a href="{% url 'telepharmacy:prescriptionorder_list' %}" class="icon-card pink-card">
+                        <div class="icon-wrapper"><i class="ri-file-list-3-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Prescription Orders</div>
+                </div>
+            {% endif %}
+
+            <!-- Prescription Shipments -->
+            {% if perms.telepharmacy.view_prescriptionshipment %}
+                <div class="icon-card-container">
+                    <a href="{% url 'telepharmacy:prescriptionshipment_list' %}" class="icon-card purple-card">
+                        <div class="icon-wrapper"><i class="ri-truck-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Prescription Shipments</div>
+                </div>
+            {% endif %}
+
+            <!-- Billing Transactions -->
+            {% if perms.telepharmacy.view_billingtransaction %}
+                <div class="icon-card-container">
+                    <a href="{% url 'telepharmacy:billingtransaction_list' %}" class="icon-card orange-card">
+                        <div class="icon-wrapper"><i class="ri-money-dollar-circle-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Billing Transactions</div>
+                </div>
+            {% endif %}
+
+            <!-- Pharmacist Consultation -->
+            {% if perms.consultations.view_pharmacistconsultation %}
+                <div class="icon-card-container">
+                    <a href="{% url 'consultations:pharmacistconsultation_list' %}" class="icon-card blue-card">
+                        <div class="icon-wrapper"><i class="ri-user-voice-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Consultations</div>
+                </div>
+            {% endif %}
+
+            <!-- Consultation Notes -->
+            {% if perms.consultations.view_pharmacistconsultationnote %}
+                <div class="icon-card-container">
+                    <a href="" class="icon-card green-card">
+                        <div class="icon-wrapper"><i class="ri-sticky-note-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Consultation Notes</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row mt-4">
+        <!-- Combined Trends Chart -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white py-2">
+                    <h6 class="mb-0">Order, Request & Consultation Trends (Last 7 Days)</h6>
+                </div>
+                <div class="card-body p-2">
+                    <canvas id="combinedTrendsChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient Demographics Chart -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white py-2">
+                    <h6 class="mb-0">Patient Age Distribution</h6>
+                </div>
+                <div class="card-body p-2">
+                    <canvas id="patientDemographicsChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tables Section -->
+    <div class="row mt-4">
+        <!-- Low Stock Products Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Low Stock Products</h6>
+                    <a href="{% url 'telepharmacy:druginventory_list' %}">View
+                        All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover  mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Drug</th>
+                                <th>Stock</th>
+                                <th>Reorder Level</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for product in low_stock_products %}
+                                <tr>
+                                    <td>{{ product.drug_name }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if product.current_stock == 0 %}danger{% else %}warning{% endif %}">
+                                            {{ product.current_stock }}
+                                        </span>
+                                    </td>
+                                    <td>{{ product.reorder_level }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No low stock products</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Prescription Requests Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Prescription Requests</h6>
+                    <a href="{% url 'telepharmacy:prescriptionrequest_list' %}">View
+                        All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover  mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for request in latest_prescription_requests %}
+                                <tr>
+                                    <td>
+                                        {% if request.encounter and request.encounter.patient %}
+                                            {{ request.encounter.patient.get_full_name|default:request.encounter.patient.username }}
+                                        {% else %}
+                                            N/A
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{% if request.status == 'pending' %}warning{% elif request.status == 'processing' %}info{% elif request.status == 'fulfilled' %}success{% else %}secondary{% endif %}">
+                                            {{ request.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ request.created_at|date:"M d" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No prescription requests</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Orders Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Orders</h6>
+                    <a href="{% url 'telepharmacy:prescriptionorder_list' %}">View
+                        All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover  mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Order #</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for order in latest_orders %}
+                                <tr>
+                                    <td>{{ order.order_number }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if order.status == 'received' %}secondary{% elif order.status == 'processing' %}info{% elif order.status == 'dispensed' %}success{% elif order.status == 'cancelled' %}danger{% else %}warning{% endif %}">
+                                            {{ order.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ order.created_at|date:"M d" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No orders</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ---- Combined Trends Chart ----
+        const ctxCombined = document.getElementById('combinedTrendsChart').getContext('2d');
+        new Chart(ctxCombined, {
+            type: 'line',
+            data: {
+                labels: [
+                    {% for item in order_trends %}
+                        '{{ item.date }}'{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                ],
+                datasets: [
+                    {
+                        label: 'Orders',
+                        data: [
+                            {% for item in order_trends %}
+                                {{ item.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        borderColor: '#198754',
+                        fill: false,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Requests',
+                        data: [
+                            {% for item in prescription_request_trends %}
+                                {{ item.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        borderColor: '#0d6efd',
+                        fill: false,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Consultations',
+                        data: [
+                            {% for item in consultation_trends %}
+                                {{ item.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        borderColor: '#ffc107',
+                        fill: false,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {legend: {position: 'bottom'}},
+                scales: {y: {beginAtZero: true}}
+            }
+        });
+
+    </script>
+    <script>
+        // Patient Demographics Chart
+        // Patient Demographics Chart (Pie)
+        const patientDemographicsCtx = document.getElementById('patientDemographicsChart').getContext('2d');
+        const patientDemographicsChart = new Chart(patientDemographicsCtx, {
+            type: 'pie',   // changed from 'bar' to 'pie'
+            data: {
+                labels: ['0-18', '19-35', '36-50', '51+'],
+                datasets: [{
+                    label: 'Patients',
+                    data: [
+                        {{ patient_age_groups.age_0_18|default:1 }},
+                        {{ patient_age_groups.age_19_35|default:1 }},
+                        {{ patient_age_groups.age_36_50|default:1 }},
+                        {{ patient_age_groups.age_51_plus|default:1 }}
+                    ],
+
+                    backgroundColor: [
+                        'rgb(25,135,84)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(255, 99, 132, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(25,135,84)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // allows you to control height via CSS
+                plugins: {
+                    legend: {
+                        position: 'bottom', // better for pie charts
+                        labels: {
+                            boxWidth: 15,
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+        // Appointment Trends Chart
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateElement = document.getElementById("current-date");
+            const today = new Date();
+
+            const options = {year: 'numeric', month: 'long', day: 'numeric'};
+            dateElement.textContent = today.toLocaleDateString(undefined, options);
+        });
+    </script>
+{% endblock %}

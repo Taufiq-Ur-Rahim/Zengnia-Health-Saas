@@ -1,0 +1,11 @@
+{% extends 'include/object_list.html' %}
+{% load core_tags %}
+{% block conditionals %}
+    {% if field_name == 'order' %}
+        <a href="{% url 'telepharmacy:prescriptionorder_detail' obj.order.id %}">
+            {{ obj.order }}
+        </a>
+    {% else %}
+        {{ obj|get_field_value:field_name }}
+    {% endif %}
+{% endblock %}

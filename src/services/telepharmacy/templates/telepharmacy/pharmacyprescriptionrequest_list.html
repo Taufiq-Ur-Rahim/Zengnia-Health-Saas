@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    {{ model_verbose_name }}  List
+{% endblock %}
+
+{% block content_head_title %}
+    {{ model_verbose_name }} List
+{% endblock %}
+
+
+{% block content %}
+
+
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="col-sm mt-3">
+                                <h5 class="card-title mb-3">{{ model_verbose_name }} History</h5>
+                            </div>
+                        </div>
+                        <form method="get" id="search-form">
+                            <div class="input-group mb-3">
+                                {% for field in filter_form %}
+                                    {{ field|add_class:"form-control" }}
+                                {% endfor %}
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <!-- Clear Button -->
+                                <button type="button" id="clear-btn" class="btn btn-danger">
+                                    <i class="fa fa-brush"></i> Clear
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card-body">
+                        {% block card-content %}
+                            <div class="table-responsive">
+                                <table id="appointmentsGrid"
+                                       class="table m-0 align-middle dataTable border no-footer"
+                                       style="width:100%">
+                                    <thead>
+                                    {% if object_list %}
+                                        <th>#</th>
+                                        {% for field_name in object_list.0.get_display_fields %}
+                                            <th>{{ field_name|format_field_name }}</th>
+                                        {% endfor %}
+                                        <th>Action</th>
+                                    {% endif %}
+                                    </thead>
+                                    <tbody>
+                                    {% for obj in object_list %}
+                                        <tr>
+                                            <td>
+                                                {{ forloop.counter }}
+                                            </td>
+                                            {% for field_name in obj.get_display_fields %}
+                                                <td>
+                                                    {% if field_name == 'is_active' %}
+                                                        {% if obj.is_active %}
+                                                            <span class="badge bg-info-subtle text-info">Active</span>
+                                                        {% else %}
+                                                            <span class="badge bg-danger-subtle text-danger">Inactive</span>
+                                                        {% endif %}
+                                                    {% elif field_name == 'status' %}
+                                                        {{ obj.status|get_badge|safe }}
+                                                    {% else %}
+                                                        {% block conditionals %}
+                                                            {{ obj|get_field_value:field_name }}
+                                                        {% endblock %}
+                                                    {% endif %}
+                                                </td>
+
+                                            {% endfor %}
+                                            <td>
+                                                {% if obj.status == 'pending' %}
+                                                    <a href="{% url 'telepharmacy:prescriptionrequest_process' obj.pk %}"
+                                                       class="btn btn-sm btn-warning">Process</a>
+                                                {% endif %}
+                                                 <a href="{% url 'telepharmacy:pharmacyprescriptionrequest_detail' obj.pk %}"
+                                                           class="btn btn-outline-secondary edit-item-btn btn-sm">
+                                                            <i class="ri-eye-fill align-bottom text-secondary"></i>
+                                                        </a>
+
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="13" class="text-center">
+                                                <div id="noresult">
+                                                    <div class="text-center py-4">
+                                                        <!-- Center container using Flexbox -->
+                                                        <div class="d-flex justify-content-center align-items-center mb-3">
+                                                            <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"
+                                                                    type="module"></script>
+                                                            <dotlottie-player
+                                                                    src="https://lottie.host/6a9149db-9fcb-4334-9f67-be9bc3f393de/6GkRxcuXZm.lottie"
+                                                                    background="transparent" speed="1"
+                                                                    style="width: 300px; height: 300px"
+                                                                    loop autoplay>
+                                                            </dotlottie-player>
+                                                        </div>
+                                                        <h5 class="mt-2">Sorry! No Result Found</h5>
+                                                        <p class="text-muted mb-0">We've searched the database
+                                                            completely
+                                                            but did not find any result for you.</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% endblock card-content %}
+                    </div>
+                    <div class="row align-items-center px-4 pb-4">
+                        <div class="col-sm-12 col-md-6">
+                            <div class="dataTables_info" id="model-datatables_info" role="status" aria-live="polite">
+                                Showing {{ object_list.start_index }} to {{ object_list.end_index }}
+                                of {{ object_list.paginator.count }} entries
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-2 mt-md-0">
+                            <div class="dataTables_paginate paging_simple_numbers" id="model-datatables_paginate">
+                                <ul class="pagination mb-0">
+
+
+                                    {% if object_list.has_previous %}
+                                        <li>
+                                    <span>
+                                        <a class="page-link"
+                                           href="{% relative_url object_list.previous_page_number 'page' request.GET.urlencode %}">
+                                            Previous
+                                        </a>
+                                    </span>
+                                        </li>
+                                    {% endif %}
+                                    <li class="page-link disabled">
+                                        <span>Page {{ object_list.number }} of {{ object_list.paginator.num_pages }}.</span>
+                                    </li>
+                                    {% if object_list.has_next %}
+                                        <li>
+                                        <span>
+                                            <a class="page-link"
+                                               href="{% relative_url object_list.next_page_number 'page' request.GET.urlencode %}">
+                                                Next
+                                            </a>
+                                        </span>
+                                        </li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+{% endblock %}
+
+{% block js %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+{% endblock %}
+
+{% block js-code %}
+
+    <script>
+        // JavaScript to handle the clearing of the form
+        document.getElementById("clear-btn").addEventListener("click", function () {
+            var form = document.getElementById("search-form");
+
+            // Loop through the form elements and reset their values
+            Array.from(form.elements).forEach(function (element) {
+                if (element.tagName === "INPUT" || element.tagName === "SELECT") {
+                    element.value = "";
+                }
+            });
+
+            // Optionally, submit the form to reset the search parameters
+            form.submit();
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $('#id_ward_type').attr('placeholder', 'Enter Item  Name');
+        });
+    </script>
+
+{% endblock %}
+

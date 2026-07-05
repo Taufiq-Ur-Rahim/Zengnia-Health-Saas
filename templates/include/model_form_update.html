@@ -1,0 +1,146 @@
+{% load crispy_forms_tags %}
+<div class="modal fade" id="{{ instance_model_name }}ModelFormUpdate{{ instance_id }}" tabindex="-1"
+     aria-labelledby="{{ instance_model_name }}ModelFormUpdateLabel{{ instance_id }}" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header p-3">
+                <h4 class="card-title mb-0">Update {{ instance_model_name|capfirst }} Record</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{{ action_url }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="_method" value="PUT">
+                    <!-- Trick Django to treat this as a PUT request -->
+                    {% crispy form %}
+                    <div class="col-lg-12">
+                        <div class="hstack gap-2 justify-content-end">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                            <button type="button" id="submit-button" class="btn btn-primary">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        const $modal = $('#{{ instance_model_name }}ModelFormUpdate{{ instance_id }}'); // Use unique instance ID for modal
+
+        $modal.find('#submit-button').on('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const $form = $modal.find('form');
+            const url = $form.attr('action');
+            const formData = new FormData($form[0]);
+
+            // Clear previous errors
+            clearFieldErrors($form);
+            clearGeneralError();
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: formData,
+                dataType: 'json',
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                success: function (response) {
+                    if (response.status === "error") {
+                        console.log(response);
+                        console.log(response.error_list);
+
+                        if (response.error_list && Object.keys(response.error_list).length > 0) {
+                            showFieldErrors($form, response.error_list);
+                        } else {
+                            showGeneralError('Form validation failed.');
+                        }
+                    } else {
+                        // SUCCESS: Close the modal
+                        const bsModal = bootstrap.Modal.getInstance($modal[0]);
+                        bsModal.hide();
+
+                        // Toastify Notification
+                        toast_message(response.message || "Form updated successfully!", "success");
+
+                        // Reload after 2 seconds
+                        setTimeout(function () {
+                            location.reload();
+                        }, 1000);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('AJAX Error:', error);
+                    const resp = xhr.responseJSON;
+                    if (resp && resp.error_list) {
+                        showFieldErrors($form, resp.error_list);
+                    } else {
+                        showGeneralError('Unexpected server error.');
+                    }
+                }
+            });
+        });
+
+        function clearFieldErrors($form) {
+            $form.find('.is-invalid').removeClass('is-invalid');
+            $form.find('.invalid-feedback').remove();
+        }
+
+        function clearGeneralError() {
+            $modal.find('.modal-errors').remove();
+        }
+
+        function showFieldErrors($form, errorList) {
+            let generalErrors = [];
+
+            $.each(errorList, function (fieldName, messages) {
+                if (fieldName === "__all__") {
+                    // Collect non-field (general) errors
+                    messages.forEach(function (msgObj) {
+                        generalErrors.push(msgObj.message);
+                    });
+                } else {
+                    const fieldId = `id_${fieldName}`;
+                    const $field = $form.find(`#${fieldId}`);
+
+                    if ($field.length > 0) {
+                        $field.addClass('is-invalid');
+
+                        const $feedback = $('<div>', {class: 'invalid-feedback'});
+
+                        // Display the error message(s)
+                        messages.forEach(function (msgObj) {
+                            $feedback.append($('<div>').text(msgObj.message));
+                        });
+
+                        // Only add feedback if not already present
+                        if ($field.next('.invalid-feedback').length === 0) {
+                            $field.after($feedback);
+                        }
+                    }
+                }
+            });
+
+            // Show general errors at the top if they exist
+            if (generalErrors.length > 0) {
+                showGeneralError(generalErrors.join('<br>'));
+            }
+        }
+
+        function showGeneralError(message) {
+            let $errors = $modal.find('.modal-errors');
+            if (!$errors.length) {
+                $modal.find('.modal-body').prepend('<div class="modal-errors alert alert-danger"></div>');
+                $errors = $modal.find('.modal-errors');
+            }
+            $errors.html(`<div>${message}</div>`).show();
+        }
+    });
+</script>

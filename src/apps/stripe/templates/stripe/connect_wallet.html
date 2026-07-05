@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Connect Wallet
+{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #4051B5;
+        --primary-light: #E8EBF7;
+        --success: #2E7D32;
+        --success-light: #EDF7ED;
+        --warning: #ED6C02;
+        --warning-light: #FFF4E5;
+        --danger: #D32F2F;
+        --danger-light: #FDEDED;
+        --dark: #263238;
+        --light: #F5F7FA;
+        --gray: #607D8B;
+        --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --card-radius: 12px;
+    }
+
+    .status-container {
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .status-card {
+        border-radius: var(--card-radius);
+        box-shadow: var(--card-shadow);
+        border: none;
+        overflow: hidden;
+        background: white;
+    }
+
+    .status-card-body {
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .status-icon {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 3.5rem;
+    }
+
+    .status-success .status-icon {
+        background-color: var(--success-light);
+        color: var(--success);
+    }
+
+    .status-pending .status-icon {
+        background-color: var(--warning-light);
+        color: var(--warning);
+    }
+
+    .status-error .status-icon {
+        background-color: var(--danger-light);
+        color: var(--danger);
+    }
+
+    .status-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .status-message {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--gray);
+        margin-bottom: 1.5rem;
+    }
+
+    .status-action {
+        margin-top: 2rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(to right, #4361ee, #3a56d4);
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .features-list {
+        text-align: left;
+        max-width: 500px;
+        margin: 2rem auto;
+        background: var(--light);
+        padding: 1.5rem;
+        border-radius: var(--card-radius);
+    }
+
+    .features-list h6 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+
+    .feature-item i {
+        color: var(--success);
+        margin-right: 0.75rem;
+        font-size: 1.1rem;
+    }
+
+    @media (max-width: 576px) {
+        .status-container {
+            padding: 1rem;
+        }
+
+        .status-card-body {
+            padding: 1.5rem;
+        }
+
+        .status-icon {
+            width: 100px;
+            height: 100px;
+            font-size: 2.5rem;
+        }
+    }
+</style>
+
+<div class="status-container">
+    <div class="status-card">
+        <div class="status-card-body">
+            {% if not request.user.is_stripe_connected %}
+            <!-- Not Connected State -->
+            <div class="status-error">
+                <div class="status-icon">
+                    <i class="ri ri-alert-line"></i>
+                </div>
+                <h3 class="status-title">Wallet Not Connected</h3>
+                <p class="status-message">
+                    Your Zengnia wallet has not been linked to a Stripe Connect account yet.<br>
+                    This connection is required for processing payments, top-ups, and withdrawals.
+                </p>
+
+                <div class="features-list">
+                    <h6>Stripe Connect enables you to:</h6>
+                    <div class="feature-item">
+                        <i class="ti ti-check"></i>
+                        <span>Receive payments from customers</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ti ti-check"></i>
+                        <span>Add funds to your wallet</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="ti ti-check"></i>
+                        <span>Withdraw earnings to your bank account</span>
+                    </div>
+                </div>
+
+                <div class="status-action">
+                    <a href="{% url 'stripe:connect-wallet-create' %}" class="btn btn-primary">
+                        <i class="ti ti-link me-2"></i> Connect Your Wallet
+                    </a>
+                </div>
+            </div>
+
+            {% else %}
+                {% if request.user.is_stripe_account_active %}
+                <!-- Active State -->
+                <div class="status-success">
+                    <div class="status-icon">
+                        <i class="ti ti-check"></i>
+                    </div>
+                    <h3 class="status-title">Wallet Connected & Active</h3>
+                    <p class="status-message">
+                        Your Zengnia wallet is successfully connected to Stripe and fully active.
+                        You can now process payments, receive funds, and make withdrawals.
+                    </p>
+
+                    <div class="status-action">
+                        <a href="{% url 'stripe:connect-wallet-visit' %}" class="btn btn-primary">
+                            <i class="ti ti-external-link me-2"></i> Visit Stripe Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- Inactive State -->
+                <div class="status-pending">
+                    <div class="status-icon">
+                        <i class="ti ti-clock"></i>
+                    </div>
+                    <h3 class="status-title">Additional Verification Required</h3>
+                    <p class="status-message">
+                        Your Stripe Connect account has been created but requires additional verification
+                        to become fully active. Please complete the verification process on Stripe.
+                    </p>
+
+                    <div class="status-action">
+                        <a href="{% url 'stripe:connect-wallet-visit' %}" class="btn btn-primary">
+                            <i class="ti ti-external-link me-2"></i> Complete Verification
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

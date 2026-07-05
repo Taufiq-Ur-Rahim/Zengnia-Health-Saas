@@ -1,0 +1,573 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Telemedicine Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Telemedicine System
+{% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+    <style>
+        .icon-card-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .icon-card {
+            margin-bottom: 10px;
+        }
+    </style>
+    {% include 'analytics/include/navbar.html' %}
+    <div class="shadow-sm mb-3">
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>
+                    Welcome {{ request.user.get_full_name|default:"Doctor" }} 👋
+                    to your Telemedicine dashboard.
+                </h2>
+                <p>
+                    Here’s a quick overview of your Tele-Medicine dashboard, showing today’s stats and trends.
+                </p>
+            </div>
+
+            <div class="date-badge">
+                <i class="ri-calendar-line"></i> <span id="current-date"></span>
+            </div>
+
+        </div>
+    </div>
+    <div class="my-4">
+        <div class="row g-4 justify-content-center">
+
+            <!-- Card 1 -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #198754;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-success bg-opacity-10 rounded-custom">
+                                <!-- Invoice Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-success" viewBox="0 0 24 24">
+                                    <path d="M7 3h7l4 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                                    <path d="M14 3v5h5"></path>
+                                    <path d="M9 11h6"></path>
+                                    <path d="M9 14h6"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">890</h5>
+                                <small class="text-muted">Total Invoices</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="#" class="text-success fw-semibold small">View All →</a>
+                            <div>
+                                <span class="badge bg-success">-40%</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #8199e1;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-primary bg-opacity-10 rounded-custom">
+                                <!-- Pharmacist Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-primary" viewBox="0 0 24 24">
+                                    <circle cx="9" cy="8" r="2.4"></circle>
+                                    <path d="M6 20v-1a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v1"></path>
+                                    <rect x="15.5" y="5.5" width="4" height="4" rx="0.8"></rect>
+                                    <path d="M17.5 7.5v2M16.5 8.5h2"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">20</h5>
+                                <small class="text-muted">Active Pharmacists</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="#" class="text-primary fw-semibold small">View All →</a>
+                            <div>
+                                <span class="badge bg-primary">-40%</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #b3606f;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-danger bg-opacity-10 rounded-custom">
+                                <!-- Doctor Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-danger" viewBox="0 0 24 24">
+                                    <circle cx="9" cy="6" r="2.2"></circle>
+                                    <path d="M20 9v3a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3V9"></path>
+                                    <path d="M9 14v4a2 2 0 0 0 4 0v-1"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">50</h5>
+                                <small class="text-muted">Available Doctors</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="#" class="text-danger fw-semibold small">View All →</a>
+                            <div>
+                                <span class="badge bg-danger">-40%</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #ffa33b;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-warning bg-opacity-10 rounded-custom">
+                                <!-- Revenue Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor"
+                                     class="text-warning" viewBox="0 0 24 24">
+                                    <path d="M12 2c1 1 4 1 4 3v1H8V5c0-2 3-2 4-3z"></path>
+                                    <path d="M7 8h10l-1 10a3 3 0 0 1-3 2H11a3 3 0 0 1-3-2L7 8z"></path>
+                                    <path d="M11 13.5c.4.3 1 .5 1 .5s.7.1 1-.2c.3-.3.3-.9-.1-1.3-.4-.4-1.2-.6-1.9-.4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">$89,000</h5>
+                                <small class="text-muted">Total Revenue</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="#" class="text-warning fw-semibold small">View All →</a>
+                            <div>
+                                <span class="badge bg-warning">-40%</span>
+                                <small class="text-muted ms-1">This Month</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="dashboard-wrapper shadow">
+        <div class="icon-dashboard">
+            {% if perms.appointment.view_appointment %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'appointment:appointment_list' %}" class="icon-card orange-card">
+                        <div class="icon-wrapper"><i class="ri-calendar-check-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Appointments</div>
+                </div>
+            {% endif %}
+
+            {% if perms.doctor.view_doctor %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'doctor:doctor_list' %}" class="icon-card blue-card">
+                        <div class="icon-wrapper"><i class="ri-stethoscope-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Doctors</div>
+                </div>
+            {% endif %}
+
+            {% if perms.ehr.view_encounter %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'ehr:encounter_list' %}" class="icon-card navy-card">
+                        <div class="icon-wrapper"><i class="ri-hand-heart-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Encounters</div>
+                </div>
+            {% endif %}
+
+            {% if perms.ehr.view_vitalsign %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'ehr:vitalsign_list' %}" class="icon-card green-card">
+                        <div class="icon-wrapper"><i class="ri-heart-pulse-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Vital Signs</div>
+                </div>
+            {% endif %}
+
+            {% if perms.ehr.view_diagnosis %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'ehr:diagnosis_list' %}" class="icon-card pink-card">
+                        <div class="icon-wrapper"><i class="ri-microscope-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Diagnosis</div>
+                </div>
+            {% endif %}
+
+            {% if perms.ehr.view_diagnosistest %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'ehr:diagnosistest_list' %}" class="icon-card purple-card">
+                        <div class="icon-wrapper"><i class="ri-microscope-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Diagnosis Tests</div>
+                </div>
+            {% endif %}
+
+            {% if perms.ehr.view_prescription %}
+                <div class="icon-card-container">
+
+                    <a href="{% url 'ehr:prescription_list' %}" class="icon-card dark-card">
+                        <div class="icon-wrapper"><i class="ri-capsule-line"></i></div>
+                    </a>
+                    <div class="icon-card-title">Prescriptions</div>
+                </div>
+            {% endif %}
+            <div class="icon-card-container">
+
+                <a href="{% url 'telepharmacy:prescriptionrequest_list' %}" class="icon-card orange-card">
+                    <div class="icon-wrapper"><i class="ri-clipboard-line"></i></div>
+                </a>
+                <div class="icon-card-title">Prescription Requests</div>
+            </div>
+            <div class="icon-card-container">
+
+                <a href="{% url 'ehr:progressnote_list' %}" class="icon-card blue-card">
+                    <div class="icon-wrapper"><i class="ri-file-text-line"></i></div>
+                </a>
+                <div class="icon-card-title">Progress Notes</div>
+            </div>
+            <div class="icon-card-container">
+
+                <a href="{% url 'ehr:careplan_list' %}" class="icon-card green-card">
+                    <div class="icon-wrapper"><i class="ri-clipboard-line"></i></div>
+                </a>
+                <div class="icon-card-title">Care Plans</div>
+            </div>
+            <div class="icon-card-container">
+
+                <a href="{% url 'consultations:appointmentconsultation_list' %}" class="icon-card purple-card">
+                    <div class="icon-wrapper"><i class="ri-user-voice-line"></i></div>
+                </a>
+                <div class="icon-card-title">Consultations</div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row mt-4">
+
+        <!-- Appointment Trends Chart -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Appointment & Prescription Request Trends (Last 7 Days)</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="combinedTrendsChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+        <!-- Patient Demographics Chart -->
+        <div class="col-md-5 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Patient Age Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="patientDemographicsChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Latest Encounters -->
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Latest Encounters</h5>
+                    <a href="{% url 'ehr:encounter_list' %}">View all</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover  mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for encounter in latest_encounters %}
+                                <tr>
+                                    <td><a href="{% url 'users:patient_detail' encounter.patient.id %}">
+                                        <img src="{{ encounter.patient.profile_image|image_or_placeholder }}"
+                                             class="img-shadow img-2x rounded-5 me-1"
+                                             alt="Patient Profile"></a>
+                                        {{ encounter.patient.get_full_name }}</td>
+                                    <td>
+                                        <img src="{{ encounter.doctor.user.profile_image|image_or_placeholder }}"
+                                             class="img-shadow img-2x rounded-5 me-1"
+                                             alt="Doctor Profile">
+                                        Dr.{{ encounter.doctor.user.get_full_name }}
+
+                                    </td>
+                                    <td><span class="badge bg-info">{{ encounter.encounter_type }}</span></td>
+                                    <td>{{ encounter.encounter_date|date:"M d, Y" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No recent encounters</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Appointments -->
+        <div class="col-md-6 col-lg-4  mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Latest Appointments</h5>
+                    <a href="{% url 'appointment:appointment_list' %}">View
+                        all</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover  mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for appointment in latest_appointments %}
+                                <tr>
+                                    <td><a href="{% url 'users:patient_detail' appointment.patient.id %}">
+                                        <img src="{{ appointment.patient.profile_image|image_or_placeholder }}"
+                                             class="img-shadow img-2x rounded-5 me-1"
+                                             alt="Patient Profile"></a>
+                                        {{ appointment.patient.get_full_name }}</td>
+                                    <td>
+                                        <img src="{{ appointment.doctor.user.profile_image|image_or_placeholder }}"
+                                             class="img-shadow img-2x rounded-5 me-1"
+                                             alt="Doctor Profile">
+                                        Dr.{{ appointment.doctor.user.get_full_name }}
+
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{% if appointment.status == 'accepted' %}success{% elif appointment.status == 'pending' %}warning{% else %}danger{% endif %}">
+                                            {{ appointment.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ appointment.appointment_date|date:"M d, Y" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No recent appointments</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Prescription Requests -->
+        <div class="col-md-6 col-lg-4  mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center p-3">
+                    <h5 class="mb-0 ">Latest Prescription Requests</h5>
+                    <a href="{% url 'telepharmacy:prescriptionrequest_list' %}">View all</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover  mb-4">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Medication</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for prescription in latest_prescription_requests %}
+                                <tr>
+                                    <td><a href="{% url 'users:patient_detail' prescription.encounter.patient.id %}">
+                                        <img src="{{ prescription.patient.profile_image|image_or_placeholder }}"
+                                             class="img-shadow img-2x rounded-5 me-1"
+                                             alt="Patient Profile"></a>
+                                        {{ prescription.patient.get_full_name }}</td>
+                                    <td>{{ prescription.medication_name }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if prescription.status == 'approved' %}success{% elif prescription.status == 'pending' %}warning{% else %}danger{% endif %}">
+                                            {{ prescription.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>{{ prescription.created_at|date:"M d, Y" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No recent prescription requests</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Patient Demographics Chart
+        // Patient Demographics Chart (Pie)
+        const patientDemographicsCtx = document.getElementById('patientDemographicsChart').getContext('2d');
+        const patientDemographicsChart = new Chart(patientDemographicsCtx, {
+            type: 'pie',   // changed from 'bar' to 'pie'
+            data: {
+                labels: ['0-18', '19-35', '36-50', '51+'],
+                datasets: [{
+                    label: 'Patients',
+                    data: [
+                        {{ patient_age_groups.age_0_18|default:1 }},
+                        {{ patient_age_groups.age_19_35|default:1 }},
+                        {{ patient_age_groups.age_36_50|default:1 }},
+                        {{ patient_age_groups.age_51_plus|default:1 }}
+                    ],
+
+                    backgroundColor: [
+                        'rgb(25,135,84)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(255, 99, 132, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(25,135,84)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false, // allows you to control height via CSS
+                plugins: {
+                    legend: {
+                        position: 'bottom', // better for pie charts
+                        labels: {
+                            boxWidth: 15,
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+        // Appointment Trends Chart
+
+    </script>
+    <script>
+        // Combined Appointment & Prescription Request Trends Chart
+        const combinedTrendsCtx = document.getElementById('combinedTrendsChart').getContext('2d');
+        const combinedTrendsChart = new Chart(combinedTrendsCtx, {
+            type: 'line',
+            data: {
+                labels: [
+                    {% for trend in appointment_trends %}
+                        '{{ trend.date }}'{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                ],
+                datasets: [
+                    {
+                        label: 'Appointments',
+                        data: [
+                            {% for trend in appointment_trends %}
+                                {{ trend.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgb(67,97,238)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    },
+
+                    {
+                        label: 'Prescription Requests',
+                        data: [
+                            {% for trend in prescription_request_trends %}
+                                {{ trend.count|default:0 }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        ],
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgb(247,37,133)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateElement = document.getElementById("current-date");
+            const today = new Date();
+
+            const options = {year: 'numeric', month: 'long', day: 'numeric'};
+            dateElement.textContent = today.toLocaleDateString(undefined, options);
+        });
+    </script>
+
+{% endblock %}

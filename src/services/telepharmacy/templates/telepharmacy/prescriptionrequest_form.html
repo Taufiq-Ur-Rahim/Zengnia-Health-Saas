@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3>Create New Prescription Request</h3>
+    </div>
+    <div class="card-body">
+        <form method="post" id="prescriptionRequestForm">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Request Details</h5>
+                    <div class="form-group">
+                        {{ form.encounter.label_tag }}
+                        {{ form.encounter }}
+                        {{ form.encounter.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.pharmacy.label_tag }}
+                        {{ form.pharmacy }}
+                        {{ form.pharmacy.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.priority.label_tag }}
+                        {{ form.priority }}
+                        {{ form.priority.errors }}
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <h5>Prescription Items</h5>
+            <div id="item-forms">
+                {{ item_formset.management_form }}
+
+                {% for form in item_formset %}
+                <div class="item-form row mb-3 border p-3">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.prescription.label_tag }}
+                            {{ form.prescription }}
+                            {{ form.prescription.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            {{ form.priority.label_tag }}
+                            {{ form.priority }}
+                            {{ form.priority.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-danger remove-item mt-4" style="display: {% if forloop.first %}none{% else %}block{% endif %};">
+                            Remove
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="button" id="add-item" class="btn btn-secondary mb-3">
+                <i class="fas fa-plus"></i> Add Another Prescription
+            </button>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Create Request</button>
+                <a href="{% url 'prescriptionrequest-list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Add new item form
+    $('#add-item').click(function() {
+        const formCount = $('#id_items-TOTAL_FORMS').val();
+        const newForm = $('.item-form:first').clone();
+
+        // Update form indices
+        newForm.find(':input').each(function() {
+            const name = $(this).attr('name').replace('-0-', '-' + formCount + '-');
+            const id = 'id_' + name;
+            $(this).attr({'name': name, 'id': id}).val('').removeAttr('checked');
+        });
+
+        newForm.find('.remove-item').show();
+        newForm.find('label').each(function() {
+            const newFor = $(this).attr('for').replace('-0-', '-' + formCount + '-');
+            $(this).attr('for', newFor);
+        });
+
+        $('#item-forms').append(newForm);
+        $('#id_items-TOTAL_FORMS').val(parseInt(formCount) + 1);
+    });
+
+    // Remove item form
+    $(document).on('click', '.remove-item', function() {
+        if ($('.item-form').length > 1) {
+            $(this).closest('.item-form').remove();
+            $('#id_items-TOTAL_FORMS').val($('.item-form').length);
+
+            // Reindex remaining forms
+            $('.item-form').each(function(index) {
+                $(this).find(':input').each(function() {
+                    const name = $(this).attr('name').replace(/-\d+-/, '-' + index + '-');
+                    const id = 'id_' + name;
+                    $(this).attr({'name': name, 'id': id});
+                });
+                $(this).find('label').each(function() {
+                    const newFor = $(this).attr('for').replace(/-\d+-/, '-' + index + '-');
+                    $(this).attr('for', newFor);
+                });
+            });
+        }
+    });
+
+    // Filter prescriptions based on encounter
+    $('#id_encounter').change(function() {
+        const encounterId = $(this).val();
+        if (encounterId) {
+            // This would need to be implemented with AJAX to fetch prescriptions for the encounter
+            console.log('Selected encounter:', encounterId);
+            // You would make an AJAX call here to populate the prescription dropdowns
+        }
+    });
+});
+</script>
+{% endblock %}

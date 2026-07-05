@@ -1,0 +1,17 @@
+{% extends 'include/object_list.html' %}
+{% block sub_heading_content %}
+<small class="mt-2">
+    Your withdrawals are seamlessly automated when you transfer funds to your connected wallet.The processing time for
+    withdrawals depends on your bank or card account and your country.<br> It may be completed instantly or within 1-3 days.
+    If your bank or card supports instant processing, your withdrawal will be completed within minutes.
+    Easily manage and track your withdrawals, balances, and payment methods .</small>
+{% endblock sub_heading_content %}
+
+{% block buttons %}
+<a href="{% url 'stripe:transfer_list' %}" type="button"
+   class="btn btn-primary w-100 fs-13 btn-md">
+    <i class="fa fa-list"></i> &nbsp;Transfer List
+</a>
+{% endblock buttons %}
+
+

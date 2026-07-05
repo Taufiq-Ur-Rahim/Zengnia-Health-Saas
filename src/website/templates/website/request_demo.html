@@ -1,0 +1,234 @@
+{% extends 'website/base.html' %}
+{% load crispy_forms_filters %}
+{% load static %}
+{% block content %}
+    <style>
+        .contact-wrapper-2 .contact-content .contact-form-items .form-clt select {
+            border-radius: 10px;
+            border: 1px solid rgba(155, 160, 163, 0.2);
+            color: var(--gt-text);
+            padding: 15px 20px;
+            width: 100%;
+            outline: none;
+            background-color: transparent;
+            font-size: 16px;
+            appearance: none; /* remove default arrow */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='%23124aff' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 18px;
+        }
+
+        .contact-wrapper-2 .contact-content .contact-form-items .form-clt select:focus {
+            border-color: var(--gt-theme);
+        }
+
+    </style>
+    <div class="gt-breadcrumb-wrapper bg-cover"
+         style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+        <div class="container">
+            <div class="gt-page-heading">
+                <div class="gt-breadcrumb-sub-title">
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s">
+                        Request a <span>Demo</span>
+                    </h1>
+                </div>
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s">
+                    <li>Home</li>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        Request a Demo
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Highlights Section -->
+    <section class="contact-info-section fix section-padding">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".3s">
+                    <div class="contact-info-items text-center active">
+                        <div class="icon">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <div class="content">
+                            <h3>Telemedicine</h3>
+                            <p>Connect with patients anytime, anywhere with secure video consultations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".5s">
+                    <div class="contact-info-items text-center">
+                        <div class="icon">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                        <div class="content">
+                            <h3>Telepharma</h3>
+                            <p>Streamlined e-prescribing and digital pharmacy management tools.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".7s">
+                    <div class="contact-info-items text-center">
+                        <div class="icon">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="content">
+                            <h3>Medical Billing</h3>
+                            <p>Automated billing & claims submission with compliance built-in.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Demo Form -->
+    <section class="contact-section-33 fix section-padding pt-0">
+        <div class="container">
+            <div class="contact-wrapper-2">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+
+                        <div class="contact-content">
+                            <h2 class="inner-font fw-700 text-header-color">Experience Zenara in Action</h2>
+                            <p>
+                                See how our platform for telemedicine, telepharma, and medical billing
+                                can streamline your healthcare operations. Request your personalized demo today!
+                            </p>
+                            <form action="contact.php" id="contact-form" method="POST" class="contact-form-items">
+                                <div class="row g-4">
+                                    <div class="col-lg-6 wow fadeInUp" data-wow-delay=".3s"
+                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                        <div class="form-clt">
+                                            <span>Your name*</span>
+                                            <input type="text" name="name" id="name" placeholder="Your Name">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 wow fadeInUp" data-wow-delay=".5s"
+                                         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                        <div class="form-clt">
+                                            <span>Your Email*</span>
+                                            <input type="text" name="email" id="email" placeholder="Your Email">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 wow fadeInUp" data-wow-delay=".3s"
+                                         style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                        <div class="form-clt">
+                                            <span>Your company*</span>
+                                            <input type="text" name="company" id="company" placeholder="Your Company">
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 wow fadeInUp" data-wow-delay=".5s"
+                                         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                        <div class="form-clt">
+                                            <span>product*</span>
+                                            <select
+                                                    id="id_product">
+                                                <option value="" selected="">---------</option>
+                                                <option value="telemedicine">Telemedicine</option>
+                                                <option value="telepharma">Telepharma</option>
+                                                <option value="billing">Medical Billing</option>
+                                                <option value="all">All Modules</option>
+
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12 wow fadeInUp" data-wow-delay=".7s"
+                                         style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+                                        <div class="form-clt">
+                                            <span>Write Message*</span>
+                                            <textarea name="message" id="message"
+                                                      placeholder="Write Message"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-7 wow fadeInUp" data-wow-delay=".9s"
+                                         style="visibility: visible; animation-delay: 0.9s; animation-name: fadeInUp;">
+                                        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn gt-theme-btn style-3 bg-theme">get A
+                                            demo</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="map-items text-center">
+                            <p class="text-muted mb-4">
+                                Our platform is designed to simplify and scale your healthcare operations.
+                                Here’s what you get when you request a demo:
+                            </p>
+
+                            <div class="row g-3 justify-content-center">
+                                <div class="col-md-6">
+                                    <div class="p-3  rounded shadow-sm h-100">
+                                        <i class="ri-stethoscope-line fs-2 text-primary d-block mb-2"></i>
+                                        <h3 class=" mb-1 text-dark">Telemedicine</h3>
+                                        <p class="small text-muted">Connect with patients anytime, anywhere with secure
+                                            video consultations.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3  rounded shadow-sm h-100">
+                                        <i class="ri-capsule-line fs-2 text-success d-block mb-2"></i>
+                                        <h3 class=" mb-1 text-dark">Telepharma</h3>
+                                        <p class="small text-muted">Streamline prescriptions and medication delivery
+                                            through digital tools.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3  rounded shadow-sm h-100">
+                                        <i class="ri-money-dollar-circle-line fs-2 text-warning d-block mb-2"></i>
+                                        <h3 class=" mb-1 text-dark">Billing</h3>
+                                        <p class="small text-muted">Automate billing and insurance claims with ease and
+                                            accuracy.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-3  rounded shadow-sm h-100">
+                                        <i class="ri-star-smile-line fs-2 text-danger d-block mb-2"></i>
+                                        <h3 class=" mb-1 text-dark">All-in-One</h3>
+                                        <p class="small text-muted">Combine all modules into one seamless healthcare
+                                            management platform.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <img src="{% static 'website/img/banner1.svg' %}"
+                                 alt="Demo Preview"
+                                 class="img-fluid rounded shadow mt-4">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+
+
+{% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+        <h2 class="char-animation">
+            Join the Zenara Community
+
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Become part of our mission to
+        transform healthcare through innovative technology and compassionate service.</p>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            14-day free trial
+        </li>
+    </ul>
+{% endblock %}

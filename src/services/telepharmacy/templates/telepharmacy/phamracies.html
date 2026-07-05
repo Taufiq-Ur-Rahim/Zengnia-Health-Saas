@@ -1,0 +1,513 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Organization List
+{% endblock %}
+
+{% block content_head_title %}
+    Organization List
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --secondary: #6c757d;
+            --success: #00d97e;
+            --danger: #e63757;
+            --warning: #f6c343;
+            --info: #39afd1;
+            --light: #edf2f9;
+            --dark: #12263f;
+        }
+
+        .pharmacy-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .pharmacy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+            font-size: 1.25rem;
+        }
+
+        .card-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .pharmacy-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .pharmacy-info i {
+            width: 20px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .type-badge {
+            background: linear-gradient(to right, #e1f0ff, #cfe6ff);
+            color: #0a58ca;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 12px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .status-active {
+            background: linear-gradient(to right, #28a745, #20c997);
+            color: white;
+        }
+
+        .status-inactive {
+            background: linear-gradient(to right, #dc3545, #e63757);
+            color: white;
+        }
+
+        .card-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #edf2f9;
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .btn-details {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-details:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(44, 123, 229, 0.3);
+        }
+
+        .btn-select {
+            background: linear-gradient(to right, var(--primary), #1a68d1);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(44, 123, 229, 0.3);
+        }
+
+        .btn-select:hover {
+            background: linear-gradient(to right, #1a68d1, var(--primary));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(44, 123, 229, 0.4);
+        }
+
+        .license-badge {
+            background: linear-gradient(to right, #fff2d8, #ffe9c5);
+            color: #fd7e14;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .opening-hours {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .opening-hours h6 {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .hours-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .hours-list .today {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .pharmacy-thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid #edf2f9;
+        }
+
+        .filter-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .page-link {
+            border-radius: 10px;
+            margin: 0 5px;
+            border: none;
+            color: var(--dark);
+        }
+
+        .page-item.active .page-link {
+            background: linear-gradient(to right, var(--primary), #1a68d1);
+            border: none;
+        }
+
+        .results-count {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="col-sm mt-3">
+                                <h5 class="card-title mb-3">Select Organization</h5>
+                            </div>
+                        </div>
+                        <form method="get" id="search-form">
+                            <div class="input-group mb-3">
+
+                                <input type="text" name="name" placeholder="Enter Organization Name"
+                                       class="form-control" id="id_name">
+
+                                <input type="text" name="city" placeholder="Enter City Name" class="form-control"
+                                       id="id_city">
+
+                                <input type="text" name="state" placeholder="Enter State" class="form-control"
+                                       id="id_state">
+
+                                <input type="text" name="country" placeholder="Enter Country Name" class="form-control"
+                                       id="id_country">
+
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fa fa-search"></i> Search
+                                </button>
+                                <!-- Clear Button -->
+                                <button type="button" id="clear-btn" class="btn btn-danger">
+                                    <i class="fa fa-brush"></i> Clear
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row mt-4">
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="pharmacy-card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <span class="status-badge status-active">
+                                        <i class="fas fa-check-circle me-1"></i> Active
+                                    </span>
+                                    <img src="https://via.placeholder.com/80" class="pharmacy-thumbnail"
+                                         alt="Pharmacy Logo">
+                                </div>
+
+                                <h4 class="card-title">City Center Pharmacy</h4>
+                                <h6 class="card-subtitle">"Your Health, Our Priority"</h6>
+
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>123 Main Street, Downtown</span>
+                                </div>
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-phone"></i>
+                                    <span>(555) 123-4567</span>
+                                </div>
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Open until 9:00 PM</span>
+                                </div>
+
+                                <!-- Badges for key information -->
+                                <div class="badge-container">
+                                    <span class="type-badge">Independent</span>
+                                    <span class="license-badge">LIC: PH-12345</span>
+                                </div>
+
+                                <!-- Opening Hours -->
+                                <div class="opening-hours">
+                                    <h6>Opening Hours</h6>
+                                    <ul class="hours-list">
+                                        <li><span>Mon - Fri</span> <span>8:00 AM - 9:00 PM</span></li>
+                                        <li><span>Saturday</span> <span>9:00 AM - 6:00 PM</span></li>
+                                        <li class="today"><span>Sunday</span> <span>10:00 AM - 4:00 PM</span></li>
+                                    </ul>
+                                </div>
+
+                                <!-- Action buttons -->
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-details">
+                                        <i class="fas fa-info-circle me-1"></i> Details
+                                    </a>
+                                    <a href="#" class="btn btn-select">
+                                        <i class="fas fa-store me-1"></i> Select
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pharmacy Card 2 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="pharmacy-card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <span class="status-badge status-active">
+                                        <i class="fas fa-check-circle me-1"></i> Active
+                                    </span>
+                                    <img src="https://via.placeholder.com/80" class="pharmacy-thumbnail"
+                                         alt="Pharmacy Logo">
+                                </div>
+
+                                <h4 class="card-title">MedChain Pharmacy</h4>
+                                <h6 class="card-subtitle">"Quality Care, Always"</h6>
+
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>456 Oak Avenue, Westside</span>
+                                </div>
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-phone"></i>
+                                    <span>(555) 987-6543</span>
+                                </div>
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Open until 8:00 PM</span>
+                                </div>
+
+                                <!-- Badges for key information -->
+                                <div class="badge-container">
+                                    <span class="type-badge">Chain</span>
+                                    <span class="license-badge">LIC: PH-67890</span>
+                                </div>
+
+                                <!-- Opening Hours -->
+                                <div class="opening-hours">
+                                    <h6>Opening Hours</h6>
+                                    <ul class="hours-list">
+                                        <li><span>Mon - Fri</span> <span>8:00 AM - 8:00 PM</span></li>
+                                        <li><span>Saturday</span> <span>9:00 AM - 5:00 PM</span></li>
+                                        <li><span>Sunday</span> <span>Closed</span></li>
+                                    </ul>
+                                </div>
+
+                                <!-- Action buttons -->
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-details">
+                                        <i class="fas fa-info-circle me-1"></i> Details
+                                    </a>
+                                    <a href="#" class="btn btn-select">
+                                        <i class="fas fa-store me-1"></i> Select
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pharmacy Card 3 -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="pharmacy-card shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <span class="status-badge status-inactive">
+                                        <i class="fas fa-times-circle me-1"></i> Inactive
+                                    </span>
+                                    <img src="https://via.placeholder.com/80" class="pharmacy-thumbnail"
+                                         alt="Pharmacy Logo">
+                                </div>
+
+                                <h4 class="card-title">University Hospital Pharmacy</h4>
+                                <h6 class="card-subtitle">"Serving the Community"</h6>
+
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>789 Campus Drive, University Area</span>
+                                </div>
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-phone"></i>
+                                    <span>(555) 456-7890</span>
+                                </div>
+                                <div class="pharmacy-info">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Open 24/7</span>
+                                </div>
+
+                                <!-- Badges for key information -->
+                                <div class="badge-container">
+                                    <span class="type-badge">Hospital</span>
+                                    <span class="license-badge">LIC: PH-24680</span>
+                                </div>
+
+                                <!-- Opening Hours -->
+                                <div class="opening-hours">
+                                    <h6>Opening Hours</h6>
+                                    <ul class="hours-list">
+                                        <li class="today"><span>Mon - Sun</span> <span>Open 24 hours</span></li>
+                                    </ul>
+                                </div>
+
+                                <!-- Action buttons -->
+                                <div class="action-buttons">
+                                    <a href="#" class="btn btn-details">
+                                        <i class="fas fa-info-circle me-1"></i> Details
+                                    </a>
+                                    <a href="#" class="btn btn-select" disabled>
+                                        <i class="fas fa-lock me-1"></i> Inactive
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional pharmacy cards would go here -->
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Pharmacy pagination" class="pagination-container">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Filter form functionality
+        document.getElementById('pharmacy-filter-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            // In a real application, this would submit the form and filter results
+            alert('Filters applied! (This would filter results in a real application)');
+        });
+
+        // Set today's day in opening hours
+        document.addEventListener('DOMContentLoaded', function () {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const today = new Date().getDay();
+
+            // Remove any existing today class
+            document.querySelectorAll('.hours-list li').forEach(li => {
+                li.classList.remove('today');
+            });
+
+            // Add today class to the current day
+            document.querySelectorAll('.hours-list li').forEach(li => {
+                if (li.textContent.includes(days[today])) {
+                    li.classList.add('today');
+                }
+            });
+        });
+    </script>
+{% endblock %}

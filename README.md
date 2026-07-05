@@ -1,0 +1,1 @@
+python manage.py makemigrations core users organization doctor appointment ehr telepharmacy consultations finance billing digital_signature stripe whisper 

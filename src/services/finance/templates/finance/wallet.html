@@ -1,0 +1,329 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Wallet Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Wallet Dashboard
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        :root {
+            --primary: #4051B5;
+            --primary-light: #E8EBF7;
+            --success: #2E7D32;
+            --success-light: #EDF7ED;
+            --warning: #ED6C02;
+            --warning-light: #FFF4E5;
+            --danger: #D32F2F;
+            --danger-light: #FDEDED;
+            --dark: #263238;
+            --light: #F5F7FA;
+            --gray: #607D8B;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --card-radius: 8px;
+            --transition: all 0.2s ease;
+        }
+
+        .wallet-container {
+            padding: 1.5rem;
+            background-color: var(--light);
+            min-height: calc(100vh - 100px);
+        }
+
+        .page-header {
+            padding: 1rem 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .card-metric {
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            border: none;
+            transition: var(--transition);
+            height: 100%;
+            overflow: hidden;
+            background: white;
+            border-top: 4px solid transparent;
+        }
+
+        .card-metric:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .balance-card {
+            border-top-color: var(--success);
+        }
+
+        .pending-card {
+            border-top-color: var(--warning);
+        }
+
+        .charges-card {
+            border-top-color: var(--danger);
+        }
+
+        .details-card {
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            border: none;
+            background: white;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .balance-card .card-icon {
+            background-color: var(--success-light);
+            color: var(--success);
+        }
+
+        .pending-card .card-icon {
+            background-color: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .charges-card .card-icon {
+            background-color: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .metric-description {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .details-header {
+            background-color: white;
+            color: var(--dark);
+            border-radius: var(--card-radius) var(--card-radius) 0 0 !important;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            font-weight: 600;
+        }
+
+        .detail-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: var(--success-light);
+            color: var(--success);
+        }
+
+        .status-inactive {
+            background-color: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        @media (max-width: 768px) {
+            .metric-value {
+                font-size: 1.3rem;
+            }
+
+            .card-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 1.3rem;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+
+    <div class="wallet-container">
+        <!-- Header Section -->
+        <div class="page-header">
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+                <div class="flex-grow-1">
+                    <h4 class="fw-bold mb-1">Wallet Dashboard</h4>
+                    <p class="text-muted mb-0">Monitor your balances, transactions, and account status</p>
+                </div>
+                <a href="{% url 'finance:withdrawal_list' %}" class="btn btn-primary mt-2 mt-sm-0">
+                    <i class="ti ti-download me-1"></i> Withdrawal
+                </a>
+            </div>
+        </div>
+
+        <!-- Key Metrics Row -->
+        <div class="row g-3 mb-4">
+            <!-- Available Balance -->
+            <div class="col-xl-4 col-md-6">
+                <div class="card-metric balance-card p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="metric-label">AVAILABLE BALANCE</p>
+                            <h3 class="metric-value">${{ available_balance|floatformat:2 }}</h3>
+                            <p class="metric-description mb-0">Funds ready for withdrawal</p>
+                        </div>
+                        <div class="card-icon">
+                            <i class="ri ri-wallet-2-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Balance -->
+            <div class="col-xl-4 col-md-6">
+                <div class="card-metric pending-card p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="metric-label">PENDING BALANCE</p>
+                            <h3 class="metric-value">${{ pending_balance|floatformat:2 }}</h3>
+                            <p class="metric-description mb-0">From delivered orders</p>
+                        </div>
+                        <div class="card-icon">
+                            <i class="ri ri-clockwise-2-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outstanding Charges -->
+            <div class="col-xl-4 col-md-6">
+                <div class="card-metric charges-card p-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="metric-label">OUTSTANDING CHARGES</p>
+                            <h3 class="metric-value">${{ outstanding_charges|floatformat:2 }}</h3>
+                            <p class="metric-description mb-0">Pending fees to be settled</p>
+                        </div>
+                        <div class="card-icon">
+                            <i class="ri ri-alert-line"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Details Card -->
+        <div class="card details-card mb-4">
+            <div class="card-header details-header border-0">
+                <h5 class="card-title mb-0">Account Details</h5>
+            </div>
+            <div class="card-body p-0">
+                {% with wallet=request.user.get_user_wallet %}
+                    {% if wallet %}
+                        <div class="detail-item">
+                            <span class="detail-label">Total Earnings</span>
+                            <span class="detail-value">${{ wallet.total_earnings|floatformat:2 }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total Deposits</span>
+                            <span class="detail-value">${{ wallet.total_deposits|floatformat:2 }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total Withdrawals</span>
+                            <span class="detail-value">${{ wallet.total_withdrawals|floatformat:2 }}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Connect Pending Balance</span>
+                            <span class="detail-value">
+                                ${{ wallet.connect_pending_balance|floatformat:2 }}
+                                {% if wallet.connect_pending_balance_currency %}
+                                    ({{ wallet.connect_pending_balance_currency }})
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Stripe Connect Status</span>
+                            <span class="detail-value">
+                                {% if wallet.is_stripe_account_active %}
+                                    <span class="status-badge status-active">Active</span>
+                                {% else %}
+                                    <span class="status-badge status-inactive">Inactive</span>
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Connect Available Balance</span>
+                            <span class="detail-value">
+                                ${{ wallet.connect_available_balance|floatformat:2 }}
+                                {% if wallet.connect_available_balance_currency %}
+                                    ({{ wallet.connect_available_balance_currency }})
+                                {% endif %}
+                            </span>
+                        </div>
+                    {% else %}
+                        <div class="detail-item">
+                            <div class="text-center py-4 w-100">
+                                <i class="ri ri-wallet-off fs-1 text-muted mb-2 d-block"></i>
+                                <p class="mb-0 text-muted">No wallet found. Please contact support to set up your wallet.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

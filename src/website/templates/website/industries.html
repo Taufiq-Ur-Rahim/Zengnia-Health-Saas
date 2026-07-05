@@ -1,0 +1,271 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+    <style>
+        .section-padding {
+            padding: 50px 0;
+        }
+    </style>
+    <div class="gt-breadcrumb-wrapper bg-cover"
+         style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+        <div class="container">
+            <div class="gt-page-heading">
+                <div class="gt-breadcrumb-sub-title">
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s"
+                        style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Industries We
+                        <span>Serve</span></h1>
+                </div>
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s"
+                    style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                    <li>
+                        <a href="#">
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        Industries
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <section class="gt-feature-benefit-section section-padding mt-5 pt-0">
+        <div class="container mt-5">
+            <div class="gt-section-title style-3 text-center mt-5">
+                <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">Solutions
+                    Tailored For</h6>
+                <h2 class="char-animation">
+                    Every Corner of Healthcare
+                </h2>
+                <p class="mt-3 wow fadeIn极客时间 Up" data-wow-delay=".3s"
+                   style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                    From large hospitals to independent practices, Zenara adapts to the unique needs of every provider.
+                    Our flexible, cloud-based platform empowers healthcare organizations of all sizes.
+                </p>
+            </div>
+            <div class="gt-feature-benefit-wrapper">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="gt-feature-benefit-items">
+                            <div class="bg-shape">
+                                <img src="{% static 'website/img/new-add/bg-share.png' %}" alt="">
+                            </div>
+                            <ul>
+                                <li class="sticky-fixed-panel2">
+                                    <div class="gt-benefit-content">
+                                        <h3>🏥 Hospitals</h3>
+                                        <p>
+                                            Enterprise-level care requires enterprise-level tools. Zenara supports
+                                            multi-department workflows, lab integrations, and scalable billing solutions
+                                            while maintaining compliance and security across your network.
+                                        </p>
+                                        <span class="gt-number">
+                                                01
+                                            </span>
+                                    </div>
+                                </li>
+                                <li class="sticky-fixed-panel2">
+                                    <div class="gt-benefit-content">
+                                        <h3>🩺 Clinics</h3>
+                                        <p>
+                                            Keep operations running smoothly with integrated scheduling, EMR, and
+                                            billing tools. Zenara helps clinics improve patient flow, reduce no-shows,
+                                            and make charting effortless.
+                                        </p>
+                                        <span class="gt-number">
+                                                02
+                                            </span>
+                                    </div>
+                                </li>
+                                <li class="sticky-fixed-panel2">
+                                    <div class="gt-benefit-content">
+                                        <h3>💊 Pharmacies</h3>
+                                        <p>
+                                            Zenara Telepharmacy gives pharmacists a secure platform to receive
+                                            prescriptions, verify interactions, and manage refills while staying
+                                            connected to providers and patients.
+                                        </p>
+                                        <span class="gt-number">
+                                                03
+                                            </span>
+                                    </div>
+                                </li>
+                                <li class="sticky-fixed-panel2">
+                                    <div class="gt-benefit-content">
+                                        <h3>🧬 Specialty Care</h3>
+                                        <p>
+                                            Every specialty is different. Zenara supports customizable templates for
+                                            pediatrics, cardiology, mental health, and more — so you can deliver care
+                                            that fits your practice.
+                                        </p>
+                                        <span class="gt-number">
+                                                04
+                                            </span>
+                                    </div>
+                                </li>
+                                <li class="sticky-fixed-panel2">
+                                    <div class="gt-benefit-content">
+                                        <h3>👩‍⚕️ Independent Practices</h3>
+                                        <p>
+                                            For solo providers and small practices, Zenara offers affordable,
+                                            easy-to-use solutions without compromising features. Manage appointments,
+                                            chart visits, prescribe medications, and bill patients — all in one system.
+                                        </p>
+                                        <span class="gt-number">
+                                                05
+                                            </span>
+                                    </div>
+                                </li>
+                                <li class="sticky-fixed-panel2">
+                                    <div class="gt-benefit-content">
+                                        <h3>🏢 Health Systems</h3>
+                                        <p>
+                                            Multi-location health systems benefit from Zenara's scalable architecture,
+                                            centralized management, and consistent patient experience across all
+                                            facilities.
+                                        </p>
+                                        <span class="gt-number">
+                                                06
+                                            </span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="gt-feature-box-image sticky-style">
+                            <div class="bg-shape">
+                                <img src="{% static 'website/img/home-3/benefit-bg.png' %}" alt="img">
+                            </div>
+                            <div class="image-1 top_view_2 itop_view_2 item-hover">
+                                <img src="{% static 'website/img/home-3/benefit-img-1.png' %}"
+                                     alt="Healthcare Industry">
+                            </div>
+                            <div class="image-2 wow fadeInUp top_view_2 item-hover"
+                                 style="visibility: visible; animation-name: fadeInUp;">
+                                <img src="{% static 'website/img/home-3/benefit-img-2.png' %}" alt="Medical Technology">
+                            </div>
+                            <div class="image-3 top_view_2 top_view_2 item-hover">
+                                <img src="{% static 'website/img/home-3/benefit-img-3.png' %}" alt="Patient Care">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="about-section-5 fix section-padding">
+        <div class="container">
+            <div class="about-wrapper-5">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="about-image">
+                            <img src="{% static 'website/img/about/01.png' %}" alt="Zenara Healthcare Solutions"
+                                 class="wow img-custom-anim-left" data-wow-duration="1.5s" data-wow-delay="0.3s"
+                                 style="visibility: visible; animation-duration: 1.5s; animation-delay: 0.3s; animation-name: img-anim-left;">
+                            <div class="bg-shape">
+                                <img src="{% static 'website/img/about/bg-shape.png' %}" alt="Background Shape">
+                            </div>
+                            <div class="grap-shape float-bob-x">
+                                <img src="{% static 'website/img/about/grap.png' %}" alt="Graphic Element">
+                            </div>
+                            <div class="box-shape float-bob-y">
+                                <img src="{% static 'website/img/about/box-shape.png' %}" alt="Box Shape">
+                            </div>
+                            <div class="emoji-shape">
+                                <img src="{% static 'website/img/about/emoji.png' %}" alt="Positive Experience">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <div class="gt-section-title style-5">
+                                <div class="sub-title bg-color-2 wow fadeInUp"
+                                     style="visibility: visible; animation-name: fadeInUp;">
+                                    <h6 class="wow fadeInUp tt-capitalize"
+                                        style="visibility: visible; animation-name: fadeInUp;">Why Choose Zenara</h6>
+                                </div>
+                                <h2 class="char-animation">
+                                    One Platform For All Healthcare Needs
+                                </h2>
+                            </div>
+                            <p class="mt-3 mt-md-0 wow fadeInUp" data-wow-delay=".5s"
+                               style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                Zenara delivers comprehensive healthcare solutions that adapt to your specific industry
+                                needs. Whether you're a large hospital system or an independent practice, our platform
+                                scales with your growth and evolves with your requirements.
+                            </p>
+                            <div class="circle-progress-bar-wrapper">
+                                <div class="single-circle-bar wow fadeInUp" data-wow-delay=".3s"
+                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                    <div class="circle-bar" data-percent="95" data-duration="2000">
+                                        <div class="background" style="background-color: rgb(179, 206, 246);"></div>
+                                        <div class="rotate"
+                                             style="background-color: rgb(75, 134, 219); transition: transform 2000ms linear; transform: rotate(342deg);"></div>
+                                        <div class="left"
+                                             style="background-color: rgb(179, 206, 246); animation: 1052.63ms step-start 0s 1 normal none running toggle; opacity: 0;"></div>
+                                        <div class="right"
+                                             style="background-color: rgb(75, 134, 219); animation: 1052.63ms step-end 0s 1 normal none running toggle; opacity: 1;"></div>
+                                        <div class=""><span>95%</span></div>
+                                    </div>
+                                    <div class="content">
+                                        <h6>
+                                            Customer <br> Satisfaction
+                                        </h6>
+                                    </div>
+                                </div>
+                                <div class="single-circle-bar wow fadeInUp" data-wow-delay=".5s"
+                                     style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                    <div class="circle-bar" data-percent="90" data-duration="2000">
+                                        <div class="background" style="background-color: rgb(179, 206, 246);"></div>
+                                        <div class="rotate"
+                                             style="background-color: rgb(75, 134, 219); transition: transform 2000ms linear; transform: rotate(324deg);"></div>
+                                        <div class="left"
+                                             style="background-color: rgb(179, 206, 246); animation: 1111.11ms step-start 0s 1 normal none running toggle; opacity: 0;"></div>
+                                        <div class="right"
+                                             style="background-color: rgb(75, 134, 219); animation: 1111.11ms step-end 0s 1 normal none running toggle; opacity: 1;"></div>
+                                        <div class=""><span>90%</span></div>
+                                    </div>
+                                    <div class="content">
+                                        <h6>
+                                            Implementation <br> Success
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-5 wow fadeInUp" data-wow-delay=".5s"
+                               style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;"> REQUEST
+                                DEMO</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+ {% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">connect with
+            us</h6>
+        <h2 class="char-animation">
+            Your Practice. Your Patients. One Platform.
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> No matter your size or specialty,
+        Zenara delivers the tools you need to deliver exceptional care and manage your operations with ease.</p>
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s"
+         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
+        <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">Contact Us</a>
+    </div>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i> 14-day free trial
+        </li>
+    </ul>
+{% endblock %}

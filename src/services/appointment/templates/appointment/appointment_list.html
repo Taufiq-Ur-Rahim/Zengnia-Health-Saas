@@ -1,0 +1,22 @@
+{% extends 'include/object_list.html' %} {% load core_tags %} {% block conditionals %} {% if field_name == 'doctor' %}
+<img src="{{ obj.doctor.user.profile_image|image_or_placeholder }}" class="img-shadow img-2x rounded-5 me-1" alt="Medical Admin Template"> {{ obj.doctor.user.get_full_name }} {% elif field_name == 'patient' %}
+<img src="{{ obj.user.profile_image|image_or_placeholder }}" class="img-shadow img-2x rounded-5 me-1" alt="Medical Admin Template"> {{ obj.doctor.user.get_full_name }} {% else %} {{ obj|get_field_value:field_name }} {% endif %} {% endblock %} {% block
+action_button %} {% if obj.status == "pending" %}
+<!-- <a href="{% url 'appointment:appointment_accept' obj.id %}" -->
+class="btn btn-outline-primary btn-sm" data-bs-toggle="tooltip" title="Approve">
+<i class="ri-check-fill"></i>
+</a>&nbsp;
+
+<a href="{% url 'appointment:appointment_reject' obj.id %}" class="btn btn-outline-danger btn-sm remove-item-btn" data-bs-toggle="tooltip" title="Remove">
+    <i class="ri-close-circle-line"></i>
+</a>&nbsp; {% endif %}
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>

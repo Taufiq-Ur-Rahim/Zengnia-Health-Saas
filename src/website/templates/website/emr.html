@@ -1,0 +1,398 @@
+{% extends 'website/base.html' %} {% load static %} {% load core_tags %} {% block content %}
+    <style>
+:root {
+  --hospital-blue: #1d4ed8;
+  --card-bg: #a5c4e6;
+  --card-bg-alt: #eef3fa;
+}
+
+.feature-card-dashboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  margin-bottom: 30px;
+  gap: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background 0.3s ease-in-out;
+}
+.feature-card-dashboard:nth-child(even) {
+  background: var(--card-bg-alt);
+}
+
+.feature-card-dashboard.reverse {
+  flex-direction: row-reverse;
+}
+
+.feature-card-image {
+  flex: 1 1 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.feature-card-image img {
+  width: 100%;
+  max-width: 600px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: white;
+  padding: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.feature-card-content {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.feature-card-content h3 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--hospital-blue);
+}
+.feature-card-content p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #1e293b;
+}
+
+@media (max-width: 992px) {
+  .feature-card-dashboard,
+  .feature-card-dashboard.reverse {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  .feature-card-image img {
+    max-width: 100%;
+  }
+}
+
+
+    .gt-app-benefit-wrapper-4 .gt-app-content ul li .icon {
+        background: #124aff;
+    }
+    
+    .feature-box-items-2 .icon {
+        background: linear-gradient(145deg, rgb(255 255 255) 15.71%, #a7bcff 89.9%);
+    }
+    
+    .feature-box-items-2 {
+        background: linear-gradient(134deg, #dadeeb 0.75%, #124aff33 100%);
+    }
+    
+    h2 {
+        color: black
+    }
+    
+    .gt-feature-box-items h3 {
+        color: black
+    }
+    
+    .gt-feature-wrapper-4 {
+        box-shadow: 0px 4px 100px 0px rgb(255 255 255 / 10%);
+    }
+        .gt-app-downloand-wrapper .gt-dashboard-image-items .gt-dashboard-image {
+    margin-right: -46%;
+    margin-left: 160px;
+    box-shadow: 0 4px 100px 0 rgba(18, 74, 255, 0);
+}
+</style>
+<section class="gt-app-downloand-section fix " style="padding:30px;">
+    <span class="dot-circle-1 float-bob-y"></span>
+    <span class="dot-circle-2 float-bob-x"></span>
+    <span class="dot-circle-3 float-bob-x"></span>
+    <span class="dot-circle-4 float-bob-x"></span>
+    <span class="dot-circle-5 float-bob-y"></span>
+    <span class="dot-circle-6 float-bob-y"></span>
+    <span class="dot-circle-7 float-bob-y"></span>
+    <span class="dot-circle-8 float-bob-y"></span>
+    <span class="dot-circle-9 float-bob-x"></span>
+    <div class="container">
+        <div class="gt-app-downloand-wrapper">
+            <div class="row g-4">
+                <div class="col-lg-6 mt-5">
+                    <div class="gt-app-downloand-content mt-5">
+                        <div class="gt-section-title style-2 mb-0">
+                            <h2 class="char-animation">
+                                Streamlined Encounters. Accurate Documentation.
+                            </h2>
+                        </div>
+                        <p class="gt-downloand-text wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                            Zenara EMR is designed for day-to-day patient encounters. From documenting visits to managing treatment notes, our EMR tools make charting fast, accurate, and secure — so providers spend less time on paperwork and more time with patients.
+                        </p>
+                        <div class="gt-counter-box-items">
+                            <div class="gt-counter-items wow fadeInUp" data-wow-delay=".3s" style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                <h2>
+                                    <span class="gt-count">50</span>%
+                                </h2>
+                                <h6>Faster charting time</h6>
+                            </div>
+                            <div class="gt-counter-items wow fadeInUp" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                <h2>
+                                    <span class="gt-count">35</span>%
+                                </h2>
+                                <h6>Reduction in documentation errors</h6>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="gt-theme-btn style-3 wow fadeInUp" data-wow-delay=".7s" style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">Request a Demo</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="gt-dashboard-image-items">
+                        <div class="gt-dashboard-image item_right_1">
+                            <img src="{% static 'website/img/elaptop.png' %}" alt="EMR Dashboard">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-feature-section section-padding fix bg-light" style="margin-top: 2rem !important;">
+    <div class="container">
+        <div class="gt-section-title-area border-bottom-add">
+            <div class="gt-section-title">
+                <!-- Removed WOW animations -->
+                <h6>How It Works</h6>
+                <h2>Efficient Patient Encounters – <span>Simplified Documentation</span></h2>
+                <p class="title-text mt-2 font-weight-500">
+                    Zenara EMR helps providers document visits, track progress, and simplify medical charting in real time with intuitive tools designed for daily care.
+                </p>
+            </div>
+        </div>
+        <div class="row">
+
+            <!-- Box 1 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="gt-feature-box-items">
+                    <div>
+                        <!-- Image replaces number -->
+                        <div class="icon-bg">
+                            <img src="{% static 'website/img/icons/chart.png' %}" alt="Smart Charting" style="width:70px;">
+                        </div>
+                    </div>
+                    <h3>Smart Charting</h3>
+                    <p>Use intelligent templates and shortcuts to document visits quickly and accurately.</p>
+                </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="gt-feature-box-items style-height-1">
+                    <div>
+                        <!-- Image replaces number -->
+                        <div class="icon-bg">
+                            <img src="{% static 'website/img/icons/medical_updates.jpg' %}" alt="Real-Time Updates" style="width:90px;">
+                        </div>
+                    </div>
+                    <h3>Real-Time Updates</h3>
+                    <p>Encounter notes instantly sync with EHR and billing systems automatically.</p>
+                </div>
+            </div>
+
+            <!-- Box 3 -->
+            <div class="col-xl-4 col-lg-6 col-md-6">
+                <div class="gt-feature-box-items style-height-2">
+                    <div>
+                        <!-- Image replaces number -->
+                        <div class="icon-bg">
+                            <img src="{% static 'website/img/icons/engagment.png' %}" alt="Patient Engagement" style="width:90px;">
+                        </div>
+                    </div>
+                    <h3>Patient Engagement</h3>
+                    <p>Visit notes and instructions sync directly with the patient portal for better communication.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="gt-why-choose-boostly-section section-padding fix">
+    <div class="container">
+        <div class="gt-why-choose-boostly-wrapper bg-cover" style="background-image: url('{% static 'website/img/home-4/choose-boostly-bg.jpg' %}');">
+            <div class="gt-section-title-area">
+                <div class="gt-section-title style-4">
+                    <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">
+                        See Zenara EMR in Action</h6>
+                    <h2 class="text-white char-animation">
+                        Watch how Zenara EMR simplifies daily patient encounters
+                    </h2>
+                </div>
+                <ul class="nav" role="tablist">
+                    <li class="nav-item wow fadeInUp" data-wow-delay=".2s" role="presentation" style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInUp;">
+                        <a href="#get" data-bs-toggle="tab" class="nav-link active" aria-selected="true" role="tab">
+                                Watch Demo
+                            </a>
+                    </li>
+                    <li class="nav-item wow fadeInUp" data-wow-delay=".4s" role="presentation" style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInUp;">
+                        <a href="#view" data-bs-toggle="tab" class="nav-link" aria-selected="false" tabindex="-1" role="tab">
+                                View Features
+                            </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="tab-content">
+                <div id="get" class="tab-pane fade show active" role="tabpanel">
+                    <div class="boostly-choose-image appear_left">
+                        <img src="{% static 'website/img/home-4/appointment1.png' %}" alt="EMR Demo">
+                    </div>
+                </div>
+                <div id="view" class="tab-pane fade" role="tabpanel">
+                    <div class="boostly-choose-image appear_left">
+                        <img src="{% static 'website/img/home-4/boostly-choose-image.jpg' %}" alt="EMR Features">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="gt-feature-section-2 fix py-20">
+  <div class="container">
+    <div class="gt-section-title style-2 mb-14 text-center">
+      <h6 class="wow fadeInUp tt-capitalize text-blue-600 text-sm font-semibold tracking-wide">
+        Core Features
+      </h6>
+      <h2 class="char-animation text-4xl font-bold leading-snug text-hospital-blue">
+        Streamlined EMR Tools for Daily Patient Care
+      </h2>
+    </div>
+
+    <!-- Feature Card -->
+    <div class="feature-card-dashboard">
+      <div class="feature-card-image">
+        <img src="{% static 'website/img/home-4/patient_chart.png' %}" alt="Charting Templates">
+      </div>
+      <div class="feature-card-content">
+        <h3>Smart Charting Templates</h3>
+        <p>Specialty-specific templates designed to save time, reduce errors, and keep your documentation consistent across encounters.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-dashboard reverse">
+      <div class="feature-card-image">
+        <img src="{% static 'website/img/home-4/autofill.png' %}" alt="Quick Notes">
+      </div>
+      <div class="feature-card-content">
+        <h3>Quick Note Entry</h3>
+        <p>Accelerate your workflow with auto-fill shortcuts, ready-to-use templates, and intelligent text suggestions during documentation.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-dashboard">
+      <div class="feature-card-image">
+        <img src="{% static 'website/img/home-4/prescription.png' %}" alt="Medication Management">
+      </div>
+      <div class="feature-card-content">
+        <h3>Medication Management</h3>
+        <p>Track prescriptions, allergies, and active medications with real-time alerts to avoid conflicts and improve patient safety.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-dashboard reverse">
+      <div class="feature-card-image">
+        <img src="{% static 'website/img/home-4/diagnoses.png' %}" alt="Real-time Integration">
+      </div>
+      <div class="feature-card-content">
+        <h3>Real-time Integration</h3>
+        <p>Seamlessly sync with EHR systems and billing workflows, keeping your patient data updated across all platforms instantly.</p>
+      </div>
+    </div>
+
+    <div class="feature-card-dashboard">
+      <div class="feature-card-image">
+        <img src="{% static 'website/img/home-4/invoice.png' %}" alt="Discharge Documentation">
+      </div>
+      <div class="feature-card-content">
+        <h3>Discharge Documentation</h3>
+        <p>Generate and sync discharge notes directly to the patient portal with minimal clicks, ensuring smooth post-care communication.</p>
+      </div>
+    </div>
+    <div class="feature-card-dashboard reverse">
+      <div class="feature-card-image">
+        <img src="{% static 'website/img/home-4/encounter.png' %}" alt="Encounter Analytics">
+      </div>
+      <div class="feature-card-content">
+        <h3>Encounter Analytics</h3>
+        <p>Get actionable insights on encounter data with built-in reporting tools that help improve care quality and operational efficiency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+    <section class="section-padding">
+    <div class="container">
+        <div class="gt-software-integration-wrapper">
+            <div class="shape5">
+                <img src="{% static 'website/img/new-add/shape5.png' %}" alt="img">
+            </div>
+            <div class="row g-4 align-items-center">
+                <!-- LEFT SIDE -->
+                <div class="col-xxl-6 col-xl-7 col-lg-7 order-2 order-lg-1">
+                    <div class="gt-software-integration-content">
+                        <div class="gt-section-title style-4 mb-0">
+                            <h5 class="text-dark">Why Choose Zenera</h5>
+                            <h2>The Zenara EMR Advantage</h2>
+                        </div>
+                        <p class="software-text wow fadeInUp" data-wow-delay=".3s">
+                            Zenara EMR makes every encounter faster, smarter, and more accurate — helping providers focus on patients, not paperwork with streamlined documentation tools.
+                        </p>
+                        <div class="gt-list-items wow fadeInUp" data-wow-delay=".5s">
+                            <ul>
+                                <li><i class="fa-solid fa-circle-check"></i> Fast Charting → Save time with templates and smart automation</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Accurate Records → Reduce errors with structured, integrated data</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Real-Time Updates → Notes instantly sync to EHR and Billing</li>
+                            </ul>
+                            <ul>
+                                <li><i class="fa-solid fa-circle-check"></i> Patient-Connected → Visit summaries shared through portal</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Secure & Compliant → HIPAA-ready with full audit trails</li>
+                            </ul>
+                        </div>
+                        <a href="{% url 'website:why-zenara' %}" class="gt-theme-btn style-4 wow fadeInUp" data-wow-delay=".7s">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE (OVERLAPPING IMAGES) -->
+                <div class="col-xxl-6 col-xl-5 col-lg-5 order-1 order-lg-2">
+                    <div class="image-stack-container">
+                        <img src="{% static 'website/img/integration.svg' %}" style="height:500px;" alt="Dashboard" class="image-stack center">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock content %} 
+{% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+        <h2 class="char-animation">
+ Simplify Your Documentation Workflow.
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Zenara EMR makes every encounter faster, smarter, and more accurate — helping providers focus on patients, not paperwork.</p>
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s"
+         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
+        <a href="{% url 'website:contact' %}" class="gt-theme-btn style-3">Contact Us</a>
+    </div>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            14-day free trial
+        </li>
+    </ul>
+{% endblock %}
+

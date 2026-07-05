@@ -1,0 +1,14 @@
+{% extends 'include/object_list.html' %}
+{% block sub_heading_content %}
+<small class="mt-2">
+    Prior to initiating a withdrawal, please transfer your funds to your connected account. Your funds will then be
+    automatically processed to your linked bank or card. You can conveniently view your withdrawal history in the
+    'Withdrawal Records' tab.
+</small>
+{% endblock sub_heading_content %}
+
+{% block buttons %}
+<a href="{% url 'stripe:payout_list' %}" type="button" class="btn btn-primary ms-2 fs-13 btn-md">
+    <i class="fa fa-list"></i>&nbsp;Payout List
+</a>
+{% endblock buttons %}

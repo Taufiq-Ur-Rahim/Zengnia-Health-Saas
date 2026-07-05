@@ -1,0 +1,16 @@
+{% extends 'include/object_list.html' %}
+{% load core_tags %}
+{% block buttons %}
+    <a href="{% url 'doctor:doctor_create' %}" class="btn btn-success">
+    Create Doctor
+    </a>
+{% endblock buttons %}
+{% block conditionals %}
+    {% if field_name == 'user' %}
+        <img src="{{ obj.user.profile_image|image_or_placeholder }}" class="img-shadow img-2x rounded-5 me-1"
+             alt="Medical Admin Template">
+        {{ obj.user.get_full_name }}
+    {% else %}
+        {{ obj|get_field_value:field_name }}
+    {% endif %}
+{% endblock %}

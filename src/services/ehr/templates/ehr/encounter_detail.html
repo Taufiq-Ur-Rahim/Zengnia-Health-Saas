@@ -1,0 +1,641 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    <i class="ri-file-text-line me-1 icon-primary"></i>Encounter #{{ object.id }} Details
+{% endblock %}
+
+{% block content_head_title %}
+    <i class="ri-file-text-line me-2 icon-primary"></i>Encounter #{{ object.id }} Details
+{% endblock %}
+
+{% block css %}
+    <style>
+        /* Icon color classes */
+        .icon-primary {
+            color: #0d6efd;
+        }
+
+        .icon-success {
+            color: #198754;
+        }
+
+        .icon-danger {
+            color: #dc3545;
+        }
+
+        .icon-warning {
+            color: #fd7e14;
+        }
+
+        .icon-info {
+            color: #0dcaf0;
+        }
+
+        .icon-secondary {
+            color: #6c757d;
+        }
+
+        .icon-purple {
+            color: #6f42c1;
+        }
+
+        .icon-pink {
+            color: #d63384;
+        }
+
+        .icon-teal {
+            color: #20c997;
+        }
+
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+
+        .hover-shadow:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15) !important;
+        }
+
+        .img-4x {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row gx-lg-5">
+                            <div class="col-xl-12">
+                                <div class="mt-xl-0 mt-5">
+
+                                    <!-- Header -->
+                                    <div class="d-flex">
+                                        <div class="flex-grow-1">
+                                            <h4><i class="ri-file-text-line me-2 icon-primary"></i>Encounter
+                                                #{{ object.id }}</h4>
+                                            <div class="hstack gap-3 flex-wrap">
+                                                <div class="text-muted">
+                                                    <i class="ri-user-line me-1 icon-primary"></i>Patient:
+                                                    <span class="text-body fw-medium">
+                                                    {{ object.patient.get_full_name|default:object.patient.email }}
+                                                </span>
+                                                </div>
+                                                <div class="vr"></div>
+                                                <div class="text-muted">
+                                                    <i class="ri-user-star-line me-1 icon-info"></i>Doctor:
+                                                    <span class="text-body fw-medium">
+                                                    {% if object.doctor and object.doctor.user %}
+                                                        Dr.
+                                                        {{ object.doctor.user.get_full_name|default:object.doctor.user.email }}
+                                                    {% else %}
+                                                        Not specified
+                                                    {% endif %}
+                                                </span>
+                                                </div>
+                                                <div class="vr"></div>
+                                                <div class="text-muted">
+                                                    <i class="ri-calendar-event-line me-1 icon-success"></i>Date:
+                                                    <span class="text-body fw-medium">
+                                                    {{ object.encounter_date|date:"d M, Y h:i A" }}
+                                                </span>
+                                                </div>
+                                                <div class="vr"></div>
+                                                <div class="text-muted">
+                                                    <i class="ri-list-check me-1 icon-warning"></i>Type:
+                                                    <span class="badge bg-primary-subtle text-primary">
+                                                    {{ object.get_encounter_type_display }}
+                                                </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            {% for action, url in object.get_action_urls %}
+                                                <a href="{{ url }}" class="btn btn-light" data-bs-toggle="tooltip"
+                                                   data-bs-placement="top" title="{{ action|capfirst }}">
+                                                    <i class="ri-{{ action }}-fill align-bottom icon-primary"></i>
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            {% for action, url in object.get_action_urls %}
+                                                <a href="{{ url }}" class="btn btn-light" data-bs-toggle="tooltip"
+                                                   data-bs-placement="top" title="{{ action|capfirst }}">
+                                                    <i class="ri-{{ action }}-fill align-bottom icon-primary"></i>
+                                                </a>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="flex-shrink-0">
+                                            <a href="{% url 'telepharmacy:pharmacies' object.id %}"
+                                               class="btn btn-primary">Send Prescription Request
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Encounter Summary -->
+                                    <div class="row mt-4">
+                                        <div class="col-lg-3 col-sm-6">
+                                            <div class="p-2 border border-dashed rounded">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-sm me-2">
+                                                        <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                            <i class="ri-user-heart-fill icon-primary"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <p class="text-muted mb-1">Encounter Type</p>
+                                                        <h5 class="mb-0">{{ object.get_encounter_type_display }}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-sm-6">
+                                            <div class="p-2 border border-dashed rounded">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-sm me-2">
+                                                        <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                            <i class="ri-capsule-fill icon-info"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <p class="text-muted mb-1">Prescriptions</p>
+                                                        <h5 class="mb-0">{{ prescriptions|length }}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-sm-6">
+                                            <div class="p-2 border border-dashed rounded">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-sm me-2">
+                                                        <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                            <i class="ri-stethoscope-fill icon-warning"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <p class="text-muted mb-1">Diagnoses</p>
+                                                        <h5 class="mb-0">{{ diagnoses|length }}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-lg-3 col-sm-6">
+                                            <div class="p-2 border border-dashed rounded">
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-sm me-2">
+                                                        <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                            <i class="ri-heart-pulse-fill icon-danger"></i>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <p class="text-muted mb-1">Last Vitals</p>
+                                                        <h5 class="mb-0">
+                                                            {% if vitals %}
+                                                                {{ vitals.0.recorded_at|date:"d M, Y h:i A" }}
+                                                            {% else %}
+                                                                —
+                                                            {% endif %}
+                                                        </h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Encounter Information -->
+                                    <div class="mt-4 text-muted">
+                                        <h5 class="fs-14"><i class="ri-information-line me-1 icon-primary"></i>Encounter
+                                            Information:</h5>
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <p>
+                                                    <i class="ri-user-line me-1 icon-primary"></i><strong>Patient:</strong> {{ object.patient.get_full_name|default:object.patient.email }}
+                                                </p>
+                                                <p><i class="ri-mail-line me-1 icon-secondary"></i><strong>Patient
+                                                    Email:</strong> {{ object.patient.email }}</p>
+                                                {% if object.appointment %}
+                                                    <p><i class="ri-calendar-check-line me-1 icon-success"></i><strong>Appointment:</strong>
+                                                        #{{ object.appointment.id }}</p>
+                                                {% endif %}
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <p>
+                                                    <i class="ri-user-star-line me-1 icon-info"></i><strong>Doctor:</strong>
+                                                    {% if object.doctor and object.doctor.user %}
+                                                        Dr.
+                                                        {{ object.doctor.user.get_full_name|default:object.doctor.user.email }}
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </p>
+                                                <p><i class="ri-question-line me-1 icon-warning"></i><strong>Reason for
+                                                    Visit:</strong> {{ object.reason_for_visit|truncatewords:20 }}</p>
+                                                <p>
+                                                    <i class="ri-file-text-line me-1 icon-secondary"></i><strong>Notes:</strong> {{ object.notes|default:"—"|truncatewords:20 }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tabbed Content -->
+                                    <div class="order-content mt-5">
+                                        <h5 class="fs-14 mb-3"><i class="ri-list-check me-1 icon-primary"></i>Details:
+                                        </h5>
+                                        <nav>
+                                            <ul class="nav nav-tabs nav-tabs-custom nav-success" id="encounter-tab"
+                                                role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" id="tab-prescriptions"
+                                                       data-bs-toggle="tab" href="#prescriptions" role="tab"
+                                                       aria-controls="prescriptions" aria-selected="true">
+                                                        <i class="ri-capsule-line me-1 icon-info"></i>Prescriptions
+                                                        ({{ prescriptions|length }})
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="tab-vitals" data-bs-toggle="tab"
+                                                       href="#vitals" role="tab" aria-controls="vitals"
+                                                       aria-selected="false">
+                                                        <i class="ri-heart-pulse-line me-1 icon-danger"></i>Vitals
+                                                        ({{ vitals|length }})
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="tab-diagnoses" data-bs-toggle="tab"
+                                                       href="#diagnoses" role="tab" aria-controls="diagnoses"
+                                                       aria-selected="false">
+                                                        <i class="ri-stethoscope-line me-1 icon-warning"></i>Diagnoses
+                                                        ({{ diagnoses|length }})
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="tab-dx-tests" data-bs-toggle="tab"
+                                                       href="#dx-tests" role="tab" aria-controls="dx-tests"
+                                                       aria-selected="false">
+                                                        <i class="ri-microscope-line me-1 icon-purple"></i>Diagnosis
+                                                        Tests ({{ diagnosis_tests|length }})
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="tab-progress" data-bs-toggle="tab"
+                                                       href="#progress" role="tab" aria-controls="progress"
+                                                       aria-selected="false">
+                                                        <i class="ri-file-list-line me-1 icon-teal"></i>Progress Notes
+                                                        ({{ progress_notes|length }})
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="tab-care" data-bs-toggle="tab" href="#care"
+                                                       role="tab" aria-controls="care" aria-selected="false">
+                                                        <i class="ri-heart-line me-1 icon-pink"></i>Care Plans
+                                                        ({{ care_plans|length }})
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+
+                                        <div class="tab-content border border-top-0 p-4" id="encounter-tabContent">
+
+                                            <!-- Prescriptions -->
+                                            <div class="tab-pane fade show active" id="prescriptions" role="tabpanel"
+                                                 aria-labelledby="tab-prescriptions">
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover mb-0">
+                                                        <thead>
+                                                        <tr>
+                                                            <th><i class="ri-number-1 icon-secondary"></i>#</th>
+                                                            <th><i class="ri-medicine-bottle-line icon-info"></i>Medicine
+                                                                (Code)
+                                                            </th>
+                                                            <th><i class="ri-flask-line icon-secondary"></i>Dosage</th>
+                                                            <th><i class="ri-repeat-line icon-primary"></i>Frequency
+                                                            </th>
+                                                            <th><i class="ri-time-line icon-warning"></i>Duration</th>
+                                                            <th><i class="ri-list-check icon-info"></i>Status</th>
+                                                            <th><i class="ri-file-text-line icon-secondary"></i>Notes
+                                                            </th>
+                                                            <th><i class="ri-calendar-event-line icon-primary"></i>Created
+                                                            </th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        {% for p in prescriptions %}
+                                                            <tr>
+                                                                <td>{{ forloop.counter }}</td>
+                                                                <td>{{ p.medicine }}</td>
+                                                                <td>{{ p.dosage }}</td>
+                                                                <td>{{ p.frequency }}</td>
+                                                                <td>{{ p.duration }} days</td>
+                                                                <td><span
+                                                                        class="badge bg-{% if p.status == 'completed' %}success{% else %}warning{% endif %}">{{ p.get_status_display }}</span>
+                                                                </td>
+                                                                <td>{{ p.notes|default:"—" }}</td>
+                                                                <td>{{ p.created_at|date:"d M, Y H:i" }}</td>
+                                                            </tr>
+                                                        {% empty %}
+                                                            <tr>
+                                                                <td colspan="8" class="text-center"><i
+                                                                        class="ri-information-line me-1 icon-secondary"></i>No
+                                                                    prescriptions found.
+                                                                </td>
+                                                            </tr>
+                                                        {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Vitals -->
+                                            <div class="tab-pane fade" id="vitals" role="tabpanel"
+                                                 aria-labelledby="tab-vitals">
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover mb-0">
+                                                        <thead>
+                                                        <tr>
+                                                            <th><i class="ri-calendar-event-line icon-primary"></i>Recorded
+                                                                At
+                                                            </th>
+                                                            <th><i class="ri-temp-cold-line icon-warning"></i>Temp (°C)
+                                                            </th>
+                                                            <th><i class="ri-heart-pulse-line icon-danger"></i>HR (bpm)
+                                                            </th>
+                                                            <th><i class="ri-speed-line icon-info"></i>BP (mmHg)</th>
+                                                            <th><i class="ri-windy-line icon-secondary"></i>Resp Rate
+                                                            </th>
+                                                            <th><i class="ri-drop-line icon-info"></i>SpO₂ (%)</th>
+                                                            <th><i class="ri-weight-line icon-secondary"></i>Weight (kg)
+                                                            </th>
+                                                            <th><i class="ri-ruler-line icon-secondary"></i>Height (cm)
+                                                            </th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        {% for v in vitals %}
+                                                            <tr>
+                                                                <td>{{ v.recorded_at|date:"d M, Y H:i" }}</td>
+                                                                <td>{{ v.temperature_c|default:"—" }}</td>
+                                                                <td>{{ v.heart_rate|default:"—" }}</td>
+                                                                <td>
+                                                                    {% if v.blood_pressure_systolic or v.blood_pressure_diastolic %}
+                                                                        {{ v.blood_pressure_systolic|default:"—" }}/
+                                                                        {{ v.blood_pressure_diastolic|default:"—" }}
+                                                                    {% else %} — {% endif %}
+                                                                </td>
+                                                                <td>{{ v.respiratory_rate|default:"—" }}</td>
+                                                                <td>{{ v.oxygen_saturation|default:"—" }}</td>
+                                                                <td>{{ v.weight_kg|default:"—" }}</td>
+                                                                <td>{{ v.height_cm|default:"—" }}</td>
+                                                            </tr>
+                                                        {% empty %}
+                                                            <tr>
+                                                                <td colspan="8" class="text-center"><i
+                                                                        class="ri-information-line me-1 icon-secondary"></i>No
+                                                                    vitals recorded.
+                                                                </td>
+                                                            </tr>
+                                                        {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Diagnoses -->
+                                            <div class="tab-pane fade" id="diagnoses" role="tabpanel"
+                                                 aria-labelledby="tab-diagnoses">
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover mb-0">
+                                                        <thead>
+                                                        <tr>
+                                                            <th><i class="ri-barcode-line icon-secondary"></i>ICD Code
+                                                            </th>
+                                                            <th><i class="ri-file-text-line icon-secondary"></i>Description
+                                                            </th>
+                                                            <th><i class="ri-mental-health-line icon-warning"></i>Symptoms
+                                                            </th>
+                                                            <th><i class="ri-checkbox-circle-line icon-success"></i>Result
+                                                            </th>
+                                                            <th><i class="ri-microscope-line icon-purple"></i>Diagnosis
+                                                                Test
+                                                            </th>
+                                                            <th><i class="ri-file-paper-line icon-info"></i>Report</th>
+                                                            <th><i class="ri-calendar-event-line icon-primary"></i>Created
+                                                            </th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        {% for d in diagnoses %}
+                                                            <tr>
+                                                                <td>
+                                                                    {% if d.diagnosis_code %}
+                                                                        {{ d.diagnosis_code.code }}
+                                                                        <small class="text-muted d-block">{{ d.diagnosis_code.get_code_type_display }}</small>
+                                                                    {% else %} — {% endif %}
+                                                                </td>
+                                                                <td>{{ d.diagnosis_code.description|default:"—" }}</td>
+                                                                <td>{{ d.symptoms|truncatewords:12 }}</td>
+                                                                <td>{{ d.result }}</td>
+                                                                <td>
+                                                                    {% if d.diagnosis_test %}
+                                                                        #{{ d.diagnosis_test.report_number }}
+                                                                    {% else %} — {% endif %}
+                                                                </td>
+                                                                <td>
+                                                                    {% if d.diagnose_file %}
+                                                                        <a href="{{ d.diagnose_file.url }}"
+                                                                           target="_blank"
+                                                                           class="btn btn-sm btn-primary"><i
+                                                                                class="ri-eye-line me-1"></i>View</a>
+                                                                    {% else %} — {% endif %}
+                                                                </td>
+                                                                <td>{{ d.created_at|date:"d M, Y H:i" }}</td>
+                                                            </tr>
+                                                        {% empty %}
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"><i
+                                                                        class="ri-information-line me-1 icon-secondary"></i>No
+                                                                    diagnoses found.
+                                                                </td>
+                                                            </tr>
+                                                        {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Diagnosis Tests -->
+                                            <div class="tab-pane fade" id="dx-tests" role="tabpanel"
+                                                 aria-labelledby="tab-dx-tests">
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover mb-0">
+                                                        <thead>
+                                                        <tr>
+                                                            <th><i class="ri-barcode-line icon-secondary"></i>Report #
+                                                            </th>
+                                                            <th><i class="ri-user-smile-line icon-info"></i>Age</th>
+                                                            <th><i class="ri-ruler-line icon-secondary"></i>Height</th>
+                                                            <th><i class="ri-weight-line icon-secondary"></i>Weight</th>
+                                                            <th><i class="ri-speed-line icon-info"></i>Blood Pressure
+                                                            </th>
+                                                            <th><i class="ri-file-paper-line icon-info"></i>File</th>
+                                                            <th><i class="ri-calendar-event-line icon-primary"></i>Created
+                                                            </th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        {% for t in diagnosis_tests %}
+                                                            <tr>
+                                                                <td>{{ t.report_number }}</td>
+                                                                <td>{{ t.age|default:"—" }}</td>
+                                                                <td>{{ t.height|default:"—" }}</td>
+                                                                <td>{{ t.weight|default:"—" }}</td>
+                                                                <td>{{ t.blood_pressure|default:"—" }}</td>
+                                                                <td>
+                                                                    {% if t.diagnose_test_file %}
+                                                                        <a href="{{ t.diagnose_test_file.url }}"
+                                                                           target="_blank"
+                                                                           class="btn btn-sm btn-primary"><i
+                                                                                class="ri-eye-line me-1"></i>View</a>
+                                                                    {% else %} — {% endif %}
+                                                                </td>
+                                                                <td>{{ t.created_at|date:"d M, Y H:i" }}</td>
+                                                            </tr>
+                                                        {% empty %}
+                                                            <tr>
+                                                                <td colspan="7" class="text-center"><i
+                                                                        class="ri-information-line me-1 icon-secondary"></i>No
+                                                                    diagnosis tests found.
+                                                                </td>
+                                                            </tr>
+                                                        {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <!-- Progress Notes -->
+                                            <div class="tab-pane fade" id="progress" role="tabpanel"
+                                                 aria-labelledby="tab-progress">
+                                                {% for n in progress_notes %}
+                                                    <div class="border rounded p-3 mb-3">
+                                                        <div class="d-flex align-items-center mb-2">
+                                                            <div class="flex-grow-1">
+                                                                <h6 class="mb-0"><i
+                                                                        class="ri-file-list-line me-1 icon-teal"></i>SOAP
+                                                                    Note</h6>
+                                                                <div class="fs-12 text-muted"><i
+                                                                        class="ri-calendar-event-line me-1 icon-primary"></i>{{ n.created_at|date:"d M, Y H:i" }}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-chat-quote-line me-1 icon-info"></i>Subjective:</strong>
+                                                                </p>
+                                                                <p class="text-muted">{{ n.subjective|default:"—" }}</p>
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-clipboard-line me-1 icon-success"></i>Objective:</strong>
+                                                                </p>
+                                                                <p class="text-muted">{{ n.objective|default:"—" }}</p>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-file-search-line me-1 icon-warning"></i>Assessment:</strong>
+                                                                </p>
+                                                                <p class="text-muted">{{ n.assessment|default:"—" }}</p>
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-task-line me-1 icon-primary"></i>Plan:</strong>
+                                                                </p>
+                                                                <p class="text-muted">{{ n.plan|default:"—" }}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                {% empty %}
+                                                    <p class="text-muted"><i
+                                                            class="ri-information-line me-1 icon-secondary"></i>No
+                                                        progress notes available.</p>
+                                                {% endfor %}
+                                            </div>
+
+                                            <!-- Care Plans -->
+                                            <div class="tab-pane fade" id="care" role="tabpanel"
+                                                 aria-labelledby="tab-care">
+                                                {% for c in care_plans %}
+                                                    <div class="border rounded p-3 mb-3">
+                                                        <div class="d-flex align-items-center mb-2">
+                                                            <div class="flex-grow-1">
+                                                                <h6 class="mb-0"><i
+                                                                        class="ri-heart-line me-1 icon-pink"></i>Care
+                                                                    Plan</h6>
+                                                                <div class="fs-12 text-muted">
+                                                                    <i class="ri-calendar-event-line me-1 icon-primary"></i>{{ c.start_date|date:"d M, Y" }}
+                                                                    {% if c.end_date %} &ndash;
+                                                                        {{ c.end_date|date:"d M, Y" }}{% endif %}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-4">
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-target-line me-1 icon-success"></i>Goals</strong>
+                                                                </p>
+                                                                <p class="text-muted">{{ c.goals|default:"—" }}</p>
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-tools-line me-1 icon-info"></i>Interventions</strong>
+                                                                </p>
+                                                                <p class="text-muted">{{ c.interventions|default:"—" }}</p>
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <p class="mb-1"><strong><i
+                                                                        class="ri-checkbox-circle-line me-1 icon-success"></i>Expected
+                                                                    Outcomes</strong></p>
+                                                                <p class="text-muted">{{ c.expected_outcomes|default:"—" }}</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                {% empty %}
+                                                    <p class="text-muted"><i
+                                                            class="ri-information-line me-1 icon-secondary"></i>No care
+                                                        plans available.</p>
+                                                {% endfor %}
+                                            </div>
+
+                                        </div> <!-- /tab-content -->
+                                    </div> <!-- /order-content -->
+
+                                </div>
+                            </div>
+                        </div> <!-- /row -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+
+{% block js %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Swiper JS (kept for parity with base template, unused here) -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{% endblock %}
+
+{% block js-code %}
+    <script>
+        // Placeholder: no sliders on this page currently.
+    </script>
+{% endblock %}

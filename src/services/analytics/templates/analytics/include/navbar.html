@@ -1,0 +1,53 @@
+{% load static %}
+{% if request.user.role == "owner" %}
+    <div class="shadow mb-3" style="border-radius: 15px;background-color: white;">
+        <ul class="nav nav-pills justify-content-around" id="pills-tab" role="tablist">
+
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if request.resolver_match.url_name == 'telemedicine_list' %}active{% endif %}"
+                   href="{% url 'analytics:telemedicine_list' %}">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" alt="Telemedicine">
+                    Telemedicine
+                    <small>Virtual healthcare services</small>
+                </a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if request.resolver_match.url_name == 'telepharmacy_list' %}active{% endif %}"
+                   href="{% url 'analytics:telepharmacy_list' %}">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966489.png" alt="Telepharma">
+                    Telepharma
+                    <small>Pharmacy management</small>
+                </a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if request.resolver_match.url_name == 'billing_list' %}active{% endif %}"
+                   href="{% url 'analytics:billing_list' %}">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966496.png" alt="Billing">
+                    Medical Billing
+                    <small>Billing and payments</small>
+                </a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if request.resolver_match.url_name == 'wallet_list' %}active{% endif %}"
+                   href="{% url 'analytics:wallet_list' %}">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733329.png" alt="Wallet">
+                    Wallet
+                    <small>Manage your funds</small>
+                </a>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <a class="nav-link {% if request.resolver_match.url_name == 'subscription_list' %}active{% endif %}"
+                   href="{% url 'stripe:subscription_list' %}">
+                    <img src="https://cdn-icons-png.flaticon.com/512/9582/9582449.png" alt="Subscription">
+                    Subscription
+                    <small>Plans & renewals</small>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+{% endif %}

@@ -1,0 +1,228 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% load core_tags %}
+{% block content %}
+    <!-- Breadcrumb Section Start -->
+    <div class="breadcrumb-area bg-ash">
+        <div class="breadcrumb-wrap bg-f bg-1 position-relative z-1 round-20">
+            <img src="{% static 'website/img/breadcrumb/br-shape-1.png' %}" alt="Shape"
+                 class="br-shape-one position-absolute z-1 bounce">
+            <img src="{% static 'website/img/breadcrumb/br-shape-2.png' %}" alt="Shape"
+                 class="br-shape-two position-absolute z-1 rotate">
+            <div class="container">
+                <h2 class="section-title fw-bold text-white text-center mb-13">Doctor Details</h2>
+                <ul class="br-menu text-center list-unstyled mb-0">
+                    <li class="position-relative fs-xx-14 d-inline-block"><a href="{% url 'website:home' %}">Home</a></li>
+                    <li class="position-relative fs-xx-14 d-inline-block"><a href="{% url 'website:doctor_list' %}">Doctors</a></li>
+                    <li class="position-relative fs-xx-14 d-inline-block">Doctors Details</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Doctor Details Section Start -->
+    <div class="container style-one ptb-120">
+        <div class="row">
+            <div class="col-xl-4 pe-xxl-5">
+                <aside class="sidebar me-xxl-5">
+                    <div class="sidebar-widget style-three single-doctor-widget round-20">
+                        <div class="doctor-card style-four round-20">
+                            <div class="doctor-img position-relative  mb-32">
+                                <img src="{{ doctor.user.profile_image|image_or_placeholder }}" alt="Doctor" class="w-100">
+                                
+                            </div>
+                            <div class="doctor-info">
+                                {% if doctor %}
+                                <h3 class="fs-24 fw-extrabold mb-6">
+                                    <a href="#" class="text-title hover-text-primary">Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}</a>
+                                </h3>
+                                <span>
+                                    {% if doctor.specialist %}{{ doctor.specialist }}{% elif doctor.doctor_department %}{{ doctor.doctor_department.name }}{% endif %}
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-widget single-doctor-info-widget round-20">
+                        <h3 class="sidebar-widget-title fs-24 fw-extrabold text-title mb-18">Personal Information</h3>
+                        <ul class="contact-info list-unstyled">
+                            {% if doctor and doctor.user and doctor.user.phone_number %}
+                            <li class="position-relative"><img src="{% static 'website/img/icons/phone-black-4.svg' %}"
+                                                               alt="Icon"><a href="tel:{{ doctor.user.phone_number }}"
+                                                                             class="text-para hover-text-primary">{{ doctor.user.phone_number }}</a></li>
+                            {% endif %}
+                            {% if doctor and doctor.user and doctor.user.email %}
+                            <li class="position-relative"><img src="{% static 'website/img/icons/mail-black-4.svg' %}"
+                                                               alt="Icon"><a
+                                    href="mailto:{{ doctor.user.email }}"
+                                    class="text-para hover-text-primary">{{ doctor.user.email }}</a>
+                            </li>
+                            {% endif %}
+                            {% if doctor and doctor.organization %}
+                            <li class="position-relative"><img src="{% static 'website/img/icons/pin-black-4.svg' %}"
+                                                               alt="Icon">{% if doctor.organization.address %}{{ doctor.organization.address }}{% elif doctor.organization.city %}{{ doctor.organization.city }}{% endif %}
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="sidebar-widget category-widget round-20">
+                        <h3 class="sidebar-widget-title fs-24 fw-extrabold text-title mb-18">Quick Facts</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% if doctor and doctor.doctor_department %}
+                                <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">{{ doctor.doctor_department.name }}</span>
+                            {% endif %}
+                            {% if doctor and doctor.designation %}
+                                <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">{{ doctor.designation }}</span>
+                            {% endif %}
+                            {% if doctor and doctor.qualification %}
+                                <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">{{ doctor.qualification }}</span>
+                            {% endif %}
+                            {% if doctor and doctor.experience %}
+                                <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">{{ doctor.experience }} yrs exp</span>
+                            {% endif %}
+                            {% if doctor and doctor.appointment_fee %}
+                                <span class="d-inline-block bg-ash round-5 px-2 py-1 fs-xx-14 text-title">Fee: {{ doctor.appointment_fee }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            <div class="col-xl-8 ps-xxl-0">
+                <div class="ms-xxl-n4">
+                    <div class="doctor-desc">
+                        <div class="single-para">
+                            <h1>Introduction</h1>
+                            {% if doctor and doctor.description %}
+                            <p>{{ doctor.description|linebreaksbr }}</p>
+                            {% else %}
+                            <p>Details will be updated soon.</p>
+                            {% endif %}
+                        </div>
+                        <div class="single-para">
+                            <h2>Specialities</h2>
+                            {% if specialities %}
+                                <p class="mb-2">Areas of expertise:</p>
+                            {% endif %}
+                        </div>
+                        <ul class="features-list style-one list-unstyled pe-xxl-5 me-xxl-5 mb-35">
+                            {% if specialities %}
+                                {% for s in specialities %}
+                                <li class="position-relative"><i class="ri-checkbox-circle-line"></i><span
+                                        class="fw-semibold text-title me-3">{{ s.speciality }}</span></li>
+                                {% endfor %}
+                            {% elif doctor and doctor.specialist %}
+                                <li class="position-relative"><i class="ri-checkbox-circle-line"></i><span class="fw-semibold text-title me-3">{{ doctor.specialist }}</span></li>
+                            {% else %}
+                                <li class="position-relative"><i class="ri-checkbox-circle-line"></i><span class="fw-semibold text-title me-3">Not specified</span></li>
+                            {% endif %}
+                        </ul>
+                        <div class="single-para">
+                            <h2>Educational Info</h2>
+                            {% if doctor and doctor.qualification %}
+                                <p class="mb-2">Qualification: {{ doctor.qualification }}</p>
+                            {% endif %}
+                        </div>
+                        <ul class="features-list list-unstyled mb-35">
+                            {% if experiences %}
+                                {% for exp in experiences %}
+                                <li class="position-relative">
+                                    <i class="ri-checkbox-circle-line"></i>
+                                    <span class="fw-semibold text-title me-3">{{ exp.organization }}</span>
+                                    {% if exp.designation %} ({{ exp.designation }}){% endif %}
+                                    {% if exp.start_date %} — {{ exp.start_date }}{% endif %}
+                                    {% if exp.end_date %} to {{ exp.end_date }}{% endif %}
+                                </li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="position-relative"><i class="ri-checkbox-circle-line"></i>No educational info added.</li>
+                            {% endif %}
+                        </ul>
+                        <div class="single-para">
+                            <h2>Memberships</h2>
+                            <p class="mb-2">Recognitions and awards:</p>
+                        </div>
+                        <ul class="features-list list-unstyled mb-50">
+                            {% if awards %}
+                                {% for award in awards %}
+                                <li class="position-relative"><i class="ri-checkbox-circle-line"></i>{{ award.title }}{% if award.date_received %} — {{ award.date_received }}{% endif %}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="position-relative"><i class="ri-checkbox-circle-line"></i>No memberships or awards added.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    <div class="filter-box round-20">
+                        <h2 class="fs-36 fw-extrabold text-title mb-20">Book An Appointment</h2>
+                        <div class="form-wrapper">
+                            <a href="{% if doctor %}{% url 'website:appointment_booking' doctor.id %}{% else %}#{% endif %}"
+                               class="btn bg-primary text-white font-secondary fw-medium d-block w-100 position-relative z-1 round-6">
+                                <span>Make An Appointment
+                                    <img src="{% static 'website/img/icons/right-arrow-white.svg' %}" alt="Icon"
+                                         class="transition icon-left">
+                                </span>
+                                
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Doctor Details Section End -->
+
+    <hr class="mx-4">
+    <!-- Doctor Section Start -->
+    <div class="container style-one pt-120 pb-90">
+        <div class="row align-items-center mb-25">
+            <div class="col-md-7 mb-sm-10">
+                <h2 class="section-title title-anim fw-black text-title mb-0">Related Specialists</h2>
+            </div>
+            <div class="col-md-5">
+                <div class="slider-btn style-one d-flex flex-wrap align-items-center justify-content-md-end">
+                    <button class="prev-btn doctor-prev border-0 me-2 d-flex flex-column align-items-center justify-content-center rounded-circle transition">
+                        <i class="ri-arrow-left-s-line"></i></button>
+                    <button class="next-btn doctor-next border-0 ms-2 d-flex flex-column align-items-center justify-content-center rounded-circle transition">
+                        <i class="ri-arrow-right-s-line"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="doctor-slider-one swiper">
+            <div class="swiper-wrapper">
+                {% if related_doctors %}
+                    {% for rel in related_doctors %}
+                    <div class="swiper-slide">
+                        <div class="doctor-card style-three mt-2 mb-30 round-20">
+                            <div class="doctor-img position-relative round-10 mb-32">
+                                <img src="{{ rel.user.profile_image|image_or_placeholder }}" alt="Image" class="round-10">
+                                <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                    <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                    <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                    <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                    <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="doctor-info text-center">
+                                <h3 class="fs-24 fw-extrabold mb-13"><a href="{% url 'website:doctor_detail' rel.pk %}"
+                                                                        class="text-title hover-text-primary">Dr. {{ rel.user.first_name }} {{ rel.user.last_name }}</a></h3>
+                                <span>{% if rel.specialist %}{{ rel.specialist }}{% elif rel.doctor_department %}{{ rel.doctor_department.name }}{% endif %}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="swiper-slide">
+                        <div class="doctor-card style-three mt-2 mb-30 round-20">
+                            <div class="doctor-info text-center">
+                                <span>No related specialists found.</span>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <!-- Doctor Section End -->
+
+
+{% endblock content %}

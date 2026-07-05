@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Wallet Dashboard
+{% endblock %}
+
+{% block content_head_title %}
+    Financial Management System
+{% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+
+    {% include 'analytics/include/navbar.html' %}
+
+    <!-- Welcome Banner -->
+    <div class="shadow-sm mb-3">
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>
+                    Welcome {{ request.user.get_full_name|default:"Owner" }} 👋
+                    to your Wallet Dashboard.
+                </h2>
+                <p>Manage your finances, withdrawals, transfers, and connected payment accounts.</p>
+            </div>
+            <div class="date-badge">
+                <i class="ri-calendar-line"></i> <span id="current-date"></span>
+            </div>
+        </div>
+    </div>
+    <!-- Stat Cards -->
+    <div class="my-4">
+        <div class="row g-4 justify-content-center">
+            <!-- Balance -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #198754;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-success bg-opacity-10 rounded-custom">
+                                <i class="ri-wallet-3-line text-success" style="font-size:32px;"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">${{ available_balance }}</h5>
+                                <small class="text-muted">Available Balance</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="{% url 'finance:wallet' %}" class="text-success fw-semibold small">View Wallet
+                                →</a>
+                            <div>
+                                <span class="badge bg-success">${{ pending_balance }} Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #0d6efd;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-primary bg-opacity-10 rounded-custom">
+                                <i class="ri-money-dollar-circle-line text-primary" style="font-size:32px;"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">${{ total_earnings }}</h5>
+                                <small class="text-muted">Total Earnings</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="#" class="text-primary fw-semibold small">View Reports →</a>
+                            <div>
+                                <span class="badge bg-primary">${{ total_withdrawals_amount }} Withdrawn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #fd7e14;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-warning bg-opacity-10 rounded-custom">
+                                <i class="ri-exchange-dollar-line text-warning" style="font-size:32px;"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">{{ total_transactions }}</h5>
+                                <small class="text-muted">Total Transactions</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="{% url 'finance:transaction_list' %}" class="text-warning fw-semibold small">View
+                                All →</a>
+                            <div>
+                                <span class="badge bg-warning">{{ today_transactions }} Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card shadow h-100"
+                     style="border-radius: 15px;background-color: white;border-left: 5px solid #ffc107;">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="me-3 p-3 bg-warning bg-opacity-10 rounded-custom">
+                                <i class="ri-bank-card-line text-warning" style="font-size:32px;"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">{{ payment_methods_count }}</h5>
+                                <small class="text-muted">Payment Methods</small>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <a href="{% url 'stripe:connect-account' %}" class="text-warning fw-semibold small">Manage
+                                →</a>
+                            <div>
+                            <span class="badge {% if has_stripe_customer %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if has_stripe_customer %}Connected{% else %}Not Connected{% endif %}
+                            </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Icon Dashboard -->
+    <div class="dashboard-wrapper shadow">
+        <div class="icon-dashboard">
+
+            <div class="icon-card-container">
+                <a href="{% url 'finance:transaction_list' %}" class="icon-card orange-card">
+                    <div class="icon-wrapper"><i class="ri-exchange-dollar-line"></i></div>
+                </a>
+                <div class="icon-card-title">Transactions</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'finance:withdrawal_list' %}" class="icon-card green-card">
+                    <div class="icon-wrapper"><i class="ri-money-dollar-box-line"></i></div>
+                </a>
+                <div class="icon-card-title">Withdrawals</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'finance:charge_list' %}" class="icon-card blue-card">
+                    <div class="icon-wrapper"><i class="ri-bank-card-line"></i></div>
+                </a>
+                <div class="icon-card-title">Charges</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'stripe:transfer_list' %}" class="icon-card purple-card">
+                    <div class="icon-wrapper"><i class="ri-swap-box-line"></i></div>
+                </a>
+                <div class="icon-card-title">Transfers</div>
+            </div>
+
+            <div class="icon-card-container">
+                <a href="{% url 'stripe:payout_list' %}" class="icon-card dark-card">
+                    <div class="icon-wrapper"><i class="ri-cash-line"></i></div>
+                </a>
+                <div class="icon-card-title">Payouts</div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .icon-card-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+    <div class="row mt-4">
+
+        <!-- Transactions Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Transactions</h6>
+                    <a href="{% url 'finance:transaction_list' %}" class="small text-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover mb-5">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for tx in latest_transactions %}
+                                <tr>
+                                    <td>${{ tx.amount }}</td>
+                                    <td>
+                                    <span class="badge {% if tx.status == 'completed' %}bg-success
+                                                    {% elif tx.status == 'pending' %}bg-warning
+                                                    {% else %}bg-secondary{% endif %}">
+                                        {{ tx.status|title }}
+                                    </span>
+                                    </td>
+                                    <td>{{ tx.created_on|date:"M d, Y" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No transactions found</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charges Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Charges</h6>
+                    <a href="{% url 'finance:charge_list' %}" class="small text-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover mb-5">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for ch in latest_charges %}
+                                <tr>
+                                    <td>${{ ch.amount }}</td>
+                                    <td>
+                                    <span class="badge {% if ch.status == 'completed' %}bg-success
+                                                    {% elif ch.status == 'pending' %}bg-warning
+                                                    {% else %}bg-secondary{% endif %}">
+                                        {{ ch.status|title }}
+                                    </span>
+                                    </td>
+                                    <td>{{ ch.created_on|date:"M d, Y" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No charges found</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Withdrawals Table -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100" style="border-left:none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0">Latest Withdrawals</h6>
+                    <a href="{% url 'finance:withdrawal_list' %}" class="small text-primary">View All</a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive p-2">
+                        <table class="table table-sm table-hover mb-5">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for wd in latest_withdrawals %}
+                                <tr>
+                                    <td>${{ wd.amount }}</td>
+                                    <td>
+                                    <span class="badge {% if wd.status == 'accepted' %}bg-success
+                                                    {% elif wd.status == 'pending' %}bg-warning
+                                                    {% else %}bg-secondary{% endif %}">
+                                        {{ wd.status|title }}
+                                    </span>
+                                    </td>
+                                    <td>{{ wd.created_on|date:"M d, Y" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-2">No withdrawals found</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateElement = document.getElementById("current-date");
+            const today = new Date();
+
+            const options = {year: 'numeric', month: 'long', day: 'numeric'};
+            dateElement.textContent = today.toLocaleDateString(undefined, options);
+        });
+    </script>
+
+
+{% endblock %}

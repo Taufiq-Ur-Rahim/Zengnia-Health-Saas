@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Lab Test Order #{{ object.id }} Details
+{% endblock %}
+
+{% block content_head_title %}
+    Lab Test Order #{{ object.id }} Details
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row gx-lg-5">
+                        <!-- Order Images (Placeholder for Lab Test/Package Images) -->
+                        <!-- Order Details -->
+                        <div class="col-xl-12">
+                            <div class="mt-xl-0 mt-5">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1">
+                                        <h4>Lab Test Order #{{ object.id }}</h4>
+                                        <div class="hstack gap-3 flex-wrap">
+                                            <div class="text-muted">Patient: <span class="text-body fw-medium">{{ object.patient.get_full_name|default:object.patient.email }}</span></div>
+                                            <div class="vr"></div>
+                                            <div class="text-muted">Organization: <span class="text-body fw-medium">{{ object.organization.name|default:"Not specified" }}</span></div>
+                                            <div class="vr"></div>
+                                            <div class="text-muted">Created: <span class="text-body fw-medium">{{ object.created_at|date:"d M, Y" }}</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        {% for action, url in object.get_action_urls %}
+                                            <a href="{{ url }}" class="btn btn-light" data-bs-toggle="tooltip"
+                                               data-bs-placement="top" title="{{ action|capfirst }}">
+                                                <i class="ri-{{ action }}-fill align-bottom"></i>
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <!-- Order Summary -->
+                                <div class="row mt-4">
+                                    <div class="col-lg-3 col-sm-6">
+                                        <div class="p-2 border border-dashed rounded">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-sm me-2">
+                                                    <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                        <i class="ri-money-dollar-circle-fill"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <p class="text-muted mb-1">Sub Total:</p>
+                                                    <h5 class="mb-0">${{ object.sub_total|floatformat:2 }}</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6">
+                                        <div class="p-2 border border-dashed rounded">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-sm me-2">
+                                                    <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                        <i class="ri-percent-fill"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <p class="text-muted mb-1">Discount:</p>
+                                                    <h5 class="mb-0">{{ object.discount|floatformat:2 }}%</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6">
+                                        <div class="p-2 border border-dashed rounded">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-sm me-2">
+                                                    <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                        <i class="ri-money-dollar-circle-fill"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <p class="text-muted mb-1">Tax:</p>
+                                                    <h5 class="mb-0">${{ object.tax|floatformat:2 }}</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-sm-6">
+                                        <div class="p-2 border border-dashed rounded">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-sm me-2">
+                                                    <div class="avatar-title rounded bg-transparent text-success fs-24">
+                                                        <i class="ri-money-dollar-circle-fill"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <p class="text-muted mb-1">Total Price:</p>
+                                                    <h5 class="mb-0">${{ object.total_price|floatformat:2 }}</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Order Information -->
+                                <div class="mt-4 text-muted">
+                                    <h5 class="fs-14">Order Information:</h5>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <p><strong>Recipient Name:</strong> {{ object.recipient_name }}</p>
+                                            <p><strong>Address:</strong> {{ object.address }}, {{ object.postal_code }}</p>
+                                            <p><strong>Visit Type:</strong> {{ object.get_visit_type_display }}</p>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <p><strong>Status:</strong> <span class="badge bg-{% if object.status == 'Completed' %}success{% elif object.status == 'Cancelled' %}danger{% else %}warning{% endif %}">{{ object.status }}</span></p>
+                                            <p><strong>Payment Method:</strong> {{ object.payment_method }}</p>
+                                            <p><strong>Payment Status:</strong> <span class="badge bg-{% if object.payment_status == 'Paid' %}success{% else %}warning{% endif %}">{{ object.payment_status }}</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Order Items and Results -->
+                                <div class="order-content mt-5">
+                                    <h5 class="fs-14 mb-3">Order Details:</h5>
+                                    <nav>
+                                        <ul class="nav nav-tabs nav-tabs-custom nav-success" id="nav-tab" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" id="nav-items-tab" data-bs-toggle="tab"
+                                                   href="#nav-items" role="tab" aria-controls="nav-items"
+                                                   aria-selected="true">Ordered Items</a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="nav-results-tab" data-bs-toggle="tab"
+                                                   href="#nav-results" role="tab" aria-controls="nav-results"
+                                                   aria-selected="false">Test Results</a>
+                                            </li>
+                                        </ul>
+                                    </nav>
+                                    <div class="tab-content border border-top-0 p-4" id="nav-tabContent">
+                                        <!-- Ordered Items Tab -->
+                                        <div class="tab-pane fade show active" id="nav-items" role="tabpanel"
+                                             aria-labelledby="nav-items-tab">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered mb-0">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Item</th>
+                                                            <th>Quantity</th>
+                                                            <th>Price</th>
+                                                            <th>Discount</th>
+                                                            <th>Total</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {% for item in object.labtestorderitem_set.all %}
+                                                            <tr>
+                                                                <td>
+                                                                    {% if item.lab_test %}
+                                                                        {{ item.lab_test.name }}
+                                                                        {% if item.lab_test.description %}
+                                                                            <small class="text-muted d-block">{{ item.lab_test.description|truncatewords:10 }}</small>
+                                                                        {% endif %}
+                                                                    {% elif item.package %}
+                                                                        {{ item.package.name }}
+                                                                        {% if item.package.description %}
+                                                                            <small class="text-muted d-block">{{ item.package.description|truncatewords:10 }}</small>
+                                                                        {% endif %}
+                                                                    {% endif %}
+                                                                </td>
+                                                                <td>{{ item.quantity }}</td>
+                                                                <td>
+                                                                    {% if item.lab_test %}
+                                                                        ${{ item.lab_test.price|floatformat:2 }}
+                                                                    {% elif item.package %}
+                                                                        ${{ item.package.get_discounted_price|floatformat:2 }}
+                                                                    {% endif %}
+                                                                </td>
+                                                                <td>
+                                                                    {% if item.lab_test %}
+                                                                        {{ item.lab_test.discount|floatformat:2 }}%
+                                                                    {% elif item.package %}
+                                                                        {{ item.package.discount }}%
+                                                                    {% endif %}
+                                                                </td>
+                                                                <td>
+                                                                    {% if item.lab_test %}
+                                                                        ${{ item.lab_test.price|multiply:item.quantity }}
+                                                                    {% elif item.package %}
+                                                                        ${{ item.package.get_discounted_price|multiply:item.quantity|floatformat:2 }}
+                                                                    {% endif %}
+                                                                </td>
+                                                            </tr>
+                                                        {% empty %}
+                                                            <tr>
+                                                                <td colspan="5" class="text-center">No items in this order.</td>
+                                                            </tr>
+                                                        {% endfor %}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <!-- Test Results Tab -->
+                                        <div class="tab-pane fade" id="nav-results" role="tabpanel"
+                                             aria-labelledby="nav-results-tab">
+                                            {% for test_result in test_results %}
+                                                <div class="border rounded p-3 mb-3">
+                                                    <div class="d-flex align-items-center mb-2">
+                                                        <div class="flex-grow-1">
+                                                            <h6>{{ test_result.lab_test.name }}</h6>
+                                                            <div class="fs-12 text-muted">{{ test_result.created_at|date:"d M, Y H:i" }}</div>
+                                                        </div>
+                                                        {% if test_result.report_file %}
+                                                            <div class="flex-shrink-0">
+                                                                <a href="{{ test_result.report_file.url }}" class="btn btn-primary btn-sm" target="_blank">View Report</a>
+                                                            </div>
+                                                        {% endif %}
+                                                    </div>
+                                                    <p class="text-muted">{{ test_result.notes|default:"No notes provided."|truncatewords:20 }}</p>
+                                                </div>
+                                            {% empty %}
+                                                <p class="text-muted">No test results available for this order.</p>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+    .hover-shadow:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+    .img-4x {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+    }
+</style>
+
+{% endblock content %}
+
+{% block js %}
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+{% endblock %}
+
+{% block js-code %}
+    <script>
+        // Initialize Swiper
+        var orderThumbnailSwiper = new Swiper(".order-thumbnail-slider", {
+            loop: true,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        var orderNavSwiper = new Swiper(".order-nav-slider", {
+            loop: true,
+            slidesPerView: 4,
+            spaceBetween: 10,
+            freeMode: true,
+            watchSlidesProgress: true,
+        });
+
+        orderThumbnailSwiper.controller.control = orderNavSwiper;
+        orderNavSwiper.controller.control = orderThumbnailSwiper;
+    </script>
+{% endblock %}

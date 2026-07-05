@@ -1,0 +1,455 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    {{ model_verbose_name }} Details
+{% endblock %}
+
+{% block content_head_title %}
+    {{ model_verbose_name }} Details
+{% endblock %}
+
+{% block content %}
+    <div class="app-body">
+        <!-- Row starts -->
+        <div class="row gx-3">
+            <div class="col-xxl-6 col-sm-12">
+                <div class="card mb-3 bg-1">
+                    <div class="card-body mh-230">
+                        <!-- Row starts -->
+                        <div class="row gx-3">
+                            <div class="col-sm-3">
+                                <img src="{{ object.user.profile_image|image_or_placeholder }}"
+                                     class="img-fluid rounded-3" alt="{{ object.user.get_full_name }} Profile">
+                            </div>
+                            <div class="col-sm-9">
+                                <div class="text-white mt-3">
+                                    <h6>Hello I am,</h6>
+                                    <h3>{{ object.user.get_full_name }}</h3>
+                                    <h5>{{ object.user.email }}</h5>
+                                    <h6>{{ object.qualification|default:"" }}{% if object.designation %},
+                                        {{ object.designation }}{% endif %}</h6>
+                                    <h6>{{ object.experience|default:"0" }} Years Experience Overall</h6>
+                                    <div class="rating-stars">
+                                        <div class="readonly5" title="Rating" style="width: 120px;">
+                                            {% for i in "12345" %}
+                                                <img src="{% static 'dashboard/images/star-selected.svg' %}"
+                                                     alt="{{ i }}" title="Rating">
+                                            {% endfor %}
+                                            <input type="hidden" name="score" value="5" readonly="readonly">
+                                        </div>
+                                    </div>
+                                    <div class="mt-1">{{ object.reviews.count|default:"0" }} Reviews</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Row ends -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-sm-4">
+                <div class="card mb-3">
+                    <div class="card-body mh-230">
+                        <!-- Card details start -->
+                        <div>
+                            <div class="d-flex flex-column align-items-center">
+                                <div class="icon-box xl bg-primary-subtle rounded-5 mb-2 no-shadow">
+                                    <i class="ri-empathize-line fs-1 text-primary"></i>
+                                </div>
+                                <h1 class="text-primary">{{ object.patients.count|default:"0" }}</h1>
+                                <h6>Patients</h6>
+                            </div>
+                        </div>
+                        <!-- Card details end -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-sm-4">
+                <div class="card mb-3">
+                    <div class="card-body mh-230">
+                        <!-- Card details start -->
+                        <div>
+                            <div class="d-flex flex-column align-items-center">
+                                <div class="icon-box xl bg-danger-subtle rounded-5 mb-2 no-shadow">
+                                    <i class="ri-lungs-line fs-1 text-danger"></i>
+                                </div>
+                                <h1 class="text-danger">{{ object.appointments.count|default:"0" }}</h1>
+                                <h6>Appointments</h6>
+                            </div>
+                        </div>
+                        <!-- Card details end -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xxl-2 col-sm-4">
+                <div class="card mb-3">
+                    <div class="card-body mh-230">
+                        <!-- Card details start -->
+                        <div>
+                            <div class="d-flex flex-column align-items-center">
+                                <div class="icon-box xl bg-success-subtle rounded-5 mb-2 no-shadow">
+                                    <i class="ri-star-line fs-1 text-success"></i>
+                                </div>
+                                <h1 class="text-success">{{ object.reviews.count|default:"0" }}</h1>
+                                <h6>Reviews</h6>
+                            </div>
+                        </div>
+                        <!-- Card details end -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Row ends -->
+
+        <!-- Row starts -->
+        <div class="row gx-3">
+            <div class="col-xl-8 col-sm-12">
+                <!-- Row starts -->
+                <div class="row gx-3">
+                    <div class="col-sm-12">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h5 class="card-title">About</h5>
+                            </div>
+                            <div class="card-body">
+                              <a href="{% url 'doctor:doctor_booking' object.id %}" class="btn float-end btn-primary">
+                                        Book Appointment
+                                    </a>
+                                <p>{{ object.description|default:"No description available." }}</p>
+                                <div class="">
+                                    <h6>Specialized in</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        {% for speciality in object.doctor_specialities.all %}
+                                            <span class="badge bg-primary">{{ speciality.speciality }}</span>
+                                        {% empty %}
+                                            <span class="badge bg-primary">No specialties listed</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <h6>Department</h6>
+                                    <p>{{ object.doctor_department.name|default:"No department specified" }}</p>
+                                </div>
+                                <div class="mt-3">
+                                    <h6>Organization</h6>
+                                    <p>{{ object.organization.name|default:"No organization specified" }}</p>
+                                </div>
+                                <div class="mt-3">
+                                    <h6>Appointment Fee</h6>
+                                    <p>{{ object.appointment_fee|floatformat:2|default:"Not specified" }} USD</p>
+                                </div>
+                                <div class="mt-3">
+
+                                    <h6>Blood Group</h6>
+                                    <p>{{ object.blood_group|default:"Not specified" }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <div class="d-flex float-end gap-1 mb-4 flex-wrap">
+                                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal"
+                                                data-bs-target="#CreateModelForm{{ experience_form_model|get_model_name }}">
+                                            <i class="ri-add-line"></i>Create Doctor Experience
+                                        </button>
+                                        {% model_form_create_detail experience_form_url experience_form experience_form_model %}
+
+                                    </div>
+                                {% endif %}
+                                <h5 class="card-title">Experience</h5>
+                            </div>
+                            <div class="card-body">
+                                {% for experience in object.experiences.all %}
+                                    <div class="d-flex mb-3">
+                                        {% if experience.thumbnail_image %}
+                                            <img src="{{ experience.thumbnail_image.url }}" class="img-4x rounded-2"
+                                                 alt="{{ experience.organization }}">
+                                        {% endif %}
+                                        <div class="ms-3">
+                                            <h6>{{ experience.organization }}</h6>
+                                            <p class="mb-1">{{ experience.designation }}</p>
+                                            <p class="mb-1">{{ experience.start_date|date:"Y-m-d" }}
+                                                {% if experience.end_date %} -
+                                                    {{ experience.end_date|date:"Y-m-d" }}{% else %}
+                                                    (Ongoing){% endif %}</p>
+                                            <p>{{ experience.description|default:"No description provided." }}</p>
+                                        </div>
+                                    </div>
+                                {% empty %}
+                                    <p>No experience records available.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <button type="button" class="btn btn-success btn-sm float-end"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#CreateModelForm{{ services_form_model|get_model_name }}">
+                                        <i class="ri-add-line"></i>Create Doctor Services
+                                    </button>
+                                    {% model_form_create_detail services_form_url services_form services_form_model %}
+                                    <h5 class="card-title">Services</h5>
+                                {% endif %}
+                            </div>
+                            <div class="card-body">
+                                {% for service in object.doctor_services.all %}
+                                    <div class="mb-3">
+                                        <h6>{{ service.service_name }}</h6>
+                                        <p class="mb-1">Speciality: {{ service.speciality.speciality }}</p>
+                                        <p class="mb-1">Price: {{ service.price|floatformat:2|default:"Not specified" }}
+                                            USD</p>
+                                        <p class="mb-1">Duration: {{ service.duration_minutes }} minutes</p>
+                                        <p>{{ service.description|default:"No description provided." }}</p>
+                                    </div>
+                                {% empty %}
+                                    <p>No services available.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <button type="button" class="btn btn-success btn-sm float-end"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#CreateModelForm{{ holiday_form_model|get_model_name }}">
+                                        <i class="ri-add-line"></i>Create Doctor Holidays
+                                    </button>
+                                    {% model_form_create_detail holiday_form_url holiday_form holiday_form_model %}
+                                {% endif %}
+                                <h5 class="card-title">Holidays</h5>
+                            </div>
+                            <div class="card-body">
+                                {% for holiday in object.holidays.all %}
+                                    <div class="mb-3">
+                                        <h6>{{ holiday.date|date:"Y-m-d" }}</h6>
+                                        <p>{{ holiday.reason|default:"No reason provided." }}</p>
+                                    </div>
+                                {% empty %}
+                                    <p>No holidays scheduled.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <button type="button" class="btn btn-success btn-sm float-end"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#CreateModelForm{{ break_form_model|get_model_name }}">
+                                        <i class="ri-add-line"></i>Create Doctor Break
+                                    </button>
+                                    {% model_form_create_detail break_form_url break_form break_form_model %} <h5
+                                        class="card-title">Breaks</h5>
+                                {% endif %}
+                            </div>
+                            <div class="card-body">
+                                {% for break in object.breaks.all %}
+                                    <div class="mb-3">
+                                        <h6>{{ break.type|title }} Break</h6>
+                                        <p class="mb-1">Time: {{ break.start_time|time:"h:i A" }}
+                                            - {{ break.end_time|time:"h:i A" }}</p>
+                                        {% if break.type == 'single_day' %}
+                                            <p>Date: {{ break.date|date:"Y-m-d" }}</p>
+                                        {% endif %}
+                                    </div>
+                                {% empty %}
+                                    <p>No breaks scheduled.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h5 class="card-title">Reviews</h5>
+                            </div>
+                            <div class="card-body">
+                                <!-- Reviews starts -->
+                                <div class="d-grid gap-5">
+                                    {% for review in object.reviews.all|slice:":3" %}
+                                        <div class="d-flex">
+                                            <img src="{{ review.user.profile_image|image_or_placeholder }}"
+                                                 class="img-4x rounded-2" alt="{{ review.user.get_full_name }} Review">
+                                            <div class="ms-3">
+                                                <span class="badge border border-{% if review.rating >= 4 %}primary text-primary{% else %}danger text-danger{% endif %} mb-3">{{ review.rating|floatformat:0 }} Stars</span>
+                                                <h6>{{ review.user.get_full_name }}</h6>
+                                                <p class="mb-2">{{ review.comment|default:"No comment provided." }}</p>
+                                                <p>
+                                                    <i class="ri-thumb-{% if review.rating >= 4 %}up{% else %}down{% endif %}-line"></i>
+                                                    I {% if review.rating >= 4 %}recommend{% else %}do not
+                                                    recommend{% endif %} the doctor.</p>
+                                                <div class="rating-stars">
+                                                    <div class="readonly{{ review.rating }}" title="Rating"
+                                                         style="width: 120px;">
+                                                        {% for i in "12345" %}
+                                                            <img src="
+
+                                                                    {% if i|add:'0' <= review.rating %}{% static 'dashboard/images/star-selected.svg' %}{% else %}{% static 'images/star.svg' %}{% endif %}"
+                                                                 alt="{{ i }}" title="Rating">
+                                                        {% endfor %}
+                                                        <input type="hidden" name="score" value="{{ review.rating }}"
+                                                               readonly="readonly">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% empty %}
+                                        <p>No reviews available.</p>
+                                    {% endfor %}
+                                    {% if object.reviews.count > 3 %}
+                                        <div class="d-grid">
+                                            <button class="btn btn-primary">Load More</button>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <!-- Reviews ends -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Row ends -->
+            </div>
+            <div class="col-xl-4 col-sm-12">
+                <!-- Row starts -->
+                <div class="row gx-3">
+                    <div class="col-xl-12 col-sm-6">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <button type="button" class="btn btn-success btn-sm float-end"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#CreateModelForm{{ availability_form_model|get_model_name }}">
+                                        <i class="ri-add-line"></i> Create Doctor Availability
+                                    </button>
+                                    {% model_form_create_detail availability_form_url availability_form availability_form_model %}
+                                {% endif %}
+                                <h5 class="card-title">Availability</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    {% for availability in object.availability_set.all %}
+                                        <span class="p-2 lh-1 bg-light rounded-2 box-shadow">{{ availability.day_of_week }} - {{ availability.start_time|time:"h:i A" }} - {{ availability.end_time|time:"h:i A" }}
+                                             <a href="{% url 'doctor:doctoravailability_delete' availability.id %}"
+                                                class="btn btn-outline-danger btn-sm remove-item-btn">
+                                                        <i class="ri-close-circle-line"></i>
+                                                    </a>
+                                        </span>
+                                    {% empty %}
+                                        <span class="p-2 lh-1 bg-light rounded-2 box-shadow">No availability listed</span>
+                                    {% endfor %}
+                                </div>
+                                {#                            <a href="{% url 'book_appointment' object.pk %}" class="btn btn-primary">Book Appointment</a>#}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-12 col-sm-6">
+                        <div class="card mb-3 shadow-sm">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <button type="button" class="btn btn-success btn-sm float-end"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#CreateModelForm{{ award_form_model|get_model_name }}">
+                                        <i class="ri-add-line"></i> Create Doctor Award
+                                    </button>
+                                    {% model_form_create_detail award_form_url award_form award_form_model %}
+                                {% endif %}
+                                <h5 class="card-title  mb-0"><i class="ri-trophy-line me-2"></i>Awards &
+                                    Recognitions</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if object.awards.exists %}
+                                    <div class="row g-3">
+                                        {% for award in object.awards.all %}
+                                            <div class="col-md-12 col-lg-12">
+                                                <div class="award-item d-flex align-items-start p-3 bg-light rounded-3 shadow-sm h-100 transition-all hover-shadow position-relative">
+                                                    <div class="icon-box bg-primary-subtle rounded-3 me-3 d-flex align-items-center justify-content-center"
+                                                         style="width: 48px; height: 48px;">
+                                                        <i class="ri-medal-line fs-4 text-primary"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h6 class="mb-1">{{ award.title }}</h6>
+                                                        <p class="text-muted small mb-1">{{ award.date_received|date:"Y-m-d" }}</p>
+                                                        <p class="small mb-0">{{ award.description|default:"No description provided."|truncatewords:20 }}</p>
+                                                    </div>
+
+                                                    <!-- 🗑️ Delete Icon -->
+                                                    <a href="{% url 'doctor:doctoraward_delete' award.id %}"
+                                                       class="btn btn-outline-danger btn-sm position-absolute top-0 end-0 m-2"
+                                                    >
+                                                        <i class="ri-close-circle-line"></i>
+                                                    </a>
+
+                                                    <!-- Modal Tag -->
+                                                    {% model_form_detail_delete award_form_delete_url award award.id %}
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+
+                                    </div>
+                                {% else %}
+                                    <div class="text-center text-muted py-4">
+                                        <i class="ri-trophy-line fs-3"></i>
+                                        <p class="mb-0">No awards listed.</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-12 col-sm-6">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                {% if request.user.role == "owner" %}
+                                    <button type="button" class="btn btn-success btn-sm float-end"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#CreateModelForm{{ clinic_form_model|get_model_name }}">
+                                        <i class="ri-add-line"></i> Create Doctor Award
+                                    </button>
+                                    {% model_form_create_detail clinic_form_url clinic_form clinic_form_model %} <h5
+                                        class="card-title">Clinics</h5>
+                                {% endif %}
+                            </div>
+                            <div class="card-body">
+                                {% for clinic in object.clinics.all %}
+                                    <div class="mb-3">
+                                        <h6>{{ clinic.clinic_name }}</h6>
+                                        <p class="mb-1">Address: {{ clinic.address }}</p>
+                                        <p class="mb-1">City: {{ clinic.city|default:"Not specified" }}</p>
+                                        <p class="mb-1">Country: {{ clinic.country.name|default:"Not specified" }}</p>
+                                        <p class="mb-1">Fee: {{ clinic.fee|floatformat:2|default:"Not specified" }}
+                                            USD</p>
+                                        <p class="mb-1">Location: ({{ clinic.latitude }}, {{ clinic.longitude }})</p>
+{#                                        <h6 class="mt-2">Clinic Timings</h6>#}
+{#                                        <div class="d-flex flex-wrap gap-1">#}
+{#                                            {% for timing in clinic.clinic_timing_set.all %}#}
+{#                                                <span class="p-2 lh-1 bg-light rounded-2 box-shadow">{{ timing.day }} - {{ timing.start_time|time:"h:i A" }} - {{ timing.end_time|time:"h:i A" }}</span>#}
+{#                                            {% empty %}#}
+{#                                                <span class="p-2 lh-1 bg-light rounded-2 box-shadow">No timings listed</span>#}
+{#                                            {% endfor %}#}
+{#                                        </div>#}
+                                    </div>
+                                {% empty %}
+                                    <p>No clinics available.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Row ends -->
+            </div>
+        </div>
+        <!-- Row ends -->
+    </div>
+{% endblock %}

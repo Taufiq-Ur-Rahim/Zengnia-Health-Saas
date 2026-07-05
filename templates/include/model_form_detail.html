@@ -1,0 +1,111 @@
+{% load core_tags %}
+{% load crispy_forms_tags %}
+
+<style>
+    .modal .modal-content {
+        border-radius: 1rem;
+        box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.1);
+    }
+
+    .modal .modal-header {
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .modal .modal-body {
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 2rem;
+        background-color: #fff;
+    }
+
+    .modal .modal-body p {
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        margin: 0;
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    .field-container {
+        border: 1px solid #e9ecef;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        background-color: #fefefe;
+        transition: background-color 0.2s ease-in-out;
+    }
+
+    .field-container:hover {
+        background-color: #f8f9fc;
+    }
+
+    .field-label {
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #000000;
+        margin-bottom: 0.25rem;
+    }
+</style>
+
+<div class="modal fade" id="{{ instance_model_name }}ModelFormDetail{{ instance_id }}" tabindex="-1"
+     aria-labelledby="{{ instance_model_name }}ModelFormDetailLabel{{ instance_id }}" aria-modal="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content">
+            <div class="modal-header p-3">
+
+                <h4 class="card-title mb-0">{{ instance_model_name|capfirst }} Detail</h4><br>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+             {% if not instance.join_url or not instance.start_url %}
+                    <h6 class="text-danger">The Meeting urls Not generated Successfully Kindly add manually</h6>
+                {% endif %}
+                <div class="row g-3">
+                    {% for field in instance.get_detail_fields %}
+                        {% if field in instance|get_long_text_fields %}
+                            <div class="col-md-12">
+                        {% else %}
+                            <div class="col-md-6">
+                        {% endif %}
+                    <div class="field-container">
+                        <div class="field-label"><i class="ti ti-info-circle"></i>&nbsp;{{ field|capfirst }}</div>
+                        <p>{{ instance|get_field_display_value:field }}</p>
+                    </div>
+                    </div>
+                    {% endfor %}
+                    </div>
+                </div>
+                {% if instance.join_url or instance.start_url %}
+                    {% if instance_model_name == 'pharmacistconsultation' %}
+                        {% if request.user == instance.pharmacist %}
+                            <a href="{{ instance.start_url }}" target="_blank" class="btn btn-primary mt-3">
+                                <i class="ti ti-video-plus"></i> Start Meeting
+                            </a>
+                        {% else %}
+                            <a href="{{ instance.join_url }}" target="_blank" class="btn btn-primary mt-3">
+                                <i class="ti ti-video-plus"></i> Join Meeting Now
+                            </a>
+                        {% endif %}
+                    {% endif %}
+
+                    {% if instance_model_name == 'appointmentconsultation' %}
+                        {% if request.user == instance.doctor %}
+                            <a href="{{ instance.start_url }}" target="_blank" class="btn btn-primary mt-3">
+                                <i class="ti ti-video-plus"></i> Start Meeting
+                            </a>
+                        {% else %}
+                            <a href="{{ instance.join_url }}" target="_blank" class="btn btn-primary mt-3">
+                                <i class="ti ti-video-plus"></i> Join Meeting Now
+                            </a>
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>

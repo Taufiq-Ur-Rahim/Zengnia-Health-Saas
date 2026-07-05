@@ -1,0 +1,1001 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Medical History: {{ patient.get_full_name_or_username }}
+{% endblock %}
+
+{% block content_head_title %}
+    <i class="ri-history-line me-2 text-primary"></i>Complete Medical History: {{ patient.get_full_name_or_username }}
+{% endblock %}
+
+{% block css %}
+    <style>
+        .medical-card {
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.2s ease;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+        }
+
+        .medical-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .medical-card .card-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 600;
+            padding: 1rem 1.25rem;
+            color: #333;
+        }
+
+        .medical-card .card-body {
+            padding: 1.25rem;
+        }
+
+        .stats-card {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 1.25rem;
+            height: 100%;
+            text-align: center;
+        }
+
+        .stats-card i {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stats-card .number {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .stats-card .label {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #6c757d;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            transition: all 0.2s;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border-color: transparent;
+            color: #495057;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #495057;
+            border-color: #495057;
+            background: transparent;
+        }
+
+        .badge-medical {
+            padding: 0.35rem 0.65rem;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            background-color: #f8f9fa;
+            color: #495057;
+            border: 1px solid #e0e0e0;
+        }
+
+        .patient-profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f8f9fa;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: #495057;
+            border-top: none;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #495057;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px #495057;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            bottom: -1.5rem;
+            width: 2px;
+            background: #e9ecef;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item i {
+            margin-right: 0.5rem;
+            margin-top: 0.2rem;
+            min-width: 20px;
+        }
+
+        .table-icon {
+            margin-right: 0.5rem;
+            min-width: 20px;
+        }
+
+        /* Icon color classes */
+        .icon-primary {
+            color: #0d6efd;
+        }
+
+        .icon-success {
+            color: #198754;
+        }
+
+        .icon-danger {
+            color: #dc3545;
+        }
+
+        .icon-warning {
+            color: #fd7e14;
+        }
+
+        .icon-info {
+            color: #0dcaf0;
+        }
+
+        .icon-secondary {
+            color: #6c757d;
+        }
+
+        .icon-purple {
+            color: #6f42c1;
+        }
+
+        .icon-pink {
+            color: #d63384;
+        }
+
+        .icon-teal {
+            color: #20c997;
+        }
+
+        .badge-medical {
+            padding: 0.35rem 0.65rem;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            background-color: #147eda00;
+            color: #495057;
+            border: 1px solid #e0e0e0;
+        }
+
+
+
+    </style>
+{% endblock %}
+
+{% block content %}
+
+    <div class="container-fluid">
+        <!-- Patient Header Section -->
+
+{% load static %}
+{% load core_tags %}
+
+<style>
+    .welcome-card {
+        background: linear-gradient(135deg, #1e90ff 0%, #005B94 100%);
+        border-radius: 16px;
+        color: white;
+        padding: 25px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0, 91, 148, 0.2);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .welcome-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        transform: rotate(-15deg);
+    }
+
+    .patient-profile-container {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 auto;
+        margin-right: 20px;
+    }
+
+    .patient-profile-img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .patient-profile-img:hover {
+        transform: scale(1.05);
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .patient-info-container {
+        flex: 1 1 auto;
+        position: relative;
+        z-index: 2;
+        padding: 0 15px;
+    }
+
+    .patient-name {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+    }
+
+    .patient-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .badge-medical {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 20px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+    .badge-medical:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .badge-medical i {
+        margin-right: 5px;
+        font-size: 0.9rem;
+    }
+
+    .patient-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 10px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+    }
+
+    .info-item i {
+        margin-right: 10px;
+        font-size: 1.1rem;
+        min-width: 20px;
+        text-align: center;
+    }
+
+    .stats-container {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 2;
+        margin-left: 15px;
+    }
+
+    .stats-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        min-width: 140px;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .stats-card i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .stats-card .number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .stats-card .label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 992px) {
+        .welcome-card {
+            padding: 20px 15px;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .patient-profile-container {
+            margin-right: 0;
+            margin-bottom: 20px;
+        }
+
+        .patient-info-container {
+            padding: 0;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .patient-name {
+            justify-content: center;
+        }
+
+        .patient-badges {
+            justify-content: center;
+        }
+
+        .stats-container {
+            margin-left: 0;
+            width: 100%;
+            max-width: 250px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .welcome-card {
+            padding: 15px;
+        }
+
+        .patient-profile-img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .patient-name {
+            font-size: 1.5rem;
+        }
+
+        .patient-details {
+            grid-template-columns: 1fr;
+        }
+
+        .stats-card {
+            padding: 15px;
+        }
+
+        .stats-card .number {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="welcome-card align-items-center">
+    <div class="patient-profile-container">
+        <img src="{{ patient.profile_image|image_or_placeholder }}" alt="Profile Image"
+             class="patient-profile-img">
+    </div>
+
+    <div class="patient-info-container">
+        <h2 class="patient-name">
+            <i class="ri-user-line me-2"></i>{{ patient.get_full_name_or_username }}
+        </h2>
+
+        <div class="patient-badges">
+            <span class="badge-medical">
+                <i class="ri-id-card-line"></i>ID: {{ patient.id }}
+            </span>
+            <span class="badge-medical">
+                <i class="ri-genderless-line"></i>{{ patient.get_gender_display }}
+            </span>
+            {% if patient.date_of_birth %}
+                <span class="badge-medical">
+                    <i class="ri-calendar-line"></i>Age: {{ patient.date_of_birth|timesince }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="patient-details">
+            <div class="info-item">
+                <i class="ri-mail-line"></i>
+                <span>{{ patient.email }}</span>
+            </div>
+            <div class="info-item">
+                <i class="ri-phone-line"></i>
+                <span>{{ patient.phone_number|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <i class="ri-calendar-event-line"></i>
+                <span>DOB: {{ patient.date_of_birth|date:"F j, Y"|default:"Not provided" }}</span>
+            </div>
+            <div class="info-item">
+                <i class="ri-user-follow-line"></i>
+                <span>Member since: {{ patient.date_joined|date:"F j, Y" }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div class="stats-card">
+            <i class="ri-hospital-line"></i>
+            <span class="number">{{ encounters|length }}</span>
+            <div class="label text-light">Total Encounters</div>
+        </div>
+    </div>
+</div>
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs mb-4" id="patientTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview"
+                        type="button" role="tab" aria-controls="overview" aria-selected="true">
+                    <i class="ri-dashboard-line me-1 icon-primary"></i> Overview
+                </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="encounters-tab" data-bs-toggle="tab" data-bs-target="#encounters"
+                        type="button" role="tab" aria-controls="encounters" aria-selected="false">
+                    <i class="ri-hospital-line me-1 icon-success"></i> Encounters ({{ encounters|length }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="prescriptions-tab" data-bs-toggle="tab" data-bs-target="#prescriptions"
+                        type="button" role="tab" aria-controls="prescriptions" aria-selected="false">
+                    <i class="ri-capsule-line me-1 icon-info"></i> Prescriptions ({{ prescriptions|length }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="allergies-tab" data-bs-toggle="tab" data-bs-target="#allergies"
+                        type="button" role="tab" aria-controls="allergies" aria-selected="false">
+                    <i class="ri-allergy-line me-1 icon-danger"></i> Allergies ({{ allergies|length }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="medical-records-tab" data-bs-toggle="tab" data-bs-target="#medical-records"
+                        type="button" role="tab" aria-controls="medical-records" aria-selected="false">
+                    <i class="ri-file-text-line me-1 icon-warning"></i> Medical Records ({{ medical_records|length }})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents"
+                        type="button" role="tab" aria-controls="documents" aria-selected="false">
+                    <i class="ri-folder-line me-1 icon-secondary"></i> Documents ({{ medical_documents|length }})
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="patientTabsContent">
+            <!-- Overview Tab -->
+            <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+                <div class="row">
+                    <!-- Stats Cards -->
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card shadow">
+                            <i class="ri-capsule-line icon-info"></i>
+                            <div class="number mt-2">{{ prescriptions|length }}</div>
+                            <div class="label">Prescriptions</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card shadow">
+                            <i class="ri-allergy-line icon-danger"></i>
+                            <div class="number mt-2">{{ allergies|length }}</div>
+                            <div class="label">Allergies</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card shadow">
+                            <i class="ri-file-text-line icon-warning"></i>
+                            <div class="number mt-2">{{ medical_records|length }}</div>
+                            <div class="label">Medical Records</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stats-card shadow">
+                            <i class="ri-folder-line icon-secondary"></i>
+                            <div class="number mt-2">{{ medical_documents|length }}</div>
+                            <div class="label">Documents</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Recent Encounters -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-hospital-line me-2 icon-success"></i>Recent Encounters
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_encounters %}
+                                    {% for encounter in recent_encounters|slice:":3" %}
+                                        <div class="timeline-item">
+                                            <a class="text-primary float-end"
+                                               href="{% url 'ehr:encounter_detail' encounter.id %}"><i
+                                                    class="ri-eye-line"></i>&nbsp;view</a>
+
+                                            <h6 class="mb-1"><i
+                                                    class="ri-calendar-event-line me-1 icon-primary"></i>{{ encounter.encounter_type|title }}
+                                                Visit</h6>
+                                            <p class="mb-1 text-muted small">{{ encounter.encounter_date|date:"M j, Y" }}</p>
+                                            <p class="mb-2">{{ encounter.reason_for_visit|truncatewords:10 }}</p>
+                                            <p class="mb-0 small text-muted"><i class="ri-user-line me-1 icon-info"></i>Doctor:
+                                                {% if encounter.doctor %}
+                                                    {{ encounter.doctor.user.get_full_name_or_username }}{% else %}Not
+                                                    assigned{% endif %}</p>
+
+                                        </div>
+
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        recent encounters found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Medications -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-capsule-line me-2 icon-info"></i>Active Prescriptions</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if active_prescriptions %}
+                                    {% for prescription in active_prescriptions|slice:":3" %}
+                                        <div class="mb-3 pb-3 border-bottom">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <h6 class="mb-0"><i
+                                                        class="ri-medicine-bottle-line me-1 icon-info"></i>{{ prescription.medicine.description }}
+                                                </h6>
+                                                <span class="status-badge bg-light text-dark border">{{ prescription.status }}</span>
+                                            </div>
+                                            <p class="mb-1 small">
+                                                <i class="ri-flask-line me-1 icon-secondary"></i>Dosage: {{ prescription.dosage }}, {{ prescription.frequency }}
+                                            </p>
+                                            <p class="mb-1 small"><i class="ri-time-line me-1 icon-warning"></i>Duration: {{ prescription.duration }}
+                                                days</p>
+                                            <p class="mb-0 small text-muted"><i class="ri-user-line me-1 icon-info"></i>Prescribed
+                                                by: {{ prescription.doctor.user.get_full_name_or_username }}
+                                                on {{ prescription.created_at|date:"M j, Y" }}</p>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        active prescriptions.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Allergies -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-allergy-line me-2 icon-danger"></i>Allergies</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if allergies %}
+                                    {% for allergy in allergies|slice:":3" %}
+                                        <div class="mb-3 pb-3 border-bottom">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <h6 class="mb-0"><i
+                                                        class="ri-alert-line me-1 icon-danger"></i>{{ allergy.substance.description }}
+                                                </h6>
+                                                <span class="status-badge bg-light text-dark border">{{ allergy.get_severity_display }}</span>
+                                            </div>
+                                            <p class="mb-1"><i
+                                                    class="ri-body-scan-line me-1 icon-warning"></i>{{ allergy.reaction }}
+                                            </p>
+                                            <p class="mb-0 small text-muted">
+                                                <i class="ri-calendar-event-line me-1 icon-primary"></i>Onset: {{ allergy.onset_date|date:"M j, Y" }},
+                                                Status: {{ allergy.is_active|yesno:"Active,Inactive" }}</p>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        allergies recorded.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Medical Records -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-file-text-line me-2 icon-warning"></i>Recent Medical
+                                    Records</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_medical_records %}
+                                    {% for record in recent_medical_records|slice:":3" %}
+                                        <div class="mb-3 pb-3 border-bottom">
+                                            <h6 class="mb-1"><i
+                                                    class="ri-file-list-line me-1 icon-warning"></i>{{ record.title }}
+                                            </h6>
+                                            <p class="mb-1 small text-muted"><i
+                                                    class="ri-folders-line me-1 icon-secondary"></i>{{ record.record_type.name }}
+                                                - {{ record.specialty.name }}</p>
+                                            <p class="mb-2">{{ record.description|truncatewords:10 }}</p>
+                                            <p class="mb-0 small text-muted">
+                                                <i class="ri-calendar-line me-1 icon-primary"></i>Date: {{ record.date_performed|date:"M j, Y" }},
+                                                <i class="ri-user-line me-1 icon-info"></i>Created
+                                                by: {{ record.created_by.get_full_name_or_username }}</p>
+                                        </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        medical records found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Encounters Tab -->
+            <div class="tab-pane fade" id="encounters" role="tabpanel" aria-labelledby="encounters-tab">
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-hospital-line me-2 icon-success"></i>All Encounters</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if encounters %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th><i class="ri-calendar-line table-icon icon-primary"></i>Date</th>
+                                                <th><i class="ri-list-check table-icon icon-info"></i>Type</th>
+                                                <th><i class="ri-question-line table-icon icon-warning"></i>Reason</th>
+                                                <th><i class="ri-user-line table-icon icon-info"></i>Doctor</th>
+                                                <th><i class="ri-time-line table-icon icon-secondary"></i>Duration</th>
+                                                <th><i class="ri-time-line table-icon icon-secondary"></i>Action</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for encounter in encounters %}
+                                                <tr>
+                                                    <td>{{ encounter.encounter_date|date:"M j, Y H:i" }}</td>
+                                                    <td>{{ encounter.get_encounter_type_display }}</td>
+                                                    <td>{{ encounter.reason_for_visit|truncatewords:5 }}</td>
+                                                    <td>{% if encounter.doctor %}
+                                                        {{ encounter.doctor.user.get_full_name_or_username }}{% else %}
+                                                        Not assigned{% endif %}</td>
+                                                    <td>
+                                                        {% if encounter.appointment %}
+                                                            {{ encounter.appointment.duration }} minutes
+                                                        {% else %}
+                                                            Not specified
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if perms.ehr.view_encounter %}
+                                                            <a class="text-primary"
+                                                               href="{% url 'ehr:encounter_detail' encounter.id %}"><i
+                                                                    class="ri-eye-line"></i>&nbsp;view</a>
+
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        encounters found for this patient.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prescriptions Tab -->
+            <div class="tab-pane fade" id="prescriptions" role="tabpanel" aria-labelledby="prescriptions-tab">
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-capsule-line me-2 icon-info"></i>Prescription History</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if prescriptions %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th><i class="ri-medicine-bottle-line table-icon icon-info"></i>Medication
+                                                </th>
+                                                <th><i class="ri-flask-line table-icon icon-secondary"></i>Dosage</th>
+                                                <th><i class="ri-repeat-line table-icon icon-primary"></i>Frequency</th>
+                                                <th><i class="ri-time-line table-icon icon-warning"></i>Duration</th>
+                                                <th><i class="ri-number-1 table-icon icon-success"></i>Quantity</th>
+                                                <th><i class="ri-calendar-event-line table-icon icon-primary"></i>Prescribed
+                                                </th>
+                                                <th><i class="ri-list-check table-icon icon-info"></i>Status</th>
+                                                <th><i class="ri-user-line table-icon icon-info"></i>Prescriber</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for prescription in prescriptions %}
+                                                <tr>
+                                                    <td>{{ prescription.medicine.description }}</td>
+                                                    <td>{{ prescription.dosage }}</td>
+                                                    <td>{{ prescription.frequency }}</td>
+                                                    <td>{{ prescription.duration }} days</td>
+                                                    <td>{{ prescription.quantity }}</td>
+                                                    <td>{{ prescription.created_at|date:"M j, Y" }}</td>
+                                                    <td>
+                                                    <span class="status-badge bg-light text-dark border">
+                                                        {{ prescription.status }}
+                                                    </span>
+                                                    </td>
+                                                    <td>{{ prescription.doctor.user.get_full_name_or_username }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        prescriptions found for this patient.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Allergies Tab -->
+            <div class="tab-pane fade" id="allergies" role="tabpanel" aria-labelledby="allergies-tab">
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-allergy-line me-2 icon-danger"></i>Allergies & Adverse
+                                    Reactions</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if allergies %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th><i class="ri-alert-line table-icon icon-danger"></i>Substance</th>
+                                                <th><i class="ri-body-scan-line table-icon icon-warning"></i>Reaction
+                                                </th>
+                                                <th><i class="ri-error-warning-line table-icon icon-danger"></i>Severity
+                                                </th>
+                                                <th><i class="ri-calendar-event-line table-icon icon-primary"></i>Onset
+                                                    Date
+                                                </th>
+                                                <th><i class="ri-list-check table-icon icon-info"></i>Status</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for allergy in allergies %}
+                                                <tr>
+                                                    <td>{{ allergy.substance.description }}</td>
+                                                    <td>{{ allergy.reaction }}</td>
+                                                    <td>{{ allergy.get_severity_display }}</td>
+                                                    <td>{{ allergy.onset_date|date:"M j, Y" }}</td>
+                                                    <td>
+                                                    <span class="status-badge bg-light text-dark border">
+                                                        {{ allergy.is_active|yesno:"Active,Inactive" }}
+                                                    </span>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        allergies recorded for this patient.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Records Tab -->
+            <div class="tab-pane fade" id="medical-records" role="tabpanel" aria-labelledby="medical-records-tab">
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-file-text-line me-2 icon-warning"></i>Medical Records</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if medical_records %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th><i class="ri-file-list-line table-icon icon-warning"></i>Title</th>
+                                                <th><i class="ri-list-check table-icon icon-info"></i>Type</th>
+                                                <th><i class="ri-stethoscope-line table-icon icon-primary"></i>Specialty
+                                                </th>
+                                                <th><i class="ri-file-description-line table-icon icon-secondary"></i>Description
+                                                </th>
+                                                <th><i class="ri-calendar-line table-icon icon-primary"></i>Date</th>
+                                                <th><i class="ri-user-line table-icon icon-info"></i>Created By</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for record in medical_records %}
+                                                <tr>
+                                                    <td>{{ record.title }}</td>
+                                                    <td>{{ record.record_type.name }}</td>
+                                                    <td>{{ record.specialty.name }}</td>
+                                                    <td>{{ record.description|truncatewords:10|default:"—" }}</td>
+                                                    <td>{{ record.date_performed|date:"M j, Y" }}</td>
+                                                    <td>{{ record.created_by.get_full_name_or_username }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        medical records found for this patient.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card medical-card shadow ">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="ri-folder-line me-2 icon-secondary"></i>Medical Documents
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                {% if medical_documents %}
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th><i class="ri-file-text-line table-icon icon-secondary"></i>Document
+                                                </th>
+                                                <th><i class="ri-file-list-line table-icon icon-warning"></i>Related
+                                                    Record
+                                                </th>
+                                                <th><i class="ri-file-description-line table-icon icon-secondary"></i>Description
+                                                </th>
+                                                <th><i class="ri-user-line table-icon icon-info"></i>Uploaded By</th>
+                                                <th><i class="ri-time-line table-icon icon-warning"></i>Uploaded At</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {% for document in medical_documents %}
+                                                <tr>
+                                                    <td>
+                                                        <div class="d-flex align-items-center">
+                                                            <i class="ri-file-text-line me-2 icon-secondary"></i>
+                                                            <a href="{{ document.file.url }}"
+                                                               target="_blank">{{ document.file.name|cut:"medical_records/documents/" }}</a>
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ document.record.title }}</td>
+                                                    <td>{{ document.description|default:"—" }}</td>
+                                                    <td>{{ document.uploaded_by.get_full_name_or_username }}</td>
+                                                    <td>{{ document.uploaded_at|date:"M j, Y H:i" }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                {% else %}
+                                    <p class="text-muted"><i class="ri-information-line me-1 icon-secondary"></i>No
+                                        medical documents found for this patient.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        // Activate the first tab
+        var firstTabEl = document.querySelector('#patientTabs li:first-child button')
+        var firstTab = new bootstrap.Tab(firstTabEl)
+        firstTab.show()
+    </script>
+{% endblock %}

@@ -1,0 +1,469 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Organization List
+{% endblock %}
+
+{% block content_head_title %}
+    Organization List
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-sm mt-3">
+                            <h5 class="card-title mb-3">Select Organization</h5>
+                        </div>
+                    </div>
+                    <form method="get" id="search-form">
+                        <div class="input-group mb-3">
+                            {% for field in filter_form %}
+                                {{ field|add_class:"form-control" }}
+                            {% endfor %}
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fa fa-search"></i> Search
+                            </button>
+                            <!-- Clear Button -->
+                            <button type="button" id="clear-btn" class="btn btn-danger">
+                                <i class="fa fa-brush"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-xxl-9">
+            <div class="card" id="companyList">
+                <div class="card-body">
+                    <div>
+                        <div class="table-responsive table-card mb-3">
+                            <table class="table align-middle table-nowrap mb-0" id="customerTable">
+                                <thead class="table-light">
+                                <tr>
+                                    <th class="sort" data-sort="name" scope="col"></th>
+                                    <th class="sort" data-sort="name" scope="col">Name</th>
+                                    <th class="sort" data-sort="owner" scope="col">Address</th>
+                                    <th class="sort" data-sort="industry_type" scope="col">License</th>
+                                    <th class="sort" data-sort="star_value" scope="col">Pharmacy type</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                                </thead>
+                                <tbody class="list form-check-all">
+                                {% for pharmacy in object_list %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="flex-shrink-0">
+                                                    <img src="{{ pharmacy.thumbnail_image|image_or_placeholder }}"
+                                                         alt=""
+                                                         class="avatar-xxs rounded-circle image_src object-fit-cover"
+                                                         style="height:40px">
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="industry_type">{{ pharmacy.name }}</td>
+                                        <td class="industry_type">{{ pharmacy.address }}</td>
+                                        <td class="industry_type">{{ pharmacy.license_number }}</td>
+                                        <td class="industry_type">{{ pharmacy.pharmacy_type }}</td>
+                                        <td>
+                                            <ul class="list-inline hstack gap-2 mb-0">
+                                                <li class="list-inline-item" data-bs-toggle="tooltip" title="View">
+                                                    <a href="javascript:void(0);"
+                                                       class="view-item-btn"
+                                                       data-id="{{ pharmacy.id }}"
+                                                       data-name="{{ pharmacy.name }}"
+                                                       data-owner="{{ pharmacy.user.get_full_name|default:'-' }}"
+                                                       data-address="{{ pharmacy.address }}"
+                                                       data-phone="{{ pharmacy.phone }}"
+                                                       data-license="{{ pharmacy.license_number }}"
+                                                       data-industry="{{ pharmacy.pharmacy_type }}"
+                                                       data-email="{{ pharmacy.user.email }}"
+                                                       data-website="{{ pharmacy.website|default:'' }}"
+                                                       data-since="{{ pharmacy.created_at|date:'Y-m-d' }}"
+                                                       data-timings='[
+                                                               {% for timing in pharmacy.timings.all %}
+                                                                   {"day":"{{ timing.get_day_of_week_display }}","open":"{{ timing.open_time }}","close":"{{ timing.close_time }}","closed":"{{ timing.is_closed }}"}{% if not forloop.last %},{% endif %}
+                                                               {% endfor %}
+                                                           ]'>
+                                                        <i class="ri-eye-fill align-bottom text-muted"></i>
+                                                    </a>
+
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted">No pharmacies found</td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal fade" id="showModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                         aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                            <div class="modal-content border-0">
+                                <div class="modal-header bg-info-subtle p-3">
+                                    <h5 class="modal-title" id="exampleModalLabel"></h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                                            id="close-modal"></button>
+                                </div>
+                                <form class="tablelist-form" autocomplete="off">
+                                    <div class="modal-body">
+                                        <input type="hidden" id="id-field"/>
+                                        <div class="row g-3">
+                                            <div class="col-lg-12">
+                                                <div class="text-center">
+                                                    <div class="position-relative d-inline-block">
+                                                        <div class="position-absolute bottom-0 end-0">
+                                                            <label for="company-logo-input" class="mb-0"
+                                                                   data-bs-toggle="tooltip" data-bs-placement="right"
+                                                                   title="Select Image">
+                                                                <div class="avatar-xs cursor-pointer">
+                                                                    <div class="avatar-title bg-light border rounded-circle text-muted">
+                                                                        <i class="ri-image-fill"></i>
+                                                                    </div>
+                                                                </div>
+                                                            </label>
+                                                            <input class="form-control d-none" value=""
+                                                                   id="company-logo-input" type="file"
+                                                                   accept="image/png, image/gif, image/jpeg">
+                                                        </div>
+                                                        <div class="avatar-lg p-1">
+                                                            <div class="avatar-title bg-light rounded-circle">
+                                                                <img src="assets/images/users/multi-user.jpg"
+                                                                     id="companylogo-img"
+                                                                     class="avatar-md rounded-circle object-fit-cover"/>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <h5 class="fs-13 mt-3">Company Logo</h5>
+                                                </div>
+                                                <div>
+                                                    <label for="companyname-field" class="form-label">Name</label>
+                                                    <input type="text" id="companyname-field" class="form-control"
+                                                           placeholder="Enter company name" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div>
+                                                    <label for="owner-field" class="form-label">Owner Name</label>
+                                                    <input type="text" id="owner-field" class="form-control"
+                                                           placeholder="Enter owner name" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div>
+                                                    <label for="industry_type-field" class="form-label">Industry
+                                                        Type</label>
+                                                    <select class="form-select" id="industry_type-field">
+                                                        <option value="">Select industry type</option>
+                                                        <option value="Computer Industry">Computer Industry</option>
+                                                        <option value="Chemical Industries">Chemical Industries</option>
+                                                        <option value="Health Services">Health Services</option>
+                                                        <option value="Telecommunications Services">Telecommunications
+                                                            Services
+                                                        </option>
+                                                        <option value="Textiles: Clothing, Footwear">Textiles: Clothing,
+                                                            Footwear
+                                                        </option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div>
+                                                    <label for="star_value-field" class="form-label">Rating</label>
+                                                    <input type="text" id="star_value-field" class="form-control"
+                                                           placeholder="Enter rating" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div>
+                                                    <label for="location-field" class="form-label">Location</label>
+                                                    <input type="text" id="location-field" class="form-control"
+                                                           placeholder="Enter location" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                                <div>
+                                                    <label for="employee-field" class="form-label">Employee</label>
+                                                    <input type="text" id="employee-field" class="form-control"
+                                                           placeholder="Enter employee" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div>
+                                                    <label for="website-field" class="form-label">Website</label>
+                                                    <input type="text" id="website-field" class="form-control"
+                                                           placeholder="Enter website" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div>
+                                                    <label for="contact_email-field" class="form-label">Contact
+                                                        Email</label>
+                                                    <input type="text" id="contact_email-field" class="form-control"
+                                                           placeholder="Enter contact email" required/>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12">
+                                                <div>
+                                                    <label for="since-field" class="form-label">Since</label>
+                                                    <input type="text" id="since-field" class="form-control"
+                                                           placeholder="Enter since" required/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <div class="hstack gap-2 justify-content-end">
+                                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close
+                                            </button>
+                                            <button type="submit" class="btn btn-success" id="add-btn">Add Company
+                                            </button>
+                                            <!-- <button type="button" class="btn btn-success" id="edit-btn">Update</button> -->
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end add modal-->
+
+                    <div class="modal fade zoomIn" id="deleteRecordModal" tabindex="-1"
+                         aria-labelledby="deleteRecordLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="btn-close" id="deleteRecord-close"
+                                            data-bs-dismiss="modal" aria-label="Close" id="btn-close"></button>
+                                </div>
+                                <div class="modal-body p-5 text-center">
+                                    <lord-icon src="https://cdn.lordicon.com/gsqxdxog.json" trigger="loop"
+                                               colors="primary:#405189,secondary:#f06548"
+                                               style="width:90px;height:90px"></lord-icon>
+                                    <div class="mt-4 text-center">
+                                        <h4 class="fs-semibold">You are about to delete a company ?</h4>
+                                        <p class="text-muted fs-14 mb-4 pt-1">Deleting your company will remove all of
+                                            your information from our database.</p>
+                                        <div class="hstack gap-2 justify-content-center remove">
+                                            <button class="btn btn-link link-success fw-medium text-decoration-none material-shadow-none"
+                                                    data-bs-dismiss="modal">
+                                                <i class="ri-close-line me-1 align-middle"></i> Close
+                                            </button>
+                                            <button class="btn btn-danger" id="delete-record">Yes, Delete It!!</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--end delete modal -->
+
+                </div>
+            </div>
+            <!--end card-->
+        </div>
+        <!--end col-->
+        <div class="col-xxl-3">
+            <div class="card" id="company-view-detail">
+                <div class="card-body text-center">
+                    <div class="position-relative d-inline-block">
+                        <div class="avatar-md">
+                            <div class="avatar-title bg-light rounded-circle material-shadow">
+                                <img id="detail-logo" src="{% static 'images/default-logo.png' %}"
+                                     alt="" class="avatar-sm rounded-circle object-fit-cover">
+                            </div>
+                        </div>
+                    </div>
+                    <h5 class="mt-3 mb-1" id="detail-name">Select a pharmacy</h5>
+                    <p class="text-muted" id="detail-owner"></p>
+                    <form id="prescription-form" method="post" action="">
+                        {% csrf_token %}
+                        <input type="hidden" name="pharmacy_id" id="selected-pharmacy-id">
+                        {% if object_list %}
+                            <button type="submit" class="btn btn-primary">Send Prescription Request</button>
+                        {% endif %}
+                    </form>
+
+                </div>
+
+                <div class="card-body">
+                    <h6 class="text-muted text-uppercase fw-semibold mb-3">Information</h6>
+                    <div class="table-responsive table-card">
+                        <table class="table table-borderless mb-0">
+                            <tbody>
+                            <tr>
+                                <td class="fw-medium">License</td>
+                                <td id="detail-license">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium">Phone</td>
+                                <td id="detail-phone">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium">Industry Type</td>
+                                <td id="detail-industry">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium">Address</td>
+                                <td id="detail-address">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium">Contact Email</td>
+                                <td id="detail-email">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium">Website</td>
+                                <td id="detail-website">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium">Since</td>
+                                <td id="detail-since">-</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-medium align-top">Timings</td>
+                                <td id="detail-timings">
+                                    <small class="text-muted">No timings available</small>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--end col-->
+    </div>
+    <div class="row align-items-center mt-3 px-4 pb-4">
+        <div class="col-sm-12 col-md-6">
+            <div class="dataTables_info" id="model-datatables_info" role="status" aria-live="polite">
+                Showing {{ object_list.start_index }} to {{ object_list.end_index }}
+                of {{ object_list.paginator.count }} entries
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-6 d-flex justify-content-md-end justify-content-center mt-2 mt-md-0">
+            <div class="dataTables_paginate paging_simple_numbers" id="model-datatables_paginate">
+                <ul class="pagination mb-0">
+
+
+                    {% if object_list.has_previous %}
+                        <li>
+                                    <span>
+                                        <a class="page-link"
+                                           href="{% relative_url object_list.previous_page_number 'page' request.GET.urlencode %}">
+                                            Previous
+                                        </a>
+                                    </span>
+                        </li>
+                    {% endif %}
+                    <li class="page-link disabled">
+                        <span>Page {{ object_list.number }} of {{ object_list.paginator.num_pages }}.</span>
+                    </li>
+                    {% if object_list.has_next %}
+                        <li>
+                                        <span>
+                                            <a class="page-link"
+                                               href="{% relative_url object_list.next_page_number 'page' request.GET.urlencode %}">
+                                                Next
+                                            </a>
+                                        </span>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const detailFields = {
+                name: document.getElementById("detail-name"),
+                owner: document.getElementById("detail-owner"),
+                address: document.getElementById("detail-address"),
+                license: document.getElementById("detail-license"),
+                phone: document.getElementById("detail-phone"),
+                industry: document.getElementById("detail-industry"),
+                website: document.getElementById("detail-website"),
+                email: document.getElementById("detail-email"),
+                since: document.getElementById("detail-since"),
+                timings: document.getElementById("detail-timings"),
+                logo: document.getElementById("detail-logo"),
+                prescriptionForm: document.getElementById("prescription-form"),
+                selectedPharmacyInput: document.getElementById("selected-pharmacy-id"),
+            };
+
+            // Base URL for the same view (POST to same encounter URL)
+            const prescriptionFormAction = "{% url 'telepharmacy:pharmacies' encounter_id=encounter_id %}";
+
+            function updateDetail(el) {
+                detailFields.name.textContent = el.dataset.name;
+                detailFields.owner.textContent = el.dataset.owner || "-";
+                detailFields.address.textContent = el.dataset.address || "-";
+                detailFields.license.textContent = el.dataset.license || "-";
+                detailFields.phone.textContent = el.dataset.phone || "-";
+                detailFields.industry.textContent = el.dataset.industry || "-";
+                detailFields.website.innerHTML = el.dataset.website
+                    ? `<a href="${el.dataset.website}" target="_blank">${el.dataset.website}</a>`
+                    : "-";
+                detailFields.email.textContent = el.dataset.email || "-";
+                detailFields.since.textContent = el.dataset.since || "-";
+
+                // 🔗 Set pharmacy_id + action
+                detailFields.selectedPharmacyInput.value = el.dataset.id;
+                detailFields.prescriptionForm.action = prescriptionFormAction;
+
+                // 🕒 Timings
+                try {
+                    const timings = JSON.parse(el.dataset.timings || "[]");
+                    if (timings.length > 0) {
+                        let table = `<table class="table table-sm mb-0">`;
+                        timings.forEach(t => {
+                            table += `
+                    <tr>
+                        <td class="text-muted">${t.day}</td>
+                        <td>
+                            ${t.closed === "True" || t.closed === true
+                                ? '<span class="badge bg-danger-subtle text-danger">Closed</span>'
+                                : `${t.open} - ${t.close}`
+                            }
+                        </td>
+                    </tr>`;
+                        });
+                        table += `</table>`;
+                        detailFields.timings.innerHTML = table;
+                    } else {
+                        detailFields.timings.innerHTML = `<small class="text-muted">No timings available</small>`;
+                    }
+                } catch (e) {
+                    detailFields.timings.innerHTML = `<small class="text-muted">Invalid data</small>`;
+                }
+            }
+
+            // Bind click event to all "view" buttons
+            const buttons = document.querySelectorAll(".view-item-btn");
+            buttons.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    updateDetail(this);
+                });
+            });
+
+            // Select first pharmacy by default
+            if (buttons.length > 0) {
+                updateDetail(buttons[0]);
+            }
+        });
+    </script>
+
+{% endblock %}

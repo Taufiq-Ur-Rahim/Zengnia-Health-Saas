@@ -1,0 +1,538 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+    <style>
+        .gt-faq-wrapper-2 {
+            border-radius: 20px;
+            background: #edf6ff;
+            box-shadow: 0px 4px 210px 0px rgba(0, 0, 0, 0.1);
+            padding: 120px 30px;
+            position: relative;
+        }
+
+        .gt-faq-wrapper-2 .accordion .accordion-item .accordion-body {
+            background-color: #ffffff;
+        }
+
+        .gt-faq-wrapper-2 .accordion .accordion-button:not(.collapsed) {
+            background-color: #b5d1ff;
+        }
+    </style>
+    <div class="gt-breadcrumb-wrapper bg-cover"
+         style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+        <div class="container">
+            <div class="gt-page-heading">
+                <div class="gt-breadcrumb-sub-title">
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s"
+                        style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Plans and
+                        <span>Pricing</span></h1>
+                </div>
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s"
+                    style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                    <li>
+                        <a href="#">
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        Plans and Pricing
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <section class="gt-pricing-section-3 fix section-padding bg-cover">
+        <div class="container">
+            <div class="gt-section-title text-center style-3">
+                <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">our
+                    pricing plans</h6>
+                <h2 class="char-animation">
+                    Choose the Right Solution for Your Practice
+                </h2>
+                <p class="mt-2">Whether you need a single solution or the complete Zenara Suite, our pricing is
+                    transparent, flexible, and designed to scale with your practice.</p>
+            </div>
+            <div class="d-flex justify-content-center wow fadeInUp" data-wow-delay=".3s"
+                 style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                <div class="pricing-two__tab">
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="pt-1-tab" data-bs-toggle="tab" data-bs-target="#pt-1"
+                                    type="button" role="tab" aria-controls="pt-1" aria-selected="true">Monthly
+                            </button>
+                            <button class="nav-link" id="pt-2-tab" data-bs-toggle="tab" data-bs-target="#pt-2"
+                                    type="button" role="tab" aria-controls="pt-2" aria-selected="false" tabindex="-1">
+                                Yearly (Save 15%)
+                            </button>
+
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <div class="pricing__tab-content">
+                <div class="shape1">
+                    <img src="{% static 'website/img/new-icon/shape3.png' %}" alt="img">
+                </div>
+                <div class="tab-content" id="nav-tabContent">
+                    <div class="tab-pane fade active show" id="pt-1" role="tabpanel" aria-labelledby="pt-1-tab">
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-6 col-md-6 left_view">
+                                <div class="gt-pricing-box-items pricing-style-3">
+                                    <div class="gradient-bg"></div>
+                                    <div class="gt-pricing-header">
+                                        <h2>
+                                            <sup>$</sup>
+                                            129
+                                            <sub>/provider/mo</sub>
+                                        </h2>
+                                        <span class="sub-texts">Starter</span>
+                                    </div>
+                                    <a href="contact.html" class="gt-theme-btn">
+                                        Get Started
+                                    </a>
+                                    <ul class="gt-pricing-list">
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Single module selection
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Basic support
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Standard integrations
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Up to 5 providers
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Patient portal access
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Basic reporting
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            HIPAA compliant
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Cloud storage
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 col-md-6 top_view">
+                                <div class="gt-pricing-box-items pricing-style-3">
+                                    <div class="gradient-bg"></div>
+                                    <div class="gt-pricing-header">
+                                        <h2>
+                                            <sup>$</sup>
+                                            249
+                                            <sub>/provider/mo</sub>
+                                        </h2>
+                                        <span class="sub-texts">Business</span>
+                                    </div>
+                                    <a href="contact.html" class="gt-theme-btn">
+                                        Get Started
+                                    </a>
+                                    <ul class="gt-pricing-list">
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            3 modules included
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Priority support
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Advanced integrations
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Up to 15 providers
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Custom patient portal
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Advanced analytics
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            EPCS ready
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Dedicated onboarding
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 col-md-6 right_view">
+                                <div class="gt-pricing-box-items pricing-style-3">
+                                    <div class="gradient-bg"></div>
+                                    <div class="gt-pricing-header">
+                                        <h2>
+                                            <sup>$</sup>
+                                            349
+                                            <sub>/provider/mo</sub>
+                                        </h2>
+                                        <span class="sub-texts">Enterprise</span>
+                                    </div>
+                                    <a href="contact.html" class="gt-theme-btn">
+                                        Get Started
+                                    </a>
+                                    <ul class="gt-pricing-list">
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Full suite included
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            24/7 premium support
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            All integrations included
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Unlimited providers
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            White-labeled portal
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            AI-powered analytics
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Enterprise security
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Dedicated account manager
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pt-2" role="tabpanel" aria-labelledby="pt-2-tab">
+                        <div class="row">
+                            <div class="col-xl-4 col-lg-6 col-md-6 left_view">
+                                <div class="gt-pricing-box-items pricing-style-3">
+                                    <div class="gradient-bg"></div>
+                                    <div class="gt-pricing-header">
+                                        <h2>
+                                            <sup>$</sup>
+                                            110
+                                            <sub>/provider/mo</sub>
+                                        </h2>
+                                        <span class="sub-texts">Starter</span>
+                                        <span class="discount-badge">Save 15%</span>
+                                    </div>
+                                    <a href="contact.html" class="gt-theme-btn">
+                                        Get Started
+                                    </a>
+                                    <ul class="gt-pricing-list">
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Single module selection
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Basic support
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Standard integrations
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Up to 5 providers
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Patient portal access
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Basic reporting
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            HIPAA compliant
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Cloud storage
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 col-md-6 top_view">
+                                <div class="gt-pricing-box-items pricing-style-3">
+                                    <div class="gradient-bg"></div>
+                                    <div class="gt-pricing-header">
+                                        <h2>
+                                            <sup>$</sup>
+                                            212
+                                            <sub>/provider/mo</sub>
+                                        </h2>
+                                        <span class="sub-texts">Business</span>
+                                        <span class="discount-badge">Save 15%</span>
+                                    </div>
+                                    <a href="contact.html" class="gt-theme-btn">
+                                        Get Started
+                                    </a>
+                                    <ul class="gt-pricing-list">
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            3 modules included
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Priority support
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Advanced integrations
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Up to 15 providers
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Custom patient portal
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Advanced analytics
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            EPCS ready
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Dedicated onboarding
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-lg-6 col-md-6 right_view">
+                                <div class="gt-pricing-box-items pricing-style-3">
+                                    <div class="gradient-bg"></div>
+                                    <div class="gt-pricing-header">
+                                        <h2>
+                                            <sup>$</sup>
+                                            297
+                                            <sub>/provider/mo</sub>
+                                        </h2>
+                                        <span class="sub-texts">Enterprise</span>
+                                        <span class="discount-badge">Save 15%</span>
+                                    </div>
+                                    <a href="contact.html" class="gt-theme-btn">
+                                        Get Started
+                                    </a>
+                                    <ul class="gt-pricing-list">
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Full suite included
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            24/7 premium support
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            All integrations included
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Unlimited providers
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            White-labeled portal
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            AI-powered analytics
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Enterprise security
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-circle-check"></i>
+                                            Dedicated account manager
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gt-feature-section-2 fix mt-5 bg-cover section  mt-5 bg-light">
+        <div class="gt-faq-wrapper-2">
+            <div class="faq-line">
+                <img src="{% static 'website/img/new-icon/faq-line.png' %}" alt="img">
+            </div>
+            <div class="gt-section-title style-2 text-center mb-0">
+                <h6 class="wow fadeInUp tt-capitalize" style="visibility: visible; animation-name: fadeInUp;">
+                    faq</h6>
+                <h2 class="char-animation">Frequently Asked Questions</h2>
+            </div>
+            <div class="accordion" id="accordionExample2">
+                <div class="accordion-item wow fadeInUp" data-wow-delay=".2s"
+                     style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInUp;">
+                    <h2 class="accordion-header" id="headingOne1">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne1" aria-expanded="false" aria-controls="collapseOne1">
+                            Can I start with just one module?
+                        </button>
+                    </h2>
+                    <div id="collapseOne1" class="accordion-collapse collapse" aria-labelledby="headingOne1"
+                         data-bs-parent="#accordionExample2">
+                        <div class="accordion-body">
+                            <p>
+                                Yes! Many practices start with Telemedicine or Medical Billing and add more modules
+                                over time. Our system is designed to work seamlessly whether you choose one module
+                                or the complete suite.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item wow fadeInUp" data-wow-delay=".4s"
+                     style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInUp;">
+                    <h2 class="accordion-header" id="headingfour2">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapsefour2" aria-expanded="true" aria-controls="collapsefour2">
+                            Is there a discount for the full suite?
+                        </button>
+                    </h2>
+                    <div id="collapsefour2" class="accordion-collapse collapse show" aria-labelledby="headingfour2"
+                         data-bs-parent="#accordionExample2">
+                        <div class="accordion-body">
+                            <p>
+                                Yes — the All-in-One Suite is priced lower than buying each module individually. You
+                                get significant savings while enjoying the benefits of a fully integrated healthcare
+                                ecosystem.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item wow fadeInUp" data-wow-delay=".6s"
+                     style="visibility: visible; animation-delay: 0.6s; animation-name: fadeInUp;">
+                    <h2 class="accordion-header" id="headingTwo3">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo3" aria-expanded="false" aria-controls="collapseTwo3">
+                            How does pricing work for staff members?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo3" class="accordion-collapse collapse" aria-labelledby="headingTwo3"
+                         data-bs-parent="#accordionExample2">
+                        <div class="accordion-body">
+                            <p>
+                                Provider logins are billed per month; staff logins (nurses, administrative
+                                personnel, pharmacists) are included or billed at a significantly lower rate.
+                                Contact us for specific staffing pricing based on your practice size.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item wow fadeInUp" data-wow-delay=".7s"
+                     style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+                    <h2 class="accordion-header" id="headingthree4">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapsethree4" aria-expanded="false"
+                                aria-controls="collapsethree4">
+                            Do you support enterprise pricing for hospitals?
+                        </button>
+                    </h2>
+                    <div id="collapsethree4" class="accordion-collapse collapse" aria-labelledby="headingthree4"
+                         data-bs-parent="#accordionExample2">
+                        <div class="accordion-body">
+                            <p>
+                                Yes — hospitals and multi-location clinics can get custom enterprise pricing with
+                                volume discounts, dedicated infrastructure, and specialized support services
+                                tailored to large healthcare organizations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item wow fadeInUp" data-wow-delay=".9s"
+                     style="visibility: visible; animation-delay: 0.9s; animation-name: fadeInUp;">
+                    <h2 class="accordion-header" id="headingthree1">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapsethree1" aria-expanded="false"
+                                aria-controls="collapsethree1">
+                            What's included in the onboarding process?
+                        </button>
+                    </h2>
+                    <div id="collapsethree1" class="accordion-collapse collapse" aria-labelledby="headingthree1"
+                         data-bs-parent="#accordionExample2">
+                        <div class="accordion-body">
+                            <p>
+                                Our onboarding includes system configuration, data migration assistance, staff
+                                training, and go-live support. Most practices are fully operational within 2-4
+                                weeks, depending on size and complexity. Enterprise plans include dedicated
+                                onboarding specialists.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+
+
+
+{% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+        <h2 class="char-animation">
+            Start With What You Need. Grow Into the Full Suite.
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;"> Zenara gives you the freedom to
+        choose only the solutions you need today — and the flexibility to expand into a complete platform tomorrow.</p>
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s"
+         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+        <a href="{% url 'website:request_demo' %}" class="gt-theme-btn style-3 bg-header">Request a Demo</a>
+        <a href="contact.html" class="gt-theme-btn style-3">Start Free Trial</a>
+    </div>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            14-day free trial
+        </li>
+    </ul>
+{% endblock %}

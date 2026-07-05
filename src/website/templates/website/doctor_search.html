@@ -1,0 +1,290 @@
+{% extends "website/base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <!-- Breadcrumb Section Start -->
+        <div class="breadcrumb-area bg-ash">
+            <div class="breadcrumb-wrap bg-f bg-3 position-relative z-1 round-20">
+                <img src="assets/img/breadcrumb/br-shape-1.png" alt="Shape" class="br-shape-one position-absolute z-1 bounce">
+                <img src="assets/img/breadcrumb/br-shape-2.png" alt="Shape" class="br-shape-two position-absolute z-1 rotate">
+                <div class="container">
+                    <h2 class="section-title fw-bold text-white text-center mb-13">Doctors Search</h2>
+                    <ul class="br-menu text-center list-unstyled mb-0">
+                        <li class="position-relative fs-xx-14 d-inline-block"><a href="index.html">Home</a></li>
+                        <li class="position-relative fs-xx-14 d-inline-block">Doctors Search</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- Breadcrumb Section End -->
+
+        <!-- Doctor Search Section Start -->
+        <div class="container style-one pt-120 pb-90">
+            <div class="filter-box style-one round-20">
+                <form action="#" class="form-wrapper">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="form-group mb-25">
+                                <label for="name" class="text-title fw-medium fs-xx-14 d-block mb-13">Name</label>
+                                <input type="text" placeholder="Type A Name" class="fs-xx-14 w-100 ht-56 round-10 bg-ash text-para border-0" name="name" id="name">
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="form-group mb-25">
+                                <label for="service_name" class="text-title fs-xx-14 fw-medium d-block mb-13">Services</label>
+                                <select name="service_name" id="service_name" class="fs-xx-14 w-100 ht-56 round-10 bg-ash text-para border-0">
+                                    <option value="0">Select Services</option>
+                                    <option value="1">Cardiology</option>
+                                    <option value="2">Oncology</option>
+                                    <option value="3">Gastrology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="form-group mb-25">
+                                <label for="facility_name" class="text-title fs-xx-14 fw-medium d-block mb-13">Facility</label>
+                                <select name="facility_name" id="facility_name" class="fs-xx-14 w-100 ht-56 round-10 bg-ash text-para border-0">
+                                    <option value="0">Select Facility</option>
+                                    <option value="1">Cardiology</option>
+                                    <option value="2">Oncology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="form-group mb-25">
+                                <label for="location" class="text-title  fs-xx-14 fw-medium d-block mb-13">Location</label>
+                                <input type="text" placeholder="Type City Name" class="fs-xx-14 w-100 ht-56 round-10 bg-ash text-para border-0" name="location" id="location">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-end">
+                        <div class="col-lg-9">
+                            <ul class="search-tag list-unstyled mb-0">
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test1" name="radio-group" checked>
+                                    <label for="test1">Family Medicine</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test2" name="radio-group">
+                                    <label for="test2">Nerusurgery</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test3" name="radio-group">
+                                    <label for="test3">Dentist</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test4" name="radio-group">
+                                    <label for="test4">Pediatrics</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test5" name="radio-group">
+                                    <label for="test5">Chief Surgeon</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test6" name="radio-group">
+                                    <label for="test6">Cardiologist</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test7" name="radio-group">
+                                    <label for="test7">Dermatologist</label>
+                                </li>
+                                <li class="position-relative fs-xx-14">
+                                    <input type="radio" id="test1" name="radio-group">
+                                    <label for="test1">Neurologist</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-3 text-lg-end">
+                            <button href="about.html" class="btn style-two d-inline-block font-secondary fw-bold position-relative z-1 round-10 mt-2">
+                                <span>Search Now
+                                    <img src="assets/img/icons/right-arrow-white.svg" alt="Icon" class="transition icon-left">
+                                </span>
+                                <img src="assets/img/icons/right-arrow-white.svg" alt="Icon" class="transition icon-right">
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="row justify-content-center pt-120">
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-1.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Demetrius Wright</a></h3>
+                            <span>Family Medicine</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-2.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Patrick Smith</a></h3>
+                            <span>Neurosurgery</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-3.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Patrick Smith</a></h3>
+                            <span>Neurology</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-4.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Brenton Ottinger</a></h3>
+                            <span>Dentristy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-5.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Elaine Maloni</a></h3>
+                            <span>Cheif Surgeon</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-6.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Robert Schrock</a></h3>
+                            <span>Cardiologist</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-7.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Joshua Searle</a></h3>
+                            <span>Neurologist</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xxl-3 col-xl-4 col-lg-4 col-md-6">
+                    <div class="doctor-card style-three mb-30 round-20">
+                        <div class="doctor-img position-relative round-10 mb-32">
+                            <img src="assets/img/doctors/doctor-8.jpg" alt="Image" class="round-10">
+                            <ul class="social-profile list-unstyled mb-0 position-absolute transition">
+                                <li><a href="https://www.facebook.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-facebook-fill"></i></a></li>
+                                <li><a href="https://x.com/?lang=en" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-twitter-x-line"></i></a></li>
+                                <li><a href="https://www.instagram.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-instagram-fill"></i></a></li>
+                                <li><a href="https://www.linkedin.com/" target="_blank" class="d-flex flex-column align-items-center justify-content-center round-5 transition"><i class="ri-linkedin-fill"></i></a></li>
+                            </ul>
+                        </div>
+                        <div class="doctor-info text-center">
+                            <h3 class="fs-24 fw-extrabold mb-13"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Benita James</a></h3>
+                            <span>Dermatologist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Doctor Search Section End -->
+
+        <!-- Appointment Section Start -->
+        <div class="appointment-area style-one bg-f position-relative z-1 ptb-120 round-20">
+            <div class="container style-one">
+                <div class="row align-items-end">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="appointment-content">
+                            <h6 class="section-subtitle style-two fw-semibold font-primary d-inline-block text_primary position-relative mb-15" data-aos="fade-up" data-aos-duration="1100" data-aos-delay="200">BOOK APPOINTMENT</h6>
+                            <h2 class="section-title title-anim fw-black text-title me-xxl-5 mb-15" data-aos="fade-up" data-aos-duration="1100" data-aos-delay="300">Request Your Appointment</h2>
+                            <p class="fs-xx-14 text-title" data-aos="fade-up" data-aos-duration="1100" data-aos-delay="300">Our medical center we are committed to delivering exceptional healthcare services tailored to meet the needs of every patient and staffed by highly skilled</p>
+                            <div class="btn-wrap d-flex flex-wrap align-items-center">
+                                <a href="appointment-booking.html" class="btn style-two font-secondary fw-semibold position-relative z-1 round-10">
+                                    <span>Make An Appointment
+                                        <img src="assets/img/icons/right-arrow-white.svg" alt="Icon" class="transition icon-left">
+                                    </span>
+                                    <img src="assets/img/icons/right-arrow-white.svg" alt="Icon" class="transition icon-right">
+                                </a>
+                                <a class="play-video d-flex align-items-center" data-fslightbox="" href="https://www.youtube.com/watch?v=u31qwQUeGuM">
+                                    <span class="play-icon d-flex flex-column justify-content-center align-items-center rounded-circle text-white bg_primary"><i class="ri-play-mini-fill"></i></span>
+                                    <span class="fs-xx-14 font-secondary fw-bold text-title">How It Works</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="book-doctor bg-ash d-flex flex-wrap align-items-center round-10 ms-lg-auto">
+                            <div class="doctor-img rounded-circle">
+                                <img src="assets/img/about/doctor-2.jpg" alt="Doctor" class="rounded-circle">
+                            </div>
+                            <div class="doctor-info">
+                                <h3 class="fs-22 fw-bold"><a href="doctor-details.html" class="text-title hover-text-primary">Dr. Forrest Castello</a></h3>
+                                <span class="fs-xx-14 d-block">Founder & CEO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Appointment Section End -->
+
+{% endblock content %}
+

@@ -1,0 +1,975 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% block content %}
+	<!-- Breadcrumb Section Start -->
+    <div class="breadcrumb-area bg-ash">
+        <div class="breadcrumb-wrap bg-f bg-4 position-relative z-1 round-20">
+            <img src="{% static 'website/img/breadcrumb/br-shape-1.png' %}" alt="Shape"
+                 class="br-shape-one position-absolute z-1 bounce">
+            <img src="{% static 'website/img/breadcrumb/br-shape-2.png' %}" alt="Shape"
+                 class="br-shape-two position-absolute z-1 rotate">
+            <div class="container">
+                <h2 class="section-title fw-bold text-white text-center mb-13">Appointment Booking</h2>
+                <ul class="br-menu text-center list-unstyled mb-0">
+                    <li class="position-relative fs-xx-14 d-inline-block"><a href="index.html">Home</a></li>
+                    <li class="position-relative fs-xx-14 d-inline-block">Appointment Booking</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+	<!-- Wrap main content like other templates to keep layout / breadcrumb behavior consistent -->
+	<div class="main-wrapper">
+		<div class="container style-one ptb-120">
+			<div class="row">
+				<div class="col-xl-8 pe-xxl-4">
+					<div class="form-box style-two round-20">
+						<!-- Steps header: align markup with site vibe (profile-step) -->
+						<div class="booking-wizard mb-4">
+							<ul class="form-wizard-steps d-flex align-items-center justify-content-between list-unstyled mb-0">
+								<li class="progress-active">
+									<div class="profile-step">
+										<span class="multi-steps">1</span>
+										<div class="step-section"><h6>Specialty</h6></div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">2</span>
+										<div class="step-section"><h6>Appointment Type</h6></div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">3</span>
+										<div class="step-section"><h6>Date & Time</h6></div>
+									</div>
+								</li>
+								<li>
+									<div class="profile-step">
+										<span class="multi-steps">4</span>
+										<div class="step-section"><h6>Patient Info</h6></div>
+									</div>
+								</li>
+							</ul>
+						</div>
+
+						<form id="booking-form" method="post" action="" class="form-wrapper" data-doctor-id="{{ doctor.id|default:0 }}">
+							{% csrf_token %}
+							<!-- Fieldset 1: Specialty & Services -->
+							<fieldset class="booking-step" style="display:block;">
+								<h3 class="fs-20 fw-extrabold text-title mb-3">1. Select Specialty & Services</h3>
+
+								<div class="form-group mb-3">
+									<label class="form-label">Specialty</label>
+									<select id="specialty-select" class="select w-100 ht-50 bg-ash round-10 text-para border-0" onchange="loadServices(this.value)">
+										<option value="">-- Choose a specialty --</option>
+										{% for specialty in specialities %}
+											<option value="{{ specialty.id }}">{{ specialty.speciality }}</option>
+										{% endfor %}
+									</select>
+								</div>
+
+								<h6 class="mb-2">Services (pick one or more)</h6>
+								<div class="row mb-3" id="services-container">
+									<div class="col-12"><p class="text-muted">Please select a specialty to see available services.</p></div>
+								</div>
+
+								<div class="d-flex justify-content-between">
+									<button type="button" class="btn btn-md btn-dark prev_btns disabled">Back</button>
+									<button type="button" class="btn btn-md btn-primary-gradient next_btns">Next: Appointment Type</button>
+								</div>
+							</fieldset>
+
+							<!-- Fieldset 2: Appointment Type -->
+							<fieldset style="display:none; margin-bottom:20px;">
+								<h3 class="fs-20 fw-extrabold text-title mb-3">2. Appointment Type</h3>
+								<div class="row mb-3">
+									<div class="col-xl col-md-3 col-sm-4">
+										<div class="radio-select text-center">
+											<input class="form-check-input ms-0 mt-0" name="service2" type="radio" id="service7" checked>
+											<label class="form-check-label" for="service7">
+												<i class="isax isax-hospital5"></i>
+												<span class="service-title d-block">Clinic</span>
+											</label>
+										</div>
+									</div>
+									<div class="col-xl col-md-3 col-sm-4">
+										<div class="radio-select text-center">
+											<input class="form-check-input ms-0 mt-0" name="service2" type="radio" id="service8">
+											<label class="form-check-label" for="service8">
+												<i class="isax isax-video5"></i>
+												<span class="service-title d-block">Video Call</span>
+											</label>
+										</div>
+									</div>
+									<div class="col-xl col-md-3 col-sm-4">
+										<div class="radio-select text-center">
+											<input class="form-check-input ms-0 mt-0" name="service2" type="radio" id="service9">
+											<label class="form-check-label" for="service9">
+												<i class="isax isax-call5"></i>
+												<span class="service-title d-block">Audio Call</span>
+											</label>
+										</div>
+									</div>
+								</div>
+
+								<div class="d-flex justify-content-between">
+									<button type="button" class="btn btn-md btn-dark prev_btns">Back</button>
+									<button type="button" class="btn btn-md btn-primary-gradient next_btns">Next: Date & Time</button>
+								</div>
+							</fieldset>
+
+							<!-- Fieldset 3: Date & Time (dynamic) -->
+							<fieldset style="display:none; margin-bottom:20px;">
+								<h3 class="fs-20 fw-extrabold text-title mb-3">3. Date & Time</h3>
+
+								<div class="row">
+									<div class="col-md-5">
+										<div class="form-group mb-3">
+											<label class="form-label">Select Date</label>
+											<input type="date" id="appointment_date" class="w-100 ht-50 bg-ash round-10 text-para border-0">
+										</div>
+									</div>
+									<div class="col-md-7">
+										<div class="card booking-wizard-slots">
+											<div class="card-body">
+												<div id="slots-loading" class="text-center py-4" style="display: none;">
+													<div class="spinner-border spinner-border-sm text-primary" role="status">
+														<span class="visually-hidden">Loading...</span>
+													</div>
+													<p class="mt-2 mb-0 text-muted">Loading available slots...</p>
+												</div>
+
+												<div id="no-slots" class="text-center py-4" style="display: none;">
+													<i class="isax isax-calendar-remove text-muted fs-48 mb-3"></i>
+													<h6 class="text-muted">No slots available</h6>
+													<p class="text-muted mb-0">Please select a different date or check back later.</p>
+												</div>
+
+												<div id="time-slots-container" style="display:none;">
+													<div class="time-period" id="morning-slots" style="display: none;">
+														<div class="book-title"><h6 class="fs-14 mb-2">Morning</h6></div>
+														<div class="token-slot mt-2 mb-2" id="morning-slots-container"></div>
+													</div>
+													<div class="time-period" id="afternoon-slots" style="display: none;">
+														<div class="book-title"><h6 class="fs-14 mb-2">Afternoon</h6></div>
+														<div class="token-slot mt-2 mb-2" id="afternoon-slots-container"></div>
+													</div>
+													<div class="time-period" id="evening-slots" style="display: none;">
+														<div class="book-title"><h6 class="fs-14 mb-2">Evening</h6></div>
+														<div class="token-slot mt-2 mb-2" id="evening-slots-container"></div>
+													</div>
+												</div>
+
+												<div id="default-message" class="text-center py-4">
+													<i class="isax isax-calendar text-muted fs-48 mb-3"></i>
+													<h6 class="text-muted">Select a date</h6>
+													<p class="text-muted mb-0">Please select a date from the calendar to view available time slots.</p>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="d-flex justify-content-between mt-3">
+									<button type="button" class="btn btn-md btn-dark prev_btns">Back</button>
+									<button type="button" class="btn btn-md btn-primary-gradient next_btns">Next: Patient Info</button>
+								</div>
+							</fieldset>
+
+							<!-- Fieldset 4: Patient Info (kept) -->
+							<fieldset style="display:none; margin-bottom:20px;">
+								<h3 class="fs-20 fw-extrabold text-title mb-3">4. Patient Information</h3>
+
+								<div class="row">
+									<div class="col-md-6 mb-3">
+										<label class="form-label">First Name</label>
+										<input type="text" name="first_name" class="w-100 ht-50 bg-ash round-10 text-para border-0 px-3" placeholder="First name">
+									</div>
+									<div class="col-md-6 mb-3">
+										<label class="form-label">Last Name</label>
+										<input type="text" name="last_name" class="w-100 ht-50 bg-ash round-10 text-para border-0 px-3" placeholder="Last name">
+									</div>
+									<div class="col-md-6 mb-3">
+										<label class="form-label">Phone</label>
+										<input type="tel" name="phone_number" class="w-100 ht-50 bg-ash round-10 text-para border-0 px-3" placeholder="+1 555 5555">
+									</div>
+									<div class="col-md-6 mb-3">
+										<label class="form-label">Email</label>
+										<input type="email" name="email" class="w-100 ht-50 bg-ash round-10 text-para border-0 px-3" placeholder="email@example.com">
+									</div>
+									<div class="col-12 mb-3">
+										<label class="form-label">Reason for Visit</label>
+										<textarea name="reason_for_visit" class="w-100 round-10 bg-ash text-para border-0 resize-0 ht-120 px-3" placeholder="Optional notes..."></textarea>
+									</div>
+								</div>
+
+								<div class="d-flex justify-content-between">
+									<button type="button" class="btn btn-md btn-dark prev_btns">Back</button>
+									<button type="button" id="confirm-pay-btn" class="btn btn-md btn-primary-gradient">Confirm & Pay</button>
+								</div>
+							</fieldset>
+
+							<!-- Hidden inputs to mirror the other booking page -->
+							<input type="hidden" name="selected_specialty" id="selected_specialty" value="">
+							<input type="hidden" name="selected_services" id="selected_services" value="">
+							<input type="hidden" name="selected_appointment_type" id="selected_appointment_type" value="">
+							<input type="hidden" name="selected_date" id="selected_date" value="">
+							<input type="hidden" name="selected_time" id="selected_time" value="">
+							<input type="hidden" name="selected_slot_datetime" id="selected_slot_datetime" value="">
+						</form>
+					</div>
+				</div>
+
+				<!-- Sidebar summary (kept; slight class alignment) -->
+				<div class="col-xl-4">
+					<aside class="sidebar me-xxl-3">
+						<div class="sidebar-widget category-widget round-20 p-4 bg-ash">
+							<h3 class="sidebar-widget-title fs-24 fw-extrabold text-title mb-3">Booking Summary</h3>
+							<div class="mb-3">
+								<h6 class="fs-16 fw-semibold mb-2">Appointment</h6>
+								<ul class="list-unstyled mb-0">
+									<li class="d-flex justify-content-between"><span>Doctor</span><span id="side-doctor">{{ doctor.user.get_full_name }}</span></li>
+									<li class="d-flex justify-content-between"><span>Type</span><span id="side-appointment-type">Clinic</span></li>
+									<li class="d-flex justify-content-between"><span>Date</span><span id="side-date">—</span></li>
+									<li class="d-flex justify-content-between"><span>Time</span><span id="side-time">—</span></li>
+								</ul>
+							</div>
+
+							<div class="mb-3">
+								<h6 class="fs-16 fw-semibold mb-2">Chosen Services</h6>
+								<ul id="side-services" class="list-unstyled mb-3"></ul>
+								<div class="d-flex justify-content-between fw-bold"><span>Total</span><span id="side-total">$0.00</span></div>
+							</div>
+
+{#							<button class="btn btn-md btn-primary-gradient d-block w-100" type="button" id="confirm-pay-btn">Confirm & Pay</button>#}
+						</div>
+					</aside>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- /main-wrapper -->
+
+	<!-- Optimized CSS -->
+	<style>
+		/* Consolidated timeline styles */
+		.profile-step{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+			
+        }
+        .form-wizard-steps {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 8px 12px;
+			position: relative;
+		}
+		.form-wizard-steps li {
+			flex: 1;
+			text-align: center;
+			position: relative;
+			pointer-events: none; /* Prevent interaction */
+		}
+		.form-wizard-steps li::after {
+			content: '';
+			position: absolute;
+			height: 4px;
+			top: 40%;
+			left: 50%;
+			right: -50%;
+			background: #e6eef3;
+			transform: translateY(-50%);
+			z-index: -1;
+		}
+		.form-wizard-steps li:last-child::after {
+			display: none;
+		}
+		.form-wizard-steps li.completed::after {
+			background: linear-gradient(90deg, #3b82f6, #60a5fa);
+		}
+		.form-wizard-steps li .multi-steps {
+			width: 42px;
+			height: 42px;
+			border-radius: 50%;
+			background: #eef3f8;
+			color: #3b82f6;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-weight: 700;
+			font-size: 15px;
+			position: relative;
+			z-index: 1;
+		}
+		.form-wizard-steps li.completed .multi-steps {
+			background: linear-gradient(180deg, #3b82f6, #60a5fa);
+			color: #fff;
+		}
+		.form-wizard-steps li .step-section h6 {
+			font-size: 13px;
+			margin: 0;
+			color: #6b7280;
+		}
+		.form-wizard-steps li.completed .step-section h6 {
+			color: #0f172a;
+			font-weight: 600;
+		}
+
+		/* Consolidated service-item styles */
+		.service-item {
+			cursor: pointer;
+			display: flex;
+			align-items: flex-start;
+			gap: 12px;
+			padding: 18px;
+			border-radius: 10px;
+			border: 1px solid #eef3f7;
+			background: #fbfdff;
+			transition: box-shadow 0.18s ease, transform 0.12s ease;
+		}
+		.service-item.selected {
+			border-color: #3b82f6;
+			background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%);
+		}
+		.service-item .svc-checkbox {
+			width: 20px;
+			height: 20px;
+			border-radius: 4px;
+			border: 1px solid #cbd6de;
+			background: #fff;
+			position: relative;
+			flex-shrink: 0;
+		}
+		.service-item.selected .svc-checkbox { background: #3b82f6; border-color:#3b82f6; }
+		.service-item.selected .svc-checkbox::after {
+			content: '';
+			position: absolute;
+			left: 5px;
+			top: 2px;
+			width: 6px;
+			height: 12px;
+			border: 2px solid #fff;
+			border-top: 0; border-left: 0;
+			transform: rotate(45deg);
+		}
+
+		/* Consolidated visit-btns styles */
+		.visit-btns {
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			padding: 10px 12px;
+			border-radius: 8px;
+			border: 1px solid #e6eef3;
+			background: #fff;
+			transition: all 0.14s ease;
+		}
+		.visit-btns.active {
+			background: #eaf2ff;
+			border-color: #3b82f6;
+		}
+		/* Hide time radio dot like appointment type tiles */
+		.slot-radio { display: none; }
+
+		/* Fallback for gradient button */
+		.btn-primary-gradient {
+			background: linear-gradient(90deg, #3b82f6, #60a5fa);
+			color: #fff;
+			border: 0;
+		}
+		.btn-primary-gradient:hover { filter: brightness(0.95); color:#fff; }
+
+		/* Appointment type tiles */
+		.radio-select .form-check-input { display: none; }
+		.radio-select .form-check-label {
+			display: block;
+			padding: 16px;
+			border: 1px solid #e6eef3;
+			border-radius: 10px;
+			background: #fff;
+			cursor: pointer;
+			transition: all .14s ease;
+		}
+		.radio-select .form-check-input:checked + .form-check-label {
+			border-color: #3b82f6;
+			background: #eaf2ff;
+		}
+	</style>
+
+	<!-- Optimized Scripts -->
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			const form = document.getElementById('booking-form');
+			const fieldsets = Array.from(form.querySelectorAll('fieldset'));
+			let currentStep = 0;
+
+			// Update timeline steps
+			const updateWizardSteps = (index) => {
+				document.querySelectorAll('.form-wizard-steps li').forEach((step, i) => {
+					step.classList.toggle('completed', i < index);
+					step.classList.toggle('progress-active', i === index);
+				});
+			};
+
+			// Show the current step
+			const showStep = (index) => {
+				fieldsets.forEach((fieldset, i) => {
+					fieldset.style.display = i === index ? 'block' : 'none';
+				});
+				updateWizardSteps(index);
+			};
+
+			// Navigate between steps
+			const navigate = (direction) => {
+				const newStep = currentStep + direction;
+				if (direction > 0) {
+					// validate current fieldset before moving forward
+					if (!validateFieldset(currentStep)) return;
+				}
+				if (newStep >= 0 && newStep < fieldsets.length) {
+					currentStep = newStep;
+					showStep(currentStep);
+				}
+			};
+
+			function validateFieldset(stepIndex) {
+				// remove old alerts
+				fieldsets[stepIndex].querySelectorAll('.booking-error-alert').forEach(a => a.remove());
+				const errors = [];
+				if (stepIndex === 0) {
+					const spec = document.getElementById('specialty-select');
+					if (!spec || !spec.value) errors.push('Please select a specialty');
+					if (!document.querySelector('input[name="services[]"]:checked')) errors.push('Please select at least one service');
+				}
+				if (stepIndex === 1) {
+					if (!document.querySelector('input[name="service2"]:checked')) errors.push('Please select an appointment type');
+				}
+				if (stepIndex === 2) {
+					const dateVal = document.getElementById('selected_date')?.value || '';
+					const timeVal = document.getElementById('selected_time')?.value || document.getElementById('selected_slot_datetime')?.value || '';
+					if (!dateVal) errors.push('Please select an appointment date');
+					if (!timeVal) errors.push('Please select an appointment time');
+				}
+				if (stepIndex === 3) {
+					const first = document.querySelector('[name="first_name"]')?.value?.trim();
+					const last = document.querySelector('[name="last_name"]')?.value?.trim();
+					const phone = document.querySelector('[name="phone_number"]')?.value?.trim();
+					const email = document.querySelector('[name="email"]')?.value?.trim();
+					if (!first) errors.push('First Name is required');
+					if (!last) errors.push('Last Name is required');
+					if (!phone) errors.push('Phone Number is required');
+					if (!email) errors.push('Email Address is required');
+					if (email) {
+						const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+						if (!emailPattern.test(email)) errors.push('Please enter a valid email address');
+					}
+				}
+				if (errors.length) {
+					const html = `\n<div class="alert alert-danger alert-dismissible fade show booking-error-alert" role="alert">\n<strong>Please fix the following errors:</strong>\n<ul class="mb-0 mt-2">${errors.map(e=>`<li>${e}</li>`).join('')}</ul>\n<button type="button" class="btn-close" data-bs-dismiss="alert"></button>\n</div>`;
+					fieldsets[stepIndex].insertAdjacentHTML('afterbegin', html);
+					fieldsets[stepIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+					return false;
+				}
+				return true;
+			}
+
+			// Bind navigation buttons
+			document.querySelectorAll('.next_btns').forEach((btn) => {
+				btn.addEventListener('click', () => navigate(1));
+			});
+			document.querySelectorAll('.prev_btns').forEach((btn) => {
+				btn.addEventListener('click', () => navigate(-1));
+			});
+
+			// Service selection
+			const servicesContainer = document.getElementById('services-container');
+			if (servicesContainer) {
+				servicesContainer.addEventListener('click', (e) => {
+					const serviceItem = e.target.closest('.service-item');
+					if (serviceItem) {
+						serviceItem.classList.toggle('selected');
+						const checkbox = serviceItem.querySelector('input[type="checkbox"]');
+						if (checkbox) checkbox.checked = serviceItem.classList.contains('selected');
+						// keep hidden fields in sync if updateHiddenFields exists
+						if (typeof updateHiddenFields === 'function') updateHiddenFields();
+						if (typeof updateSummary === 'function') updateSummary();
+					}
+				});
+			}
+
+			// Slot selection
+			// (handled by dynamic global handlers in the later script)
+
+			// Initialize
+			showStep(currentStep);
+			if (typeof updateSummary === 'function') updateSummary();
+		});
+	</script>
+
+	<!-- Dynamic services and slots (mirrors Marketplace core behavior) -->
+	<script>
+	// Doctor id if present (read from data attribute to avoid template syntax in JS)
+	const doctorId = parseInt((document.getElementById('booking-form')?.dataset?.doctorId || '0'), 10) || 0;
+
+	function updateSummary() {
+		// Date & time
+		const sideDate = document.getElementById('side-date');
+		const sideTime = document.getElementById('side-time');
+		const selectedDate = document.getElementById('selected_date')?.value || '';
+		const selectedTime = document.getElementById('selected_time')?.value || '';
+		if (sideDate) sideDate.textContent = selectedDate ? selectedDate : '—';
+		if (sideTime) sideTime.textContent = selectedTime ? selectedTime : '—';
+
+		// Appointment type
+		const sideType = document.getElementById('side-appointment-type');
+		const apptRadio = document.querySelector('input[name="service2"]:checked');
+		if (sideType) {
+			let t = '—';
+			if (apptRadio) {
+				const lbl = apptRadio.nextElementSibling;
+				t = lbl ? (lbl.innerText || '').trim() : t;
+			}
+			sideType.textContent = t;
+		}
+
+		// Services list and total
+		const services = Array.from(document.querySelectorAll('input[name="services[]"]:checked')).map(cb => ({
+			name: cb.dataset.name || 'Service',
+			price: parseFloat(cb.dataset.price || '0') || 0
+		}));
+		const list = document.getElementById('side-services');
+		const totalEl = document.getElementById('side-total');
+		if (list) {
+			if (!services.length) {
+				list.innerHTML = '<li class="d-flex justify-content-between"><span>No service selected</span><span>$0</span></li>';
+			} else {
+				list.innerHTML = services.map(s => `<li class=\"d-flex justify-content-between\"><span>${s.name}</span><span>$${s.price.toFixed(2)}</span></li>`).join('');
+			}
+		}
+		const total = services.reduce((sum, s) => sum + s.price, 0);
+		if (totalEl) totalEl.textContent = `$${total.toFixed(2)}`;
+	}
+
+	// Load services for selected specialty
+	function loadServices(specialtyId) {
+		const container = document.getElementById('services-container');
+		if (!container) return;
+		if (!specialtyId) {
+			container.innerHTML = '<div class="col-12"><p class="text-muted">Please select a specialty to see available services.</p></div>';
+			return;
+		}
+		container.innerHTML = '<div class="col-12"><p class="text-info">Loading services...</p></div>';
+		fetch(`/specialty-services/?specialty_id=${specialtyId}`)
+			.then(r => r.json())
+			.then(data => {
+				if (data.success && Array.isArray(data.services) && data.services.length) {
+					container.innerHTML = data.services.map(s => (
+						`<div class="col-lg-4 col-md-6 mb-2">\n`+
+						`<div class=\"service-item\" role=\"button\" tabindex=\"0\">\n`+
+						`<span class=\"svc-checkbox\" aria-hidden=\"true\"></span>\n`+
+						`<div>\n<span class=\"service-title d-block mb-1\">${s.name}</span>\n<span class=\"fs-14 d-block service-price\">$${s.price}</span>\n</div>\n`+
+						`<input class=\"form-check-input visually-hidden\" name=\"services[]\" type=\"checkbox\" id=\"service${s.id}\" value=\"${s.id}\" data-name=\"${s.name}\" data-price=\"${s.price}\" style=\"position:absolute; left:-9999px;\">\n`+
+						`</div>\n</div>`
+					)).join('');
+					if (typeof updateHiddenFields === 'function') updateHiddenFields();
+				} else {
+					container.innerHTML = '<div class="col-12"><p class="text-warning">No services available for this specialty.</p></div>';
+				}
+			})
+			.catch(err => {
+				console.error('Error loading services', err);
+				container.innerHTML = '<div class="col-12"><p class="text-danger">Error loading services. Please try again.</p></div>';
+			});
+	}
+
+	// Slots handling
+	let selectedDate = '';
+
+	document.addEventListener('DOMContentLoaded', () => {
+		const dateEl = document.getElementById('appointment_date');
+		if (dateEl) {
+			dateEl.addEventListener('change', () => {
+				if (!dateEl.value) return;
+				// normalize to YYYY-MM-DD
+				const d = new Date(dateEl.value);
+				if (isNaN(d)) return;
+				selectedDate = d.toISOString().slice(0,10);
+				loadSlotsForDate(selectedDate);
+				const hiddenDate = document.getElementById('selected_date');
+				if (hiddenDate) hiddenDate.value = selectedDate;
+				if (typeof updateSummary === 'function') updateSummary();
+			});
+		}
+		setupSlotHandlers();
+	});
+
+	function loadSlotsForDate(date) {
+		if (!date || !doctorId) { showDefaultMessage(); return; }
+		showLoadingState();
+		fetch(`/get-doctor-available-slots/?doctor_id=${doctorId}&date=${date}`)
+			.then(r => r.json())
+			.then(data => {
+				hideLoadingState();
+				if (data.success && data.available && Array.isArray(data.slots) && data.slots.length) {
+					renderTimeSlots(data.slots);
+				} else {
+					showNoSlotsMessage(data.reason || 'No slots available for this date');
+				}
+			})
+			.catch(err => {
+				hideLoadingState();
+				console.error('Error loading slots', err);
+				showNoSlotsMessage('Error loading slots. Please try again.');
+			});
+	}
+
+	function renderTimeSlots(slots) {
+		clearAllSlots();
+		const grouped = groupSlotsByPeriod(slots);
+		Object.keys(grouped).forEach(period => {
+			if (grouped[period].length) renderSlotPeriod(period, grouped[period]);
+		});
+		document.getElementById('time-slots-container').style.display = 'block';
+		document.getElementById('default-message').style.display = 'none';
+		document.getElementById('no-slots').style.display = 'none';
+	}
+
+	function groupSlotsByPeriod(slots) {
+		const periods = { morning: [], afternoon: [], evening: [] };
+		slots.forEach(slot => {
+			const hour = parseInt((slot.time || '0').split(':')[0], 10);
+			if (hour >= 6 && hour < 12) periods.morning.push(slot);
+			else if (hour >= 12 && hour < 17) periods.afternoon.push(slot);
+			else if (hour >= 17 && hour < 24) periods.evening.push(slot);
+		});
+		return periods;
+	}
+
+	function renderSlotPeriod(period, slots) {
+		const container = document.getElementById(`${period}-slots-container`);
+		const periodDiv = document.getElementById(`${period}-slots`);
+		if (!container || !periodDiv) return;
+		container.innerHTML = '';
+		slots.forEach((slot, index) => { container.innerHTML += createSlotHTML(slot, index); });
+		periodDiv.style.display = 'block';
+	}
+
+	function createSlotHTML(slot, index) {
+		const isAvailable = slot.available !== false;
+		const disabledClass = !isAvailable ? 'disabled' : '';
+		const disabledAttr = !isAvailable ? 'disabled' : '';
+		const display = slot.display_time || slot.time;
+		const value = slot.datetime || slot.time;
+		return `
+<div class="form-check-inline visits me-0">
+	<label class="visit-btns ${disabledClass}">
+		<input type="radio" class="form-check-input slot-radio" name="appointment_slot" value="${value}" data-time="${slot.time}" data-display-time="${display}" ${disabledAttr} ${index===0 && isAvailable ? 'checked' : ''}>
+		<span class="visit-rsn">${display}</span>
+	</label>
+</div>`;
+	}
+
+	function setupSlotHandlers() {
+		document.addEventListener('change', function(e) {
+			if (e.target && e.target.classList.contains('slot-radio')) handleSlotSelection(e.target);
+			if (e.target && e.target.name === 'service2') { if (typeof updateSummary === 'function') updateSummary(); }
+		});
+		document.addEventListener('click', function(e) {
+			const lbl = e.target && e.target.closest('.visit-btns:not(.disabled)');
+			if (!lbl) return;
+			const radio = lbl.querySelector('input[type="radio"]');
+			if (radio && !radio.disabled) {
+				radio.checked = true;
+				handleSlotSelection(radio);
+			}
+		});
+	}
+
+	function handleSlotSelection(radio) {
+		// deactivate all
+		document.querySelectorAll('.visit-btns').forEach(el => el.classList.remove('active'));
+		const lbl = radio.closest('.visit-btns');
+		if (lbl) lbl.classList.add('active');
+		// update hidden fields
+		const elTime = document.getElementById('selected_time');
+		const elSlot = document.getElementById('selected_slot_datetime');
+		if (elTime) elTime.value = radio.dataset.time || '';
+		if (elSlot) elSlot.value = radio.value || '';
+		if (typeof updateHiddenFields === 'function') updateHiddenFields();
+		if (typeof updateSummary === 'function') updateSummary();
+	}
+
+	function showLoadingState() {
+		const l = document.getElementById('slots-loading'); if (l) l.style.display = 'block';
+		const c = document.getElementById('time-slots-container'); if (c) c.style.display = 'none';
+		const d = document.getElementById('default-message'); if (d) d.style.display = 'none';
+		const n = document.getElementById('no-slots'); if (n) n.style.display = 'none';
+	}
+	function hideLoadingState() { const l = document.getElementById('slots-loading'); if (l) l.style.display = 'none'; }
+	function showNoSlotsMessage(reason) {
+		const n = document.getElementById('no-slots'); if (n) {
+			n.style.display = 'block';
+			const p = n.querySelector('p'); if (p) p.textContent = reason || 'No slots available';
+		}
+		const c = document.getElementById('time-slots-container'); if (c) c.style.display = 'none';
+		const d = document.getElementById('default-message'); if (d) d.style.display = 'none';
+	}
+	function showDefaultMessage() {
+		const d = document.getElementById('default-message'); if (d) d.style.display = 'block';
+		const c = document.getElementById('time-slots-container'); if (c) c.style.display = 'none';
+		const n = document.getElementById('no-slots'); if (n) n.style.display = 'none';
+	}
+	function clearAllSlots() {
+		['morning-slots-container','afternoon-slots-container','evening-slots-container'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML=''; });
+		['morning-slots','afternoon-slots','evening-slots'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display='none'; });
+	}
+	</script>
+	<!-- /Dynamic services and slots -->
+	<!-- Booking submission script: mirrors Marketplace behavior -->
+	<script>
+		// Collect booking data from the form
+		function collectAllBookingData() {
+			const form = document.getElementById('booking-form');
+
+			// Specialty
+			const specialtySelect = document.getElementById('specialty-select');
+			const specialtyId = specialtySelect ? specialtySelect.value : '';
+			const specialtyName = specialtySelect ? (specialtySelect.options[specialtySelect.selectedIndex] || {}).text || '' : '';
+
+			// Services
+			const selectedServices = [];
+			document.querySelectorAll('input[name="services[]"]:checked').forEach(checkbox => {
+				selectedServices.push({
+					id: checkbox.value,
+					name: checkbox.dataset.name || '',
+					price: checkbox.dataset.price || ''
+				});
+			});
+
+			// Appointment type
+			let appointmentType = '';
+			const appointmentRadio = document.querySelector('input[name="service2"]:checked');
+			if (appointmentRadio) {
+				const label = appointmentRadio.nextElementSibling || appointmentRadio.parentElement.querySelector('.service-title');
+				appointmentType = label ? (label.textContent || '').trim() : '';
+			}
+
+			// Date/time (try hidden fields first)
+			const selectedDate = document.getElementById('selected_date') ? document.getElementById('selected_date').value : '';
+			const selectedTime = document.getElementById('selected_time') ? document.getElementById('selected_time').value : '';
+			const selectedSlotDatetime = document.getElementById('selected_slot_datetime') ? document.getElementById('selected_slot_datetime').value : '';
+
+			// Patient info from form inputs if present
+			const fd = new FormData(form);
+			const patient = {
+				firstName: fd.get('first_name') || '',
+				lastName: fd.get('last_name') || '',
+				phoneNumber: fd.get('phone_number') || '',
+				email: fd.get('email') || '',
+				reasonForVisit: fd.get('reason_for_visit') || ''
+			};
+
+			// Payment (basic)
+			const payment = {
+				method: (fd.get('payment_method') || 'card'),
+				details: {
+					card_number: fd.get('card_number') || fd.get('card_number') || '',
+					card_exp: fd.get('card_exp') || '',
+					card_cvc: fd.get('card_cvc') || ''
+				}
+			};
+
+			return {
+				specialty: { id: specialtyId, name: specialtyName },
+				services: selectedServices,
+				appointmentType,
+				dateTime: { selectedDate, selectedTime, selectedSlotDatetime },
+				patient,
+				payment
+			};
+		}
+
+		// Validate booking data
+		function validateCompleteBookingData(data) {
+			const errors = [];
+
+			if (!data.specialty.id) errors.push('Please select a specialty');
+			if (!data.services || data.services.length === 0) errors.push('Please select at least one service');
+			if (!data.appointmentType) errors.push('Please select an appointment type');
+			if (!data.dateTime.selectedDate) errors.push('Please select an appointment date');
+			if (!data.dateTime.selectedTime && !data.dateTime.selectedSlotDatetime) errors.push('Please select an appointment time');
+
+			// Patient required fields
+			if (!data.patient.firstName) errors.push('First Name is required');
+			if (!data.patient.lastName) errors.push('Last Name is required');
+			if (!data.patient.phoneNumber) errors.push('Phone Number is required');
+			if (!data.patient.email) errors.push('Email Address is required');
+
+			// basic email check
+			if (data.patient.email) {
+				const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				if (!emailPattern.test(data.patient.email)) errors.push('Please enter a valid email address');
+			}
+
+			return { isValid: errors.length === 0, errors };
+		}
+
+		// Update hidden inputs with collected data
+		function updateHiddenFields() {
+			const bookingData = collectAllBookingData();
+			const elSpecialty = document.getElementById('selected_specialty');
+			const elServices = document.getElementById('selected_services');
+			const elApptType = document.getElementById('selected_appointment_type');
+			const elDate = document.getElementById('selected_date');
+			const elTime = document.getElementById('selected_time');
+			const elSlotDatetime = document.getElementById('selected_slot_datetime');
+
+			if (elSpecialty) elSpecialty.value = bookingData.specialty.id || '';
+			if (elServices) elServices.value = JSON.stringify(bookingData.services || []);
+			if (elApptType) elApptType.value = bookingData.appointmentType || '';
+			if (elDate) elDate.value = bookingData.dateTime.selectedDate || '';
+			if (elTime) elTime.value = bookingData.dateTime.selectedTime || '';
+			if (elSlotDatetime) elSlotDatetime.value = bookingData.dateTime.selectedSlotDatetime || '';
+
+			//
+		}
+
+		// Submit booking to backend
+		function submitBookingData(bookingData) {
+			const form = document.getElementById('booking-form');
+			const formData = new FormData();
+
+			formData.append('selected_specialty', bookingData.specialty.id || '');
+			formData.append('specialty_name', bookingData.specialty.name || '');
+			formData.append('selected_services', JSON.stringify(bookingData.services || []));
+			formData.append('selected_appointment_type', bookingData.appointmentType || '');
+			formData.append('selected_date', bookingData.dateTime.selectedDate || '');
+			formData.append('selected_time', bookingData.dateTime.selectedTime || '');
+			formData.append('selected_slot_datetime', bookingData.dateTime.selectedSlotDatetime || '');
+
+			// Patient
+			formData.append('first_name', bookingData.patient.firstName || '');
+			formData.append('last_name', bookingData.patient.lastName || '');
+			formData.append('phone_number', bookingData.patient.phoneNumber || '');
+			formData.append('email', bookingData.patient.email || '');
+			formData.append('reason_for_visit', bookingData.patient.reasonForVisit || '');
+
+			// Payment method
+			formData.append('payment_method', bookingData.payment.method || '');
+
+			// CSRF token if present
+			const csrfEl = document.querySelector('[name=csrfmiddlewaretoken]');
+			if (csrfEl) formData.append('csrfmiddlewaretoken', csrfEl.value);
+
+			// Show loader on confirm button
+			showSubmissionLoading();
+
+			return fetch(window.location.href, {
+				method: 'POST',
+				body: formData,
+				headers: { 'X-Requested-With': 'XMLHttpRequest' }
+			})
+			.then(res => res.json())
+			.then(data => {
+				hideSubmissionLoading();
+				// follow Marketplace behavior: redirect to session_url if provided
+				if (data.success && data.session_url) {
+					window.location.href = data.session_url;
+					return;
+				}
+				if (data.success && data.redirect_url) {
+					window.location.href = data.redirect_url;
+					return;
+				}
+				if (data.success) {
+					showBookingSuccess(data);
+				} else {
+					showBookingErrors(data);
+				}
+			})
+			.catch(err => {
+				console.error('Booking request failed', err);
+				hideSubmissionLoading();
+				showBookingErrors({ error: 'An unexpected error occurred. Please try again.' });
+			});
+		}
+
+		function showSubmissionLoading() {
+			const btn = document.getElementById('confirm-pay-btn');
+			if (!btn) return;
+			btn.disabled = true;
+			btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Processing Booking...';
+		}
+
+		function hideSubmissionLoading() {
+			const btn = document.getElementById('confirm-pay-btn');
+			if (!btn) return;
+			btn.disabled = false;
+			btn.innerHTML = 'Confirm & Pay';
+		}
+
+		function showBookingSuccess(data) {
+			const paymentFieldset = document.querySelector('fieldset:nth-of-type(4)');
+			if (paymentFieldset) {
+				paymentFieldset.insertAdjacentHTML('afterbegin', `
+					<div class="alert alert-success alert-dismissible fade show" role="alert">
+						Booking created successfully. You will receive a confirmation email shortly.
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+				`);
+				paymentFieldset.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			}
+		}
+
+		function showBookingErrors(response) {
+			const errors = response.errors || (response.error ? [response.error] : ['An error occurred while processing your booking.']);
+			const paymentFieldset = document.querySelector('fieldset:nth-of-type(4)');
+			if (!paymentFieldset) return;
+
+			// remove existing alerts
+			document.querySelectorAll('.booking-error-alert').forEach(el => el.remove());
+
+			const html = `
+				<div class="alert alert-danger alert-dismissible fade show booking-error-alert" role="alert">
+					<strong>Please fix the following errors:</strong>
+					<ul class="mb-0 mt-2">
+						${errors.map(e => `<li>${e}</li>`).join('')}
+					</ul>
+					<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+			`;
+			paymentFieldset.insertAdjacentHTML('afterbegin', html);
+			paymentFieldset.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+
+		// Orchestrator called when Confirm & Pay is clicked
+		function handleCompleteBookingSubmission(e) {
+			if (e) { e.preventDefault(); e.stopPropagation(); }
+
+			// Ensure hidden fields sync
+			updateHiddenFields();
+
+			const bookingData = collectAllBookingData();
+			const validation = validateCompleteBookingData(bookingData);
+			if (!validation.isValid) {
+				showBookingErrors({ errors: validation.errors });
+				return;
+			}
+
+			submitBookingData(bookingData);
+		}
+
+		// Attach to confirm button
+		document.addEventListener('click', function(e) {
+			if (e.target && e.target.id === 'confirm-pay-btn') {
+				handleCompleteBookingSubmission(e);
+			}
+		});
+	</script>
+
+{% endblock content %}

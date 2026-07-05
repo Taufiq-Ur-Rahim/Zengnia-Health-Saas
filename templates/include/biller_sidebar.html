@@ -1,0 +1,171 @@
+{% load core_tags %}
+<style>
+    /* Common style for icons */
+    .sidebar-menu i {
+        font-size: 18px;
+        padding: 8px;
+        border-radius: 6px;
+        margin-right: 10px;
+    }
+
+    /* Colors with 10% background */
+    .menu-link.orange i {
+        color: #FFA33B;
+        background-color: rgba(255, 163, 59, 0.1);
+    }
+
+    .menu-link.blue i {
+        color: #0F40DC;
+        background-color: rgba(15, 64, 220, 0.1);
+    }
+
+    .menu-link.navy i {
+        color: #012047;
+        background-color: rgba(1, 32, 71, 0.1);
+    }
+
+    .menu-link.green i {
+        color: #198754;
+        background-color: rgba(25, 135, 84, 0.1);
+    }
+
+    .menu-link.pink i {
+        color: #FEACA5;
+        background-color: rgba(254, 172, 165, 0.1);
+    }
+
+    .menu-link.purple i {
+        color: #9C5DF9;
+        background-color: rgba(156, 93, 249, 0.1);
+    }
+
+    .menu-link.darkpurple i {
+        color: #5E3A66;
+        background-color: rgba(94, 58, 102, 0.1);
+    }
+
+    /* Optional hover effect */
+    .menu-link:hover i {
+        transform: scale(1.1);
+        transition: 0.2s ease-in-out;
+    }
+
+</style>
+<nav id="sidebar" class="sidebar-wrapper">
+
+    <!-- Sidebar profile starts -->
+    <div class="sidebar-profile">
+        <img src="{{ request.user.profile_image|image_or_placeholder }}" class="img-shadow img-3x me-3 rounded-5"
+             alt="Hospital Admin Templates">
+        <div class="m-0">
+            <h5 class="mb-1 profile-name text-nowrap text-truncate">{{ request.user.get_full_name }}</h5>
+            <p class="m-0 small profile-name text-nowrap text-truncate">{{ request.user.role }}</p>
+        </div>
+    </div>
+    <!-- Sidebar profile ends -->
+
+    <!-- Sidebar menu starts -->
+    <div class="sidebarMenuScroll os-host os-theme-dark os-host-overflow os-host-overflow-y os-host-resize-disabled os-host-transition os-host-scrollbar-horizontal-hidden">
+        <div class="os-resize-observer-host observed">
+            <div class="os-resize-observer" style="left: 0px; right: auto;"></div>
+        </div>
+        <div class="os-size-auto-observer observed" style="height: calc(100% + 1px); float: left;">
+            <div class="os-resize-observer"></div>
+        </div>
+        <div class="os-content-glue" style="margin: 0px; width: 73px; height: 694px;"></div>
+        <div class="os-padding">
+            <div class="os-viewport os-viewport-native-scrollbars-invisible" style="overflow-y: scroll;">
+                <div class="os-content" style="padding: 0px; height: 100%; width: 100%;">
+                    <ul class="sidebar-menu">
+
+                        <!-- Dashboard -->
+                        <li>
+                            <a href="{% url 'analytics:billing_list' %}" class="menu-link orange">
+                                <i class="ri-dashboard-line"></i>
+                                <span class="menu-text">Dashboard</span>
+                            </a>
+                        </li>
+
+                        <!-- Invoices -->
+                        <li>
+                            <a href="{% url 'billing:invoice_list' %}" class="menu-link blue">
+                                <i class="ri-file-list-3-line"></i>
+                                <span class="menu-text">Invoices</span>
+                            </a>
+                        </li>
+
+                        <!-- Claim Requests -->
+                        <li>
+                            <a href="{% url 'billing:claimrequest_list' %}" class="menu-link green">
+                                <i class="ri-send-plane-line"></i>
+                                <span class="menu-text">Claim Requests</span>
+                            </a>
+                        </li>
+
+                        <!-- Insurance Claims -->
+                        <li>
+                            <a href="{% url 'billing:insuranceclaim_list' %}" class="menu-link purple">
+                                <i class="ri-file-paper-2-line"></i>
+                                <span class="menu-text">Insurance Claims</span>
+                            </a>
+                        </li>
+
+                        <!-- Payments -->
+                        <li>
+                            <a href="{% url 'billing:payment_list' %}" class="menu-link navy">
+                                <i class="ri-bank-card-line"></i>
+                                <span class="menu-text">Payments</span>
+                            </a>
+                        </li>
+
+                        <!-- Refunds -->
+                        <li>
+                            <a href="{% url 'billing:refund_list' %}" class="menu-link pink">
+                                <i class="ri-exchange-dollar-line"></i>
+                                <span class="menu-text">Refunds</span>
+                            </a>
+                        </li>
+
+                        <!-- Settings -->
+                        <li>
+                            <a href="{% url 'users:account_update' %}" class="menu-link gray">
+                                <i class="ri-settings-3-line"></i>
+                                <span class="menu-text">Settings</span>
+                            </a>
+                        </li>
+
+                        <!-- Logout -->
+                        <li>
+                            <a href="{% url 'account_logout' %}" class="menu-link logout-link">
+                                <i class="ri-logout-circle-r-line"></i>
+                                <span class="menu-text">Logout</span>
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="os-scrollbar os-scrollbar-horizontal os-scrollbar-auto-hidden os-scrollbar-unusable">
+            <div class="os-scrollbar-track os-scrollbar-track-off">
+                <div class="os-scrollbar-handle" style="width: 100%; transform: translate(0px, 0px);"></div>
+            </div>
+        </div>
+        <div class="os-scrollbar os-scrollbar-vertical os-scrollbar-auto-hidden">
+            <div class="os-scrollbar-track os-scrollbar-track-off">
+                <div class="os-scrollbar-handle" style="height: 41.3199%; transform: translate(0px, 0px);"></div>
+            </div>
+        </div>
+        <div class="os-scrollbar-corner"></div>
+    </div>
+    <!-- Sidebar menu ends -->
+
+    <!-- Sidebar contact starts -->
+    <div class="sidebar-contact">
+        <p class="fw-light mb-1 text-nowrap text-truncate">Emergency Contact</p>
+        <h5 class="m-0 lh-1 text-nowrap text-truncate">0987654321</h5>
+        <i class="ri-phone-line"></i>
+    </div>
+    <!-- Sidebar contact ends -->
+
+</nav>

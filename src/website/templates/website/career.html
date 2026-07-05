@@ -1,0 +1,294 @@
+{% extends 'website/base.html' %}
+{% load static %}
+{% load core_tags %}
+{% block content %}
+    <style>
+    .feature-box-items-2 .icon {
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 40px;
+    background: linear-gradient(145deg, rgb(149 167 225) 15.71%, #F7F8F6 89.9%);
+}
+    </style>
+    <div class="gt-breadcrumb-wrapper bg-cover"
+         style="background-image: url('{% static 'website/img/breadcrumb-bg.jpg' %}');">
+        <div class="container">
+            <div class="gt-page-heading">
+                <div class="gt-breadcrumb-sub-title">
+                    <h1 class="wow fadeInUp" data-wow-delay=".3s"
+                        style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Careers</h1>
+                </div>
+                <ul class="gt-breadcrumb-items wow fadeInUp" data-wow-delay=".5s"
+                    style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                    <li>
+                        <a href="#">
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </li>
+                    <li>
+                        Careers
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <section class="about-section-5 fix section-padding"
+             style="background-image: url('{% static 'website/img/about/about-bg.png' %}');">
+        <div class="left-shape float-bob-y">
+            <img src="{% static 'website/img/about/left-shape.png' %}" alt="img">
+        </div>
+        <div class="container">
+            <div class="about-wrapper-5">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="about-image">
+                            <img src="{% static 'website/img/about/01.png' %}" alt="img"
+                                 class="wow img-custom-anim-left" data-wow-duration="1.5s" data-wow-delay="0.3s"
+                                 style="visibility: visible; animation-duration: 1.5s; animation-delay: 0.3s; animation-name: img-anim-left;">
+                            <div class="bg-shape">
+                                <img src="{% static 'website/img/about/bg-shape.png' %}" alt="img">
+                            </div>
+                            <div class="grap-shape float-bob-x">
+                                <img src="{% static 'website/img/about/grap.png' %}" alt="img">
+                            </div>
+                            <div class="box-shape float-bob-y">
+                                <img src="{% static 'website/img/about/box-shape.png' %}" alt="img">
+                            </div>
+                            <div class="emoji-shape">
+                                <img src="{% static 'website/img/about/emoji.png' %}" alt="img">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="about-content">
+                            <div class="gt-section-title style-5">
+                                <div class="sub-title bg-color-2 wow fadeInUp"
+                                     style="visibility: visible; animation-name: fadeInUp;">
+                                    <h6 class="wow fadeInUp tt-capitalize"
+                                        style="visibility: visible; animation-name: fadeInUp;">Join Our Team</h6>
+                                </div>
+                                <h2 class="char-animation">
+                                    Build the Future of Healthcare with Zenara
+                                </h2>
+                            </div>
+                            <p class="mt-3 mt-md-0 wow fadeInUp" data-wow-delay=".5s"
+                               style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                We're more than a software company — we're a team on a mission to transform healthcare.
+                                Join us and help providers deliver better care through innovation and technology.
+                            </p>
+                            <div class="circle-progress-bar-wrapper">
+                                <div class="single-circle-bar wow fadeInUp" data-wow-delay=".3s"
+                                     style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                    <div class="circle-bar" data-percent="90" data-duration="2000">
+                                        <div class="background" style="background-color: rgb(179, 206, 246);"></div>
+                                        <div class="rotate"
+                                             style="background-color: rgb(75, 134, 219); transition: transform 2000ms linear; transform: rotate(324deg);"></div>
+                                        <div class="left"
+                                             style="background-color: rgb(179, 206, 246); animation: 1111.11ms step-start 0s 1 normal none running toggle; opacity: 0;"></div>
+                                        <div class="right"
+                                             style="background-color: rgb(75, 134, 219); animation: 1111.11ms step-end 0s 1 normal none running toggle; opacity: 1;"></div>
+                                        <div class=""><span>90%</span></div>
+                                    </div>
+                                    <div class="content">
+                                        <h6>
+                                            Employee <br> Satisfaction
+                                        </h6>
+                                    </div>
+                                </div>
+                                <div class="single-circle-bar wow fadeInUp" data-wow-delay=".5s"
+                                     style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                    <div class="circle-bar" data-percent="85" data-duration="2000">
+                                        <div class="background" style="background-color: rgb(179, 206, 246);"></div>
+                                        <div class="rotate"
+                                             style="background-color: rgb(75, 134, 219); transition: transform 2000ms linear; transform: rotate(306deg);"></div>
+                                        <div class="left"
+                                             style="background-color: rgb(179, 206, 246); animation: 1176.47ms step-start  0s 1 normal none running toggle; opacity: 0;"></div>
+                                        <div class="right"
+                                             style="background-color: rgb(75, 134, 219); animation: 1176.47ms step-end 0s 1 normal none running toggle; opacity: 1;"></div>
+                                        <div class=""><span>85%</span></div>
+                                    </div>
+                                    <div class="content">
+                                        <h6>
+                                            Career <br> Growth
+                                        </h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="gt-feature-section-2 fix mt-5 bg-cover section   mt-5 "
+             style="padding:100px 0px 100px 0px;background-color: white">
+        <div class="ellipse-1">
+            <img alt="Ellipse 1">
+        </div>
+        <div class="ellipse-2">
+            <g src="{% static 'website/img/home-2/ellipse-2.png' %}" alt="Ellipse 2"></g>
+        </div>
+        <div class="container">
+            <div class="gt-section-title style-2 mb-0 text-center">
+                <h6 class="wow fade InUp tt-capitalize"
+                    style="color: rgb(18, 74, 255); visibility: visible; animation-name: fadeInUp;">Why Work With Us</h6>
+                <h2 class="char-animation">
+                    The Zenara Difference
+                </h2>
+            </div>
+            <div class="row">
+                <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                    <div class="feature-box-items-2">
+                        <div class="icon">
+                            <img src="{% static 'website/img/new-icon/icon1.svg' %}" alt="Mission-Driven">
+                        </div>
+                        <div class="content">
+                            <h3>Mission-Driven Culture</h3>
+                            <p>Work that impacts healthcare providers and patients globally.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                    <div class="feature-box-items-2">
+                        <div class="icon">
+                            <img src="{% static 'website/img/new-icon/icon2.svg' %}" alt="Remote Work">
+                        </div>
+                        <div class="content">
+                            <h3>Flexible Remote Opportunities</h3>
+                            <p>Work from anywhere with our remote-first approach.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                    <div class="feature-box-items-2">
+                        <div class="icon">
+                            <img src="{% static 'website/img/new-icon/icon3.svg' %}" alt="Growth">
+                        </div>
+                        <div class="content">
+                            <h3>Growth-Focused Environment</h3>
+                            <p>Continuous learning and career advancement opportunities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6 top_view">
+                    <div class="feature-box-items-2">
+                        <div class="icon">
+                            <img src="{% static 'website/img/new-icon/icon4.svg' %}" alt="Benefits">
+                        </div>
+                        <div class="content">
+                            <h3>Competitive Benefits</h3>
+                            <p>Excellent compensation, healthcare, and retirement plans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="team-section fix section-padding" id="open-positions">
+        <div class="container">
+            <div class="team-wrapper">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="team-content">
+                            <div class="gt-section-title style-5">
+                                <div class="sub-title wow fadeInUp"
+                                     style="visibility: visible; animation-name: fadeInUp;">
+                                    <h6 class="tt-capitalize">Open Positions</h6>
+                                </div>
+                                <h2 class="char-animation">
+                                    Join Our Innovative Team
+                                </h2>
+                            </div>
+                            <p class="mt-3 mt-md-0 wow fadeInUp" data-wow-delay=".5s"
+                               style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                We're looking for passionate individuals who want to make a difference in healthcare technology.
+                                Explore our current openings and find where you fit in our mission.
+                            </p>
+                            <div class="list-items wow fadeInUp" data-wow-delay=".3s"
+                                 style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">
+                                <ul>
+                                    <li>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                             viewBox="0 0 极客时间 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14极客时间.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 极客时间 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894极客时间 C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg>
+                                        Software Engineer (Remote)
+                                    </li>
+                                    <li>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                             viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797极客时间 C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 极客时间 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 极客时间 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.极客时间 9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 极客时间 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg>
+                                        Product Manager (Healthcare IT)
+                                    </li>
+                                </ul>
+                                <ul>
+                                    <li>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                             viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.97464H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234极客时间 C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 极客时间 9.42273C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497极客时间 C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144C7.5194 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg>
+                                        Customer Success Specialist
+                                    </li>
+                                    <li>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                             viewBox="0 0 16 16" fill="none">
+                                            <path d="M7.38397 14.1797C7.34153 14.1797 7.29954 14.171 7.26066 14.1539C7.22178 14.1369 7.18683 14.1121 7.15803 14.0809L1.06612 7.49119C1.02551 7.44726 0.99859 7.39244 0.988651 7.33344C极客时间 0.978712 7.27445 0.986187 7.21384 1.01016 7.15902C1.03414 7.10421 1.07357 7.05758 1.12364 7.02483C1.17371 6.99208 1.23223 6.97464 1.29206 6.974极客时间 64H4.22437C4.26839 6.97464 4.31191 6.98409 4.35197 7.00234C4.39204 7.0206 4.42772 7.04723 4.45661 7.08045L6.49255 9.42273极客时间 C6.71258 8.95239 7.13852 8.16925 7.88597 7.21497C8.99095 5.8042 11.0463 3.7294 14.5627 1.85642C14.6307 1.82023 14.7097 1.81083 14.7843 1.83009C14.8588 1.84936 14.9235 1.89587 14.9654 1.96046C15.0073 2.02504 15.0235 2.103 15.0108 2.17894C14.998 2.25488 14.9573 2.32328 14.8966 2.37064C14.8831 2.38113 13.5273 3.44882 11.967 5.40448C10.5309 7.20417 8.62191 10.1469 7.68255 13.946C7.66605 14.0128 7.62767 14.0721 7.57354 14.1144极客时间 C7.5194 极客时间 14.1568 7.45263 14.1799 7.38388 14.1799L7.38397 14.1797Z"
+                                                  fill="#6A47ED"></path>
+                                        </svg>
+                                        Sales Executive (Healthcare SaaS)
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="main-button wow fadeInUp" data-wow-delay=".5s"
+                                 style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                <a href="{% url 'website:contact' %}" class="gt-theme-btn style-5 wow fadeInUp" data-wow-delay=".5s"
+                                   style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+                                    Contact US</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="team-image rotatedscal">
+                            <img src="{% static 'website/img/team/01.png' %}" alt="Zenara Team">
+                            <div class="shape-image">
+                                <img src="{% static 'website/img/team/shape-img.png' %}" alt="Shape">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}
+
+{% block newsletter %}
+    <div class="gt-section-title style-3 mb-0">
+        <h6 class="wow fadeInUp tt-capitalize"
+            style="visibility: visible; animation-name: fadeInUp;">connect with us</h6>
+        <h2 class="char-animation">
+Ready to Make an Impact?
+        </h2>
+    </div>
+    <p class="wow fadeInUp" data-wow-delay=".3s"
+       style="visibility: visible; animation-delay: 0.3s; animation-name: fadeInUp;">Join us in our mission to transform healthcare through technology.</p>
+    <div class="gt-cta-btn wow fadeInUp" data-wow-delay=".5s"
+         style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInUp;">
+    </div>
+    <ul class="wow fadeInUp" data-wow-delay=".7s"
+        style="visibility: visible; animation-delay: 0.7s; animation-name: fadeInUp;">
+        <li>
+            <i class="fa-regular fa-circle-check"></i>
+            14-day free trial
+        </li>
+    </ul>
+{% endblock %}

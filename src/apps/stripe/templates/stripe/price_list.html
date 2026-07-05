@@ -1,0 +1,546 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load core_tags %}
+{% load widget_tweaks %}
+
+{% block subtitle %}
+    Choose Your Subscription Plan
+{% endblock %}
+
+{% block only-body %}
+    <style>
+        :root {
+            --telemedicine: #4299e1;
+            --telepharmacy: #48bb78;
+            --billing: #9f7aea;
+            --light-bg: #f8f9fa;
+            --dark-text: #2d3748;
+            --mid-text: #4a5568;
+            --light-text: #718096;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --card-hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .login-bg {
+            background: #0f1115 url({% static 'dashboard/images/login-bg.jpg' %}) no-repeat;
+            background-size: cover;
+            background-position: bottom center;
+            background-attachment: fixed;
+        }
+
+        .pricing-section {
+            padding: 3rem 0;
+            min-height: 100vh;
+        }
+
+        .pricing-header {
+            text-align: center;
+        }
+
+        .pricing-header h1 {
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-header p {
+            color: var(--light-text);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .billing-toggle-container {
+            margin: 2rem 0 3rem;
+            text-align: center;
+        }
+
+        .billing-toggle {
+            display: inline-flex;
+            background: #edf2f7;
+            border-radius: 50px;
+            padding: 5px;
+            position: relative;
+        }
+
+        .billing-toggle button {
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            background: transparent;
+            font-weight: 600;
+            z-index: 1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .billing-toggle button.active {
+            color: white;
+        }
+
+        .billing-toggle .slider {
+            position: absolute;
+            height: calc(100% - 10px);
+            width: calc(50% - 5px);
+            background: #4a5568;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            top: 5px;
+            left: 5px;
+        }
+
+        .billing-toggle.year-active .slider {
+            transform: translateX(100%);
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            display: none;
+            position: relative;
+        }
+
+        .price-card.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .price-card.telemedicine {
+            border-top: 4px solid var(--telemedicine);
+        }
+
+        .price-card.telepharmacy {
+            border-top: 4px solid var(--telepharmacy);
+        }
+
+        .price-card.billing {
+            border-top: 4px solid var(--billing);
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .category-badge.telemedicine {
+            background: var(--telemedicine);
+        }
+
+        .category-badge.telepharmacy {
+            background: var(--telepharmacy);
+        }
+
+        .category-badge.billing {
+            background: var(--billing);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #4299e1;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 15px;
+        }
+
+        .card-header {
+            padding: 2.5rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .card-header h3 {
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header p {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-amount {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .price-amount .currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--mid-text);
+            margin-top: 0.3rem;
+        }
+
+        .price-amount .amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--dark-text);
+            line-height: 1;
+        }
+
+        .price-amount .period {
+            font-size: 1rem;
+            color: var(--light-text);
+            align-self: flex-end;
+            margin-bottom: 0.5rem;
+            margin-left: 0.25rem;
+        }
+
+        .savings-badge {
+            background: #48bb78;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 15px;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-item .icon {
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+            width: 20px;
+            text-align: center;
+            color: #48bb78;
+        }
+
+        .feature-item .text {
+            color: var(--mid-text);
+        }
+
+        .card-footer {
+            padding: 0 2rem 2rem;
+        }
+
+        .coupon-form {
+            margin-bottom: 1.5rem;
+        }
+
+        .coupon-toggle {
+            color: #4299e1;
+            font-size: 0.9rem;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .btn-subscribe {
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .telemedicine .btn-subscribe {
+            background: var(--telemedicine);
+        }
+
+        .telepharmacy .btn-subscribe {
+            background: var(--telepharmacy);
+        }
+
+        .billing .btn-subscribe {
+            background: var(--billing);
+        }
+
+        .btn-subscribe:hover {
+            opacity: 0.9;
+        }
+
+        .no-plans-message {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .no-plans-message.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .pricing-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .price-card {
+                width: 100%;
+            }
+        }
+    </style>
+    <div class="login-bg">
+        <div class="pricing-section">
+            <div class="container">
+                <div class="pricing-header">
+                    <h1>Choose Your Plan</h1>
+                    <p class="text-dark text-bold">Select the perfect solution for your healthcare practice. All plans
+                        include our core features with
+                        options to scale as you grow.</p>
+                </div>
+
+                <!-- Billing Toggle -->
+                <div class="billing-toggle-container">
+                    <div class="billing-toggle" id="billingToggle">
+                        <button class="active" data-cycle="month">Monthly Billing</button>
+                        <button data-cycle="year">Annual Billing</button>
+                        <span class="slider"></span>
+                    </div>
+                </div>
+
+                <!-- No Plans Message (shown when no plans available for selection) -->
+                <div class="no-plans-message" id="noPlansMessage">
+                    <h3>No plans available</h3>
+                    <p>There are no subscription plans available for the selected billing cycle. Please check back later
+                        or
+                        contact support.</p>
+                </div>
+
+                <!-- Pricing Cards -->
+                <div class="pricing-cards">
+                    {% for package in object_list %}
+                        <div class="price-card price-{{ package.recurring_interval }} {{ package.subscription_category }}"
+                             data-type="{{ package.subscription_category }}"
+                             data-cycle="{{ package.recurring_interval }}">
+
+                            <div class="card-header">
+                                <h3>{{ package.product.name }}</h3>
+                                <p>Perfect for healthcare professionals</p>
+
+                                <div class="price-amount">
+                                    <span class="currency">$</span>
+                                    <span class="amount">{{ package.get_real_price|floatformat:"0" }}</span>
+                                    <span class="period">/{{ package.recurring_interval }}</span>
+                                    {% if package.recurring_interval == 'year' %}
+                                        <span class="savings-badge">Save 20%</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="features-list">
+                                    {% if package.product.get_features_list %}
+                                        {% for feat in package.product.get_features_list %}
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">{{ feat.name }}</span>
+                                            </div>
+                                        {% endfor %}
+                                    {% else %}
+                                        <!-- Default features based on subscription type -->
+                                        {% if package.subscription_category == 'telemedicine' %}
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Unlimited video consultations</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Secure patient messaging</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Electronic health records</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Appointment scheduling</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Prescription management</span>
+                                            </div>
+                                        {% elif package.subscription_category == 'telepharmacy' %}
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Medication management</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Inventory tracking</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Prescription verification</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Patient compliance monitoring</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Automated refill reminders</span>
+                                            </div>
+                                        {% elif package.subscription_category == 'billing' %}
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Insurance claim processing</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Payment tracking</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Financial reporting</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">Multi-payer support</span>
+                                            </div>
+                                            <div class="feature-item">
+                                                <span class="icon">✔️</span>
+                                                <span class="text">HIPAA compliant billing</span>
+                                            </div>
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="card-footer mt-0">
+                                    <form method="post" action="{% url 'stripe:subscription-create' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" value="{{ package.id }}" name="key" id="key">
+                                        <input class="form-control" name="coupon" id="coupon"
+                                               placeholder="Discount/Coupon Code"><br>
+                                        <button type="submit" class="btn-subscribe">
+                                            Get Started <i class="fa fa-arrow-right"></i>
+                                        </button>
+                                    </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Set initial active billing cycle
+            let activeBillingCycle = 'month';
+
+            // Show plans based on initial selection
+            filterPlans(activeBillingCycle);
+
+            // Billing toggle functionality
+            const billingToggle = document.getElementById('billingToggle');
+            const billingButtons = billingToggle.querySelectorAll('button');
+
+            billingButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    // Update active button
+                    billingButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Toggle slider position
+                    if (this.dataset.cycle === 'year') {
+                        billingToggle.classList.add('year-active');
+                    } else {
+                        billingToggle.classList.remove('year-active');
+                    }
+
+                    // Filter plans by billing cycle
+                    activeBillingCycle = this.dataset.cycle;
+                    filterPlans(activeBillingCycle);
+                });
+            });
+
+            function filterPlans(cycle) {
+                const allCards = document.querySelectorAll('.price-card');
+                let visibleCards = 0;
+
+                allCards.forEach(card => {
+                    if (card.dataset.cycle === cycle) {
+                        card.classList.add('active');
+                        visibleCards++;
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+
+                // Show no plans message if no cards are visible
+                const noPlansMessage = document.getElementById('noPlansMessage');
+                if (visibleCards === 0) {
+                    noPlansMessage.classList.add('active');
+                } else {
+                    noPlansMessage.classList.remove('active');
+                }
+            }
+        });
+
+        function toggleCoupon(element) {
+            const cardFooter = element.closest('.card-footer');
+            const couponForm = cardFooter.querySelector('.coupon-form');
+            const subscribeBtn = cardFooter.querySelector('.btn-subscribe');
+
+            if (couponForm.style.display === 'block') {
+                couponForm.style.display = 'none';
+                subscribeBtn.style.display = 'block';
+                element.textContent = 'Have a coupon code?';
+            } else {
+                couponForm.style.display = 'block';
+                subscribeBtn.style.display = 'none';
+                element.textContent = 'Hide coupon';
+            }
+        }
+
+        function showCouponForm(element) {
+            const cardFooter = element.closest('.card-footer');
+            const couponToggle = cardFooter.querySelector('.coupon-toggle');
+            toggleCoupon(couponToggle);
+        }
+    </script>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+{% endblock %}

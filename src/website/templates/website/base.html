@@ -1,0 +1,422 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<!--<< Header Area >>-->
+
+<!-- Mirrored from ex-coders.com/html/boostly/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 09 Sep 2025 15:51:24 GMT -->
+
+<head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Zenera-Zengnia">
+    <meta name="description" content="3 In 1 Application">
+    <!-- ======== Page title ============ -->
+    <title>Zenara - Telemedicine,Telepharma and Billing Software</title>
+    <!--<< Favcion >>-->
+    <link rel="shortcut icon" href="{% static 'website/img/icon.png' %}">
+    <!--<< Bootstrap min.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/bootstrap.min.css' %}">
+    <!--<< All Min Css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/all.min.css' %}">
+    <!--<< Animate.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/animate.css' %}">
+    <!--<< Magnific Popup.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/magnific-popup.css' %}">
+    <!--<< MeanMenu.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/meanmenu.css' %}">
+    <!--<< Swiper Bundle.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/swiper-bundle.min.css' %}">
+    <!--<< Nice Select.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/nice-select.css' %}">
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/flaticon.css' %}">
+    <!--<< Main.css >>-->
+    <link rel="stylesheet" href="{% static 'website/css/main.css' %}">
+</head>
+
+<body class="body-bg-2">
+<style>
+
+    .login-section {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-box {
+        background: #fff;
+        box-shadow: 0 8px 32px 0 rgb(18 74 255 / 10%);
+        border-radius: 16px;
+        padding: 0;
+        display: flex;
+        max-width: 950px;
+        width: 100%;
+        overflow: hidden;
+        margin: 0 auto;
+    }
+
+    .login-info {
+        background: linear-gradient(120deg, #e3eefe 0%, #f9f9fa 100%);
+        padding: 60px 40px;
+        flex: 1 0 40%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .login-info img {
+        max-width: 160px;
+        margin-bottom: 18px;
+    }
+
+    .login-info h3 {
+        font-size: 2.1rem;
+        font-weight: 700;
+        color: #051f47;
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .login-info p {
+        color: #484848;
+        font-size: 1.03rem;
+        margin-bottom: 0;
+    }
+
+    .login-form-section {
+        padding: 60px 55px;
+        flex: 1 0 60%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #fff;
+    }
+
+    .login-form-section h4 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 18px;
+        color: #051f47;
+    }
+
+    .form-wrapper {
+        margin-bottom: 0;
+    }
+
+    .btn-login {
+        background: linear-gradient(90deg, #0d6efd 0%, #0056b3 100%);
+        color: #fff;
+        border: none;
+        padding: 12px 0;
+        border-radius: 8px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-top: 10px;
+        width: 100%;
+        box-shadow: 0 2px 8px 0 rgb(18 74 255 / 10%);
+        transition: background 0.2s;
+    }
+
+    .btn-login:hover {
+        background: linear-gradient(90deg, #0056b3 0%, #0d6efd 100%);
+    }
+
+    .login-social {
+        margin-top: 22px;
+        text-align: center;
+    }
+
+    .login-social .social-btn {
+        display: inline-block;
+        margin-right: 10px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        background: #f8f9fa;
+        color: #051f47;
+        font-weight: 600;
+        border: 1px solid #e0e0e0;
+        transition: background 0.2s;
+    }
+
+    .login-social .social-btn:hover {
+        background: #e3eefe;
+        color: #0056b3;
+    }
+
+    .forgot-link {
+        display: block;
+        margin-top: 10px;
+        font-size: 1rem;
+        color: #0d6efd;
+        text-align: right;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+        color: #0056b3;
+    }
+
+    .create-account-text {
+        margin-top: 22px;
+        font-size: 1rem;
+        text-align: center;
+        color: #484848;
+    }
+
+    .create-account-text a {
+        color: #0d6efd;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    @media (max-width: 991px) {
+        .login-box {
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .login-info, .login-form-section {
+            padding: 40px 18px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .login-info, .login-form-section {
+            padding: 24px 4px;
+        }
+
+        .login-info img {
+            max-width: 100px;
+        }
+    }
+</style>
+
+<!-- Preloader -->
+{#<div class="preloader"></div>#}
+
+<!-- GT Back To Top Start -->
+<button id="gt-back-top" class="gt-back-to-top color-3">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- GT MouseCursor Start -->
+<div class="mouseCursor cursor-outer color-3"></div>
+<div class="mouseCursor cursor-inner color-3"></div>
+
+<!-- Offcanvas Area Start -->
+<div class="fix-area">
+    <div class="offcanvas__info style-3">
+        <div class="offcanvas__wrapper">
+            <div class="offcanvas__content">
+                <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
+                    <div class="offcanvas__logo">
+                        <a href="index.html">
+                            <img src="{% static 'website/img/logo/theme-logo-2.svg' %}" alt="logo-img">
+                        </a>
+                    </div>
+                    <div class="offcanvas__close">
+                        <button>
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="text d-none d-xl-block">
+                    Nullam dignissim, ante scelerisque the is euismod fermentum odio sem semper the is erat, a feugiat
+                    leo urna eget eros. Duis Aenean a imperdiet risus.
+                </p>
+                <div class="mobile-menu style-2 fix mb-3"></div>
+                <div class="offcanvas__contact pt-5">
+                    <a href="contact.html" class="gt-theme-btn">
+                        get free trial
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="offcanvas__overlay"></div>
+
+{% include 'website/include/header.html' %}
+
+<div id="smooth-wrapper">
+    <div id="smooth-content">
+        {% block content %} {% endblock content %}
+        <section class="gt-footer-section-3 footer-3">
+            <div class="footer-dot">
+                <img src="{% static 'website/img/new-add/footer-dot.png' %}" alt="img">
+            </div>
+            <div class="gt-cta-section-3 before-white">
+                <div class="container">
+                    <div class="gt-cta-wrapper-3 bg-cover"
+                         style="background-image: url('{% static 'website/img/home-3/cta-bg.jpg' %}');">
+                        {% block newsletter %} {% endblock %}
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="gt-footer-widget-wrapper style-2 style-3">
+                    <div class="row justify-content-between">
+                        <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-8 col-sm-12 wow fadeInUp" data-wow-delay=".2s"
+                             style="visibility: visible; animation-delay: 0.2s; animation-name: fadeInUp;">
+                            <div class="gt-footer-widget-items">
+                                <div class="gt-widget-head">
+                                    <h3>about Zenera</h3>
+                                </div>
+                                <div class="gt-footer-content">
+                                    <p>
+                                        Zenara is an all-in-one SaaS platform that combines
+                                        <strong>Telemedicine</strong>,
+                                        <strong>Telepharma</strong>, and <strong>Medical Billing</strong> into one
+                                        seamless solution.
+                                        Our integrated system helps healthcare providers deliver virtual care, manage
+                                        prescriptions,
+                                        and streamline billing with ease — all from a single platform.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay=".4s"
+                             style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInUp;">
+                            <div class="gt-footer-widget-items">
+                                <div class="gt-widget-head">
+                                    <h3>our Company</h3>
+                                </div>
+                                <ul class="gt-list-area">
+                                    <li>
+                                        <a href="{% url 'website:about' %}">
+                                            About
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:career' %}">
+                                            Careers
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:contact' %}">
+                                            Contact Us
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:request_demo' %}">
+                                            Request Demo
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-sm-6 wow fadeInUp" data-wow-delay=".6s"
+                             style="visibility: visible; animation-delay: 0.6s; animation-name: fadeInUp;">
+                            <div class="gt-footer-widget-items">
+                                <div class="gt-widget-head">
+                                    <h3>Zenara Resources</h3>
+                                </div>
+                                <ul class="gt-list-area">
+                                    <li>
+                                        <a href="{% url 'website:why-zenara' %}">
+                                            Why Zenara
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:solutions' %}">
+                                            Solution
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:industries' %}">
+                                            Industries
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:pricing' %}">
+                                            Pricing
+                                        </a>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-xxl-3 col-xl-6 col-lg-6 col-md-8 ps-xxl-5 wow fadeInUp" data-wow-delay=".8s"
+                             style="visibility: visible; animation-delay: 0.8s; animation-name: fadeInUp;">
+                            <div class="gt-footer-widget-items">
+                                <div class="gt-widget-head">
+                                    <h3>Zenara Features</h3>
+                                </div>
+                                <ul class="gt-list-area">
+                                    <li>
+                                        <a href="{% url 'website:all-in-one-suite' %}">
+                                            Full Suite
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:telemedicine' %}">
+                                            Telemedicine
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:telepharmacy' %}">
+                                            Telepharmacy
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'website:medical_billing' %}">
+                                            Billing Software
+                                        </a>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gt-footer-bottom-3">
+                    <a href="#" class="footer-logo">
+                        <img src="{% static 'website/img/logo.png' %}" height="35" alt="img">
+                    </a>
+                    <p>Copyright Zenara @ <b>2025</b></p>
+                    <div class="gt-social-icon d-flex align-items-center style-home-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-vimeo-v"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% include 'include/chatbot.html' %}
+
+<!--<< All JS Plugins >>-->
+<script src="https://code.jquery.com/jquery-3.7.1.js"
+></script><!--<< Viewport Js >>-->
+<script src="{% static 'website/js/viewport.jquery.js' %}"></script>
+<!--<< Bootstrap Js >>-->
+<script src="{% static 'website/js/bootstrap.bundle.min.js' %}"></script>
+<!--<< nice-selec Js >>-->
+<script src="{% static 'website/js/jquery.nice-select.min.js' %}"></script>
+<!--<< Waypoints Js >>-->
+<script src="{% static 'website/js/jquery.waypoints.js' %}"></script>
+<!--<< Counterup Js >>-->
+<script src="{% static 'website/js/jquery.counterup.min.js' %}"></script>
+<!--<< Swiper Slider Js >>-->
+<script src="{% static 'website/js/swiper-bundle.min.js' %}"></script>
+<!--<< MeanMenu Js >>-->
+<script src="{% static 'website/js/jquery.meanmenu.min.js' %}"></script>
+<!--<< Parallaxie Js >>-->
+<script src="{% static 'website/js/parallaxie.js' %}"></script>
+<!--<< Magnific Popup Js >>-->
+<script src="{% static 'website/js/jquery.magnific-popup.min.js' %}"></script>
+<!--<< Wow Animation Js >>-->
+<script src="{% static 'website/js/wow.min.js' %}"></script>
+<!--<< Main.js >>-->
+<script src="{% static 'website/js/main.js' %}"></script>
+</body>
+
+<!-- Mirrored from ex-coders.com/html/boostly/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 09 Sep 2025 15:52:10 GMT -->
+
+</html>
